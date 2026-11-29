@@ -1,6 +1,6 @@
 // Dados opcionais do site; adicione canais comerciais quando quiser publicá-los.
 window.SITE = {
-  whatsapp: "554499988567",                       // Opcional: informe o número comercial com DDI e DDD para direcionar ao perfil da Pegasus.
+  whatsapp: "5544999988567",                       // Opcional: informe o número comercial com DDI e DDD para direcionar ao perfil da Pegasus.
   instagram: "https://www.instagram.com/pegasuswebsites.br/",
   instagramHandle: "@pegasuswebsites.br",
   email: "",                            // Opcional: só aparece nos canais diretos se for preenchido.
