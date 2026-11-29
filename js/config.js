@@ -5,5 +5,5 @@ window.SITE = {
   instagramHandle: "@pegasuswebsites.br",
   email: "",                            // Opcional: só aparece nos canais diretos se for preenchido.
   responseTime: { enabled: false, text: "Respondemos em até 1 hora durante o horário comercial." },
-  message: "Olá! Conheci a Pegasus Websites pelo site e gostaria de solicitar um orçamento para minha landing page."
+  message: "Olá! Conheci a Pegasus Websites pelo site e gostaria de solicitar um orçamento para minha empresa."
 };
