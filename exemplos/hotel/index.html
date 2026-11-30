@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Mar Azul</title>
+<meta name="description" content="Hotel Mar Azul: quartos com varanda, café da manhã incluso e a praia a poucos passos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="demo-banner"><span><strong>Template demonstrativo</strong>Hotel, imagens e informações são ilustrativos.</span><a href="../../index.html#portfolio">Voltar ao site da Pegasus</a></aside>
+
+<div class="toldo" aria-hidden="true">
+<div class="toldo-listras"></div>
+<div class="toldo-barra"></div>
+</div>
+
+<div class="topo-fundo">
+<header class="nav container">
+<a class="logo" href="#" aria-label="Hotel Mar Azul, início"><svg role="img" aria-label="Logo do Hotel Mar Azul" width="46" height="46" viewBox="0 0 46 46"><rect width="46" height="46" rx="14" fill="#1D5FA8"/><circle cx="23" cy="20" r="9" fill="#F2B705"/><path d="M7 30 q4 -4 8 0 t8 0 t8 0 t8 0" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M7 37 q4 -4 8 0 t8 0 t8 0 t8 0" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".6"/></svg><span><span class="logo-nome" style="display:block">Mar Azul</span><span class="logo-sub" style="display:block">Hotel</span></span></a>
+<nav class="menu" aria-label="Principal">
+<a href="#quartos">Quartos</a>
+<a href="#comodidades">Comodidades</a>
+<a href="#localizacao">Localização</a>
+</nav>
+<a class="btn btn-sol" href="#reserva">Consultar datas</a>
+</header>
+
+<main class="hero container">
+<div class="hero-topo">
+<div class="hero-texto">
+<h1 class="sobe atraso-1">Seu quarto tem vista para o mar.</h1>
+<p class="sobe atraso-2">Quartos com varanda, café da manhã incluso e a praia a poucos passos da porta.</p>
+</div>
+<div class="hero-cena sobe atraso-3"><svg role="img" aria-label="Ilustração de praia com barco à vela e sol" viewBox="0 0 560 440" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BBD9E8"/><stop offset="1" stop-color="#FBEFC9"/></linearGradient></defs>
+<rect width="560" height="440" fill="url(#ceu)"/>
+<g class="sol"><circle cx="400" cy="190" r="64" fill="#F2B705"/></g>
+<rect y="250" width="560" height="190" fill="#1D5FA8"/>
+<g class="barco"><path d="M250 232 L250 150 L304 232 Z" fill="#FFFFFF"/><path d="M244 232 L244 170 L214 232 Z" fill="#F2B705"/><path d="M200 236 H320 L304 256 H216 Z" fill="#0B2540"/></g>
+<path class="onda-1" d="M-280 262 q35 -16 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 V330 H-280 Z" fill="#2C74C0"/>
+<path class="onda-2" d="M-280 300 q35 -16 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 V360 H-280 Z" fill="#164E8F"/>
+<path d="M0 372 Q140 340 300 366 T560 350 V440 H0 Z" fill="#F0DDB0"/>
+<rect x="436" y="318" width="5" height="70" fill="#0B2540"/><path d="M400 322 Q438 282 478 322 Z" fill="#1D5FA8"/><path d="M418 322 Q438 282 458 322 Z" fill="#FFFFFF"/>
+</svg></div>
+</div>
+
+<form class="reserva sobe atraso-4" id="reserva">
+<div class="campo"><label for="entrada">Entrada</label><input id="entrada" type="date" required></div>
+<div class="campo"><label for="saida">Saída</label><input id="saida" type="date" required></div>
+<div class="campo"><label for="hospedes">Hóspedes</label><input id="hospedes" type="number" min="1" max="5" value="2" required></div>
+<button class="btn btn-cobalto" type="submit">Simular consulta</button>
+</form>
+<p class="demo-feedback" id="demo-feedback" role="status" aria-live="polite" tabindex="-1"></p>
+</main>
+</div>
+
+<section class="secao container" id="quartos">
+<h2>Escolha o seu quarto</h2>
+<div class="lista-quartos">
+<article class="quarto">
+<div class="foto"><svg aria-hidden="true" viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice"><rect width="220" height="150" fill="#DDEFEE"/><rect y="118" width="220" height="32" fill="#E6D3A8"/><rect x="132" y="22" width="64" height="72" rx="4" fill="#BBD9E8"/><circle cx="176" cy="42" r="9" fill="#F2B705"/><rect x="132" y="56" width="64" height="38" fill="#1D5FA8"/><rect x="18" y="64" width="12" height="62" rx="3" fill="#0B2540"/><rect x="18" y="88" width="118" height="36" rx="6" fill="#FFFFFF"/><rect x="50" y="96" width="86" height="28" rx="5" fill="#1D5FA8"/><rect x="30" y="80" width="30" height="14" rx="6" fill="#FFFFFF"/></svg></div>
+<div class="quarto-info"><h3>Standard</h3><p>Cama queen, varanda, ar-condicionado e Wi-Fi. Até 2 hóspedes.</p></div>
+<div class="preco">Preço a definir pelo hotel</div>
+<a class="btn btn-contorno" href="#reserva">Consultar datas</a>
+</article>
+<article class="quarto">
+<div class="foto"><svg aria-hidden="true" viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice"><rect width="220" height="150" fill="#BBD9E8"/><circle cx="150" cy="52" r="20" fill="#F2B705"/><rect y="62" width="220" height="42" fill="#1D5FA8"/><path d="M0 74 q14 -6 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="#FFFFFF" stroke-width="2" fill="none" opacity=".7"/><rect y="104" width="220" height="46" fill="#E6D3A8"/><rect y="96" width="220" height="6" fill="#0B2540"/><rect x="30" y="96" width="4" height="12" fill="#0B2540"/><rect x="90" y="96" width="4" height="12" fill="#0B2540"/><rect x="150" y="96" width="4" height="12" fill="#0B2540"/><rect x="190" y="96" width="4" height="12" fill="#0B2540"/><rect x="30" y="118" width="46" height="8" rx="4" fill="#FFFFFF"/><rect x="30" y="126" width="4" height="14" fill="#0B2540"/><rect x="72" y="126" width="4" height="14" fill="#0B2540"/></svg></div>
+<div class="quarto-info"><h3>Superior vista mar</h3><p>Mais espaço, varanda de frente para o mar e minibar. Até 3 hóspedes.</p></div>
+<div class="preco">Preço a definir pelo hotel</div>
+<a class="btn btn-contorno" href="#reserva">Consultar datas</a>
+</article>
+<article class="quarto">
+<div class="foto"><svg aria-hidden="true" viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice"><rect width="220" height="150" fill="#E8F1F1"/><rect y="118" width="220" height="32" fill="#E6D3A8"/><rect x="84" y="20" width="52" height="46" rx="4" fill="#BBD9E8"/><circle cx="102" cy="36" r="7" fill="#F2B705"/><rect x="14" y="70" width="88" height="48" rx="6" fill="#FFFFFF"/><rect x="14" y="88" width="88" height="30" rx="5" fill="#1D5FA8"/><rect x="118" y="70" width="88" height="48" rx="6" fill="#FFFFFF"/><rect x="118" y="88" width="88" height="30" rx="5" fill="#F2B705"/><rect x="14" y="62" width="88" height="10" rx="4" fill="#0B2540"/><rect x="118" y="62" width="88" height="10" rx="4" fill="#0B2540"/></svg></div>
+<div class="quarto-info"><h3>Suíte família</h3><p>Dois ambientes, duas camas de casal e sala de estar. Até 5 hóspedes.</p></div>
+<div class="preco">Preço a definir pelo hotel</div>
+<a class="btn btn-contorno" href="#reserva">Consultar datas</a>
+</article>
+</div>
+</section>
+
+<section class="comodidades" id="comodidades">
+<div class="container">
+<h2>O que está incluso na diária</h2>
+<div class="lista-comodidades">
+<p><strong>Café da manhã</strong>Horário do café da manhã configurável para cada hotel.</p>
+<p><strong>Piscina</strong>Aberta o dia todo, com cadeiras e bar de apoio.</p>
+<p><strong>Wi-Fi</strong>Internet rápida nos quartos e nas áreas comuns.</p>
+<p><strong>Estacionamento</strong>Vaga própria para hóspedes, sem custo extra.</p>
+</div>
+</div>
+</section>
+
+<section class="secao container localizacao" id="localizacao">
+<div class="localizacao-texto">
+<h2>Perto do mar, no ritmo da sua viagem.</h2>
+<p>Uma localização litorânea apresentada de forma visual e convidativa.</p>
+<p>Endereço, check-in e check-out são definidos para cada estabelecimento.</p>
+</div>
+<div class="mapa"><svg role="img" aria-label="Mapa ilustrativo com o hotel perto do mar" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#E9F1E6"/><path d="M0 0 H150 C118 90 188 150 140 220 S160 280 148 300 H0 Z" fill="#BBD9E8"/><path d="M180 0 C200 120 230 200 210 300" stroke="#FFFFFF" stroke-width="14" fill="none"/><path d="M150 150 H400" stroke="#FFFFFF" stroke-width="10" fill="none"/><path d="M280 130 a16 16 0 1 1 32 0 c0 14 -16 34 -16 34 s-16 -20 -16 -34 Z" fill="#F2B705" stroke="#0B2540" stroke-width="3"/><circle cx="296" cy="130" r="5" fill="#0B2540"/></svg></div>
+</section>
+
+<section class="cta" id="contato">
+<div class="container">
+<div class="cta-texto">
+<h2>Planeje sua próxima estadia.</h2>
+<p>Este exemplo mostra como um site pode encaminhar visitantes para a consulta de datas.</p>
+</div>
+<div class="cta-botoes">
+<a class="btn btn-sol btn-grande" href="#reserva">Consultar datas</a>
+<button class="btn btn-branco btn-grande" type="button" data-demo-contact>Simular contato pelo WhatsApp</button>
+</div>
+</div>
+</section>
+
+<footer class="rodape container">
+<div>Hotel Mar Azul · marca fictícia</div>
+<div>Endereço e canais serão configurados para cada cliente.</div>
+<div>Template conceitual da Pegasus Websites.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

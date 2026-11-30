@@ -245,3 +245,30 @@ footer.foot{padding-bottom:0;background:#080d17;border-color:#ffffff12}
  .social-action{width:3rem;height:3rem}
  .contact-options{gap:.45rem}
 }
+/* Interactive showcase links for the new template examples */
+.demo-project-link{width:100%;margin-top:.9rem;white-space:normal}
+.preview-hotel .mini-site,.preview-market .mini-site{padding:.5rem;background:#f6f8f8;color:#152735}
+.preview-market .mini-site{background:#f3f7ec;color:#173321}
+.preview-hotel .mini-site-nav,.preview-market .mini-site-nav{color:#4d5c63}
+.preview-hotel .mini-site-nav b{color:#155b81}
+.preview-market .mini-site-nav b{color:#14543f}
+.preview-hotel .mini-site-hero,.preview-market .mini-site-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:.5rem;min-height:8rem;padding:.6rem 0}
+.preview-hotel .mini-site-copy strong,.preview-market .mini-site-copy strong{font-size:clamp(1rem,2vw,1.6rem);line-height:1.05}
+.demo-scene{position:relative;min-height:7.5rem;overflow:hidden;border-radius:12px;display:grid;place-items:center}
+.demo-scene-hotel{background:linear-gradient(#d5ecf2 0 44%,#2879a5 45% 73%,#e9d5ae 74%)}
+.demo-scene-hotel:before{content:'';position:absolute;width:3.1rem;height:3.1rem;right:18%;top:12%;border-radius:50%;background:#ffc45d;box-shadow:0 0 28px #ffe3a0}
+.demo-scene-hotel span{position:absolute;z-index:1;right:20%;top:14%;color:#fff;font-size:1.5rem}
+.demo-scene-hotel i{position:absolute;z-index:1;left:8%;bottom:14%;color:#fff;font-style:normal;font-weight:700;letter-spacing:.25rem}
+.demo-scene-market{background:linear-gradient(145deg,#e9f6d9,#c8e8af 55%,#f8d18c)}
+.demo-scene-market span{font-size:3.4rem;filter:drop-shadow(0 8px 10px #183a1f28)}
+.demo-scene-market b{position:absolute;right:8%;bottom:14%;font-size:1.35rem}
+/* Preview card for a customizable local-business site */
+.preview-commerce .mini-site{background:#f6f7f4;color:#202d34}
+.preview-commerce .mini-site-nav{color:#58656d}
+.preview-commerce .mini-site-nav b{color:#245b72}
+.preview-commerce .mini-site-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:.5rem;min-height:8rem;padding:.6rem 0}
+.preview-commerce .mini-site-copy strong{font-size:clamp(1rem,2vw,1.6rem);line-height:1.05}
+.demo-scene-commerce{background:linear-gradient(145deg,#e5effd,#e8e0ff 56%,#f9e8cf)}
+.demo-scene-commerce:before{content:'';position:absolute;inset:16% 15%;border:1px solid #ffffffb5;border-radius:16px;background:linear-gradient(145deg,#ffffffc9,#ffffff45);box-shadow:0 12px 28px #2d3a631b}
+.demo-scene-commerce span{position:absolute;z-index:1;top:23%;left:24%;color:#2979a8;font-size:2rem}
+.demo-scene-commerce b{position:absolute;z-index:1;right:22%;bottom:21%;color:#704bc9;font-size:1.55rem}

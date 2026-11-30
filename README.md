@@ -19,3 +19,11 @@ Site estático em HTML, CSS e JavaScript. Abra `index.html` para visualizar ou p
 
 ## Atualização: contato na página inicial
 Os botões de orçamento levam à seção `#contato`, no fim de `index.html`, com canais de WhatsApp e Instagram e formulário. O envio abre o WhatsApp com a mensagem preenchida. Como o número comercial ainda não foi informado, a pessoa escolhe o destinatário no próprio WhatsApp. `contato.html` agora só redireciona para essa seção.
+
+## Templates demonstrativos
+
+- exemplos/hotel/: demonstração de página para hotel, com consulta de datas apenas simulada no navegador.
+- exemplos/mercado/: demonstração de mercado com encartes e ofertas visuais; preços e condições são cenográficos.
+- Os dois templates são acessíveis pela seção “Exemplos de páginas que podemos criar” da página inicial.
+- Marcas, ofertas e informações de contato nos templates são fictícias. Os botões de demonstração não abrem WhatsApp, não fazem ligações e não enviam dados.
+- Para transformar um template em um projeto real, substitua o conteúdo ilustrativo pelos dados autorizados do cliente e configure os canais de contato antes de publicar aquele template como site de negócio.
