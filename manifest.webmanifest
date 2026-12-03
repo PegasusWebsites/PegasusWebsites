@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Pegasus Hub",
+  "short_name": "Pegasus Hub",
+  "description": "Gestão comercial e operacional da Pegasus Websites.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090e16",
+  "theme_color": "#0a0f18",
+  "categories": ["business", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

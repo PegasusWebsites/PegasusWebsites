@@ -1,0 +1,177 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function authorized() {
+      return signedIn() && request.auth.uid in [
+        'KPsOvdg00PS2M8J3BAfCdzgaDG23',
+        'G5Rton86FRUKVtDVNnvtbI09d8W2'
+      ];
+    }
+
+    function validCompany(data) {
+      return data.keys().hasAll(['name', 'status', 'ownerUid', 'doNotContact', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'name', 'contactName', 'segment', 'phone', 'whatsapp', 'email', 'instagram', 'site',
+          'address', 'city', 'state', 'ownerName', 'source', 'status', 'digitalStatus',
+          'lastContactAt', 'contactOutcome', 'contactPreference', 'followUpAt', 'noAnswerAttempts',
+          'notes', 'doNotContact', 'ownerUid', 'osmId', 'taxId', 'latitude', 'longitude',
+          'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 180
+        && data.status in ['Nova', 'Contato iniciado', 'Sem resposta', 'Somente ligações', 'Interessada', 'Em negociação', 'Retornar', 'Cliente', 'Sem interesse']
+        && data.ownerUid is string
+        && data.doNotContact is bool
+        && data.createdAt is timestamp && data.updatedAt is timestamp
+        && (!('contactName' in data) || data.contactName is string)
+        && (!('segment' in data) || data.segment is string)
+        && (!('phone' in data) || data.phone is string)
+        && (!('whatsapp' in data) || data.whatsapp is string)
+        && (!('email' in data) || data.email is string)
+        && (!('instagram' in data) || data.instagram is string)
+        && (!('site' in data) || data.site is string)
+        && (!('address' in data) || data.address is string)
+        && (!('city' in data) || data.city is string)
+        && (!('state' in data) || data.state is string)
+        && (!('ownerName' in data) || data.ownerName is string)
+        && (!('source' in data) || data.source is string)
+        && (!('digitalStatus' in data) || data.digitalStatus in ['Não verificado', 'Possui site', 'Sem site cadastrado', 'Ausência verificada manualmente'])
+        && (!('lastContactAt' in data) || data.lastContactAt is string)
+        && (!('contactOutcome' in data) || data.contactOutcome in ['', 'Atendeu', 'Não atendeu', 'WhatsApp'])
+        && (!('contactPreference' in data) || data.contactPreference in ['', 'Ambos', 'Somente WhatsApp', 'Somente ligações'])
+        && (!('followUpAt' in data) || data.followUpAt is string)
+        && (!('noAnswerAttempts' in data) || (data.noAnswerAttempts is int && data.noAnswerAttempts >= 0 && data.noAnswerAttempts <= 2))
+        && (!('notes' in data) || data.notes is string)
+        && (!('osmId' in data) || data.osmId is string)
+        && (!('taxId' in data) || (data.taxId is string && data.taxId.size() <= 14))
+        && (!('latitude' in data) || data.latitude == null || data.latitude is number)
+        && (!('longitude' in data) || data.longitude == null || data.longitude is number);
+    }
+    function validProject(data) {
+      return data.keys().hasAll(['name', 'status', 'progress', 'ownerUid', 'startDate', 'dueDate', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'name', 'companyId', 'ownerName', 'description', 'startDate', 'dueDate', 'status', 'progress',
+          'siteUrl', 'repositoryUrl', 'notes', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 180
+        && data.status in ['Aguardando início', 'Briefing', 'Desenvolvimento', 'Revisão', 'Entregue']
+        && data.progress is int && data.progress >= 0 && data.progress <= 100
+        && data.ownerUid is string && data.startDate is string && data.dueDate is string
+        && data.createdAt is timestamp && data.updatedAt is timestamp
+        && (!('companyId' in data) || data.companyId is string)
+        && (!('ownerName' in data) || data.ownerName is string)
+        && (!('description' in data) || data.description is string)
+        && (!('siteUrl' in data) || data.siteUrl is string)
+        && (!('repositoryUrl' in data) || data.repositoryUrl is string)
+        && (!('notes' in data) || data.notes is string);
+    }
+
+    function validActivity(data) {
+      return data.keys().hasAll(['title', 'description', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'description', 'icon', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 180
+        && data.description is string && data.description.size() <= 500
+        && data.ownerUid is string
+        && data.createdAt is timestamp && data.updatedAt is timestamp
+        && (!('icon' in data) || data.icon is string);
+    }
+
+    function validUser(data) {
+      return data.keys().hasOnly(['displayName', 'email', 'updatedAt'])
+        && data.displayName is string && data.displayName.size() <= 100
+        && data.email is string && data.email.size() <= 254
+        && data.updatedAt is timestamp;
+    }
+
+    function validSettings(data) {
+      return data.keys().hasOnly(['outreachTemplate', 'interfaceDensity', 'updatedAt'])
+        && data.updatedAt is timestamp
+        && (!('outreachTemplate' in data) || (data.outreachTemplate is string && data.outreachTemplate.size() <= 1200))
+        && (!('interfaceDensity' in data) || data.interfaceDensity in ['comfortable', 'compact']);
+    }
+
+    function validMapApiRateLimit(data) {
+      return data.keys().hasOnly(['lastNominatimAt', 'lastOverpassAt', 'updatedAt'])
+        && data.keys().hasAll(['updatedAt'])
+        && data.updatedAt is timestamp
+        && (!('lastNominatimAt' in data) || data.lastNominatimAt is int)
+        && (!('lastOverpassAt' in data) || data.lastOverpassAt is int);
+    }
+
+    function validMeeting(data) {
+      return data.keys().hasAll(['title', 'companyId', 'companyName', 'startsAt', 'status', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'companyId', 'companyName', 'startsAt', 'status', 'notes', 'ownerName', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 180
+        && data.companyId is string && data.companyId.size() > 0 && data.companyId.size() <= 200
+        && data.companyName is string && data.companyName.size() > 0 && data.companyName.size() <= 180
+        && data.startsAt is string && data.startsAt.size() >= 16 && data.startsAt.size() <= 32
+        && data.status in ['Agendada', 'Concluída', 'Cancelada']
+        && data.ownerUid is string
+        && data.createdAt is timestamp && data.updatedAt is timestamp
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000))
+        && (!('ownerName' in data) || (data.ownerName is string && data.ownerName.size() <= 100));
+    }
+
+    match /meetings/{meetingId} {
+      allow read: if authorized();
+      allow create: if authorized() && validMeeting(request.resource.data)
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if authorized() && validMeeting(request.resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if authorized();
+    }
+    match /companies/{companyId} {
+      allow read: if authorized();
+      allow create: if authorized() && validCompany(request.resource.data)
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if authorized() && validCompany(request.resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if authorized();
+    }
+
+    match /projects/{projectId} {
+      allow read: if authorized();
+      allow create: if authorized() && validProject(request.resource.data)
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if authorized() && validProject(request.resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if authorized();
+    }
+
+    match /activities/{activityId} {
+      allow read: if authorized();
+      allow create: if authorized() && validActivity(request.resource.data)
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow read: if authorized() && request.auth.uid == userId;
+      allow create, update: if authorized() && request.auth.uid == userId && validUser(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /settings/{userId} {
+      allow read: if authorized() && request.auth.uid == userId;
+      allow create, update: if authorized() && request.auth.uid == userId && validSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /settings/_map_api_rate_limit {
+      allow read: if authorized();
+      allow create, update: if authorized() && validMapApiRateLimit(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Every collection not listed above is closed to client access.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
