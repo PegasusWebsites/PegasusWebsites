@@ -272,3 +272,11 @@ footer.foot{padding-bottom:0;background:#080d17;border-color:#ffffff12}
 .demo-scene-commerce:before{content:'';position:absolute;inset:16% 15%;border:1px solid #ffffffb5;border-radius:16px;background:linear-gradient(145deg,#ffffffc9,#ffffff45);box-shadow:0 12px 28px #2d3a631b}
 .demo-scene-commerce span{position:absolute;z-index:1;top:23%;left:24%;color:#2979a8;font-size:2rem}
 .demo-scene-commerce b{position:absolute;z-index:1;right:22%;bottom:21%;color:#704bc9;font-size:1.55rem}
+/* Preview card for the Ponto Brasa hamburger demo */
+.preview-ponto-brasa .mini-site{background:#211a16;color:#fff4e7}
+.preview-ponto-brasa .mini-site-nav{color:#cfc0b1}
+.preview-ponto-brasa .mini-site-nav b{color:#f6b33d}
+.preview-ponto-brasa .mini-site-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:.5rem;min-height:8rem;padding:.6rem 0}
+.preview-ponto-brasa .mini-site-copy strong{font-size:clamp(1rem,2vw,1.6rem);line-height:1.05;color:#fff4e7}
+.demo-scene-ponto-brasa{background:radial-gradient(ellipse at center,#7b3c1b 0%,#321d14 65%,#211a16 100%)}
+.demo-scene-ponto-brasa img{position:relative;z-index:1;width:92%;max-height:100%;object-fit:contain;filter:drop-shadow(0 12px 10px #0009)}

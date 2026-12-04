@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Demonstração de site para hamburgueria: cardápio visual, animação interativa e informações ilustrativas.">
+<title>Ponto Brasa — demonstração de site para hamburgueria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="demo-banner"><span><strong>Template demonstrativo</strong>Ponto Brasa, preços, horários e contatos são ilustrativos.</span><a href="../../index.html#portfolio">Voltar ao site da Pegasus</a></aside>
+<p class="demo-feedback" id="demo-feedback" role="status" aria-live="polite" tabindex="-1"></p>
+<svg class="filter-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <filter id="meat-isolate" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" result="hue-score" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        -.5 1.5 -1 0 0" />
+      <feComponentTransfer in="hue-score" result="meat-mask">
+        <feFuncA type="linear" slope="-5" intercept="1.8" />
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="meat-mask" operator="in" />
+    </filter>
+  </defs>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Ponto Brasa"><i></i>Ponto Brasa</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#como-pedir">Como pedir</a>
+      <a href="#mapa">Onde estamos</a>
+      <a href="#pedir">Contato</a>
+    </nav>
+    <a class="btn sm" href="#demo-feedback" data-demo-contact>Pedir no WhatsApp</a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy" aria-hidden="true">
+      <p class="eyebrow">HAMBÚRGUER ARTESANAL <span>·</span> FEITO NA BRASA</p>
+      <h1>Hambúrguer feito na brasa, do jeito certo.</h1>
+      <p class="lead">Pão macio, carne suculenta e ingredientes frescos em camadas bem pensadas. Conheça um exemplo de cardápio digital para hamburgueria.</p>
+      <div class="cta">
+        <a class="btn" href="#demo-feedback" data-demo-contact>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7a11 11 0 0 1-4.500-4c-.3-.5-1.100-1.500-1.100-2.800 0-1.300.7-1.900.9-2.200.3-.3.600-.3.800-.3h.600c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.500-.4.500c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2 1.100 1 2.100 1.300 2.400 1.400.3.100.5.100.6-.1l.9-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400Z"/></svg>
+          Pedir agora
+        </a>
+        <a class="btn ghost" href="#cardapio">Ver cardápio</a>
+      </div>
+      <ul class="facts">
+        <li><b>180 g</b><span>de carne na brasa</span></li>
+        <li><b>30 min</b><span>tempo médio de entrega</span></li>
+        <li><b>Todo dia</b><span>das 18h às 23h30</span></li>
+      </ul>
+    </div>
+
+    <div class="stage" aria-label="Hambúrguer que se abre conforme a rolagem da página">
+      <div class="product-scene" aria-hidden="true">
+        <div class="stage-halo"></div>
+        <img class="burger-closed" src="burger-closed.png" width="768" height="512" alt="">
+        <div class="exploded-layers" aria-hidden="true">
+          <img class="ingredient-piece piece-top" src="burger-open.png" width="768" height="1152" alt="">
+          <img class="ingredient-piece piece-tomato" src="burger-open.png" width="768" height="1152" alt="">
+          <img class="ingredient-piece piece-cheese" src="burger-cheese-clean.png" width="768" height="1152" alt="">
+          <img class="ingredient-piece piece-cheese-tip" src="burger-cheese-clean.png" width="768" height="1152" alt="">
+          <img class="ingredient-piece piece-patty" src="burger-patty-clean-v2.png" width="768" height="1152" alt="">
+          <img class="ingredient-piece piece-lettuce" src="burger-open.png" width="768" height="1152" alt="">
+          <img class="ingredient-piece piece-bottom" src="burger-open.png" width="768" height="1152" alt="">
+        </div>
+        <div class="ingredient-notes">
+          <span class="ingredient-note note-1"><b>01</b> Pão brioche</span>
+          <span class="ingredient-note note-2"><b>02</b> Tomate fresco</span>
+          <span class="ingredient-note note-3"><b>03</b> Cheddar derretido</span>
+          <span class="ingredient-note note-4"><b>04</b> Carne na brasa · 180 g</span>
+          <span class="ingredient-note note-5"><b>05</b> Alface crocante</span>
+          <span class="ingredient-note note-6"><b>06</b> Pão tostado</span>
+        </div>
+      </div>
+      <p class="hint"><span class="hint-mark" aria-hidden="true">↓</span> Role para abrir</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="cardapio">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Escolha o seu tipo de lanche</h2>
+      <p>Toque em um item para abrir o WhatsApp com o pedido já escrito.</p>
+    </div>
+    <div class="cats">
+      <div class="cat reveal" style="--c:var(--red)">
+        <h3><i></i>Clássicos</h3><p>Carne na brasa, pão brioche e molho da casa.</p>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Brasa Clássico</b><span>Carne 180 g, queijo, alface, tomate e molho da casa</span><strong>R$ 29</strong></a>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Cheddar Duplo</b><span>Duas carnes, cheddar cremoso e cebola caramelizada</span><strong>R$ 36</strong></a>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Bacon Brasa</b><span>Carne, bacon crocante, queijo e maionese defumada</span><strong>R$ 34</strong></a>
+      </div>
+      <div class="cat reveal" style="--c:var(--mustard)">
+        <h3><i></i>Smash</h3><p>Carne prensada na chapa, bordas crocantes.</p>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Smash Simples</b><span>Uma carne prensada, queijo prato e picles</span><strong>R$ 24</strong></a>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Smash Duplo</b><span>Duas carnes prensadas, cheddar e molho especial</span><strong>R$ 32</strong></a>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Smash Pimenta</b><span>Carne prensada, pepper jack e geleia de pimenta</span><strong>R$ 31</strong></a>
+      </div>
+      <div class="cat reveal" style="--c:#C98A2B">
+        <h3><i></i>Frango</h3><p>Leves por fora, suculentos por dentro.</p>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Frango Crocante</b><span>Filé empanado, alface, tomate e maionese de ervas</span><strong>R$ 28</strong></a>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Grelhado ao Mel</b><span>Filé grelhado, queijo, rúcula e molho de mostarda e mel</span><strong>R$ 30</strong></a>
+      </div>
+      <div class="cat reveal" style="--c:#6AA84F">
+        <h3><i></i>Veggie e porções</h3><p>Opções sem carne e acompanhamentos.</p>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Veggie de Grão-de-bico</b><span>Burger vegetal, tomate, alface e molho de ervas</span><strong>R$ 29</strong></a>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Batata rústica</b><span>Porção com alecrim e maionese defumada</span><strong>R$ 18</strong></a>
+        <a class="item" href="#demo-feedback" data-demo-contact><b>Anéis de cebola</b><span>Empanados e bem crocantes</span><strong>R$ 20</strong></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-pedir">
+  <div class="wrap">
+    <div class="head reveal"><h2>Pedir é rápido</h2><p>Sem aplicativo e sem cadastro.</p></div>
+    <ol class="steps reveal">
+      <li><h3>Escolha o lanche</h3><p>Veja o cardápio e toque no item que quiser.</p></li>
+      <li><h3>Confirme no WhatsApp</h3><p>A mensagem já vai pronta. Informe endereço e forma de pagamento.</p></li>
+      <li><h3>Receba quentinho</h3><p>Seu pedido sai da brasa e chega em cerca de 30 minutos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="mapa">
+  <div class="wrap">
+    <div class="head reveal"><h2>Onde estamos</h2><p>Rua das Brasas, 120, Centro. Entregamos em até 5 km.</p></div>
+    <div class="map reveal">
+      <svg class="m" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrativo com a localização da hamburgueria e a área de entrega">
+        <defs><pattern id="bl" width="26" height="26" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="20" height="20" rx="3" fill="var(--m-block)"/></pattern><path id="av" d="M0 330L800 70"/></defs>
+        <rect width="800" height="420" fill="var(--m-land)"/><rect width="800" height="420" fill="url(#bl)"/>
+        <path d="M-10 346C140 306 250 412 410 376S690 316 810 354V430H-10Z" fill="var(--m-water)"/>
+        <rect x="610" y="36" width="144" height="92" rx="16" fill="var(--m-park)"/><rect x="232" y="150" width="112" height="86" rx="16" fill="var(--m-park)"/>
+        <g stroke="var(--m-road)" stroke-width="12" stroke-linecap="round" fill="none"><path d="M0 130H800M0 282H800M180 0V420M388 0V420M690 0V420"/></g>
+        <path d="M0 330L800 70" stroke="#F5CD66" stroke-width="18" stroke-linecap="round"/>
+        <text><textPath href="#av" startOffset="14%" fill="#7A5A10" style="fill:#7A5A10">Av. Central</textPath></text>
+        <text x="420" y="134">Rua das Brasas</text><text x="632" y="86">Praça Verde</text><text x="252" y="196">Parque</text><text x="250" y="398">Rio Brasa</text>
+        <g transform="translate(500 210)"><circle class="area" r="130" fill="#D8432F" fill-opacity=".07" stroke="#D8432F" stroke-width="1.500"/><circle class="ring" r="30" fill="#D8432F"/><circle class="ring" r="30" fill="#D8432F"/>
+          <g class="pin"><ellipse cx="0" cy="2" rx="12" ry="4" fill="#000" opacity=".25"/><path d="M0 0c-12-16-18-24-18-34a18 18 0 1 1 36 0c0 10-6 18-18 34Z" fill="#D8432F" stroke="#fff" stroke-width="3"/><circle cy="-34" r="6.500" fill="#fff"/></g></g>
+      </svg>
+      <div class="map-card">
+        <h3>Ponto Brasa</h3>
+        <p>Rua das Brasas, 120, Centro<br>Entrega em até 5 km</p>
+        <div class="open"><i></i>Aberto agora, fecha às 23h30</div>
+        <a class="btn sm" href="#demo-feedback" data-demo-contact>Pedir entrega</a>
+      </div>
+      <span class="map-note">Mapa ilustrativo</span>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="pedir">
+  <div class="wrap">
+    <div class="box reveal">
+      <div>
+        <h2>Bateu a fome? Chame a gente.</h2>
+        <p>Atendemos todos os dias, das 18h às 23h30, com entrega na cidade.</p>
+      </div>
+      <a class="btn" href="#demo-feedback" data-demo-contact>Pedir no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Ponto Brasa. Marca fictícia para demonstração.</span><span>Rua das Brasas, 120 · Centro</span></div>
+</footer>
+
+<a class="fab" href="#demo-feedback" data-demo-contact aria-label="Pedir pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7a11 11 0 0 1-4.500-4c-.3-.5-1.100-1.500-1.100-2.800 0-1.300.7-1.900.9-2.200.3-.3.600-.3.800-.3h.600c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.500-.4.500c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2 1.100 1 2.100 1.300 2.400 1.400.3.100.5.100.6-.1l.9-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400Z"/></svg>
+</a>
+<script src="script.js" defer></script>
+</body>
+</html>
