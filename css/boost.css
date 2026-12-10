@@ -83,6 +83,7 @@ footer.foot{padding-bottom:0;background:#080d17;border-color:#ffffff12}
 .footer-brand{display:flex;align-items:flex-start;gap:1rem}
 .footer-brand .footer-mark{display:grid;place-items:center;flex:0 0 3.25rem;width:3.25rem;height:3.25rem;margin:0;border:1px solid #8bcfff30;border-radius:15px;background:linear-gradient(145deg,#ffffff0c,#168bff0a);box-shadow:inset 0 1px 0 #ffffff18,0 10px 25px #0003}
 .footer-brand .footer-mark img{display:block;width:2.5rem;height:2.5rem;object-fit:contain}
+.logo picture,.footer-brand .footer-mark picture{display:contents}
 .footer-brand>p{max-width:340px;padding-top:.15rem}
 .footer-nav h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:#90a5bf}
 .footer-nav ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem 1.25rem}

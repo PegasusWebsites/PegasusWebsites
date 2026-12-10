@@ -43,11 +43,11 @@ function applyTheme(){
 }
 
 function makeLogo(){
- return '<a class="logo" href="index.html" aria-label="Pegasus Websites, início"><img src="logo.png" alt="Pegasus Websites" width="130" height="130"></a>';
+ return '<a class="logo" href="index.html" aria-label="Pegasus Websites, início"><picture><source srcset="logo.webp" type="image/webp"><img src="logo.png" alt="Pegasus Websites" width="130" height="130" decoding="async" fetchpriority="high"></picture></a>';
 }
 
 function makeFooterMark(){
- return '<a class="footer-mark" href="index.html" aria-label="Pegasus Websites, início"><img src="logo1.png" alt="" width="52" height="52" loading="lazy"></a>';
+ return '<a class="footer-mark" href="index.html" aria-label="Pegasus Websites, início"><picture><source srcset="logo1.webp" type="image/webp"><img src="logo1.png" alt="" width="52" height="52" loading="lazy" decoding="async"></picture></a>';
 }
 
 var links = [
