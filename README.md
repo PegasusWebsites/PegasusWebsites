@@ -24,7 +24,8 @@ Os botões de orçamento levam à seção `#contato`, no fim de `index.html`, co
 
 - exemplos/hotel/: demonstração de página para hotel, com consulta de datas apenas simulada no navegador.
 - exemplos/mercado/: demonstração de mercado com encartes e ofertas visuais; preços e condições são cenográficos.
-- Os dois templates são acessíveis pela seção “Exemplos de páginas que podemos criar” da página inicial.
+- exemplos/ponto-brasa/: demonstração de hamburgueria com pedido simulado no navegador; imagens e dados ilustrativos.
+- exemplos/chaveon/: demonstração de chaveiro com marca, conteúdo e canais de atendimento fictícios.
+- Os quatro templates são acessíveis pela seção “Exemplos de páginas que podemos criar” da página inicial.
 - Marcas, ofertas e informações de contato nos templates são fictícias. Os botões de demonstração não abrem WhatsApp, não fazem ligações e não enviam dados.
 - Para transformar um template em um projeto real, substitua o conteúdo ilustrativo pelos dados autorizados do cliente e configure os canais de contato antes de publicar aquele template como site de negócio.
-- exemplos/ponto-brasa/: demonstração de hamburgueria com pedido simulado no navegador; as imagens e os dados são ilustrativos.

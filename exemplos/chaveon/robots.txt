@@ -1,0 +1,8 @@
+# O site de demonstração usa <meta name="robots" content="noindex">.
+# Os robôs precisam conseguir ler a página para enxergar o noindex,
+# por isso o rastreamento fica liberado.
+User-agent: *
+Allow: /
+
+# Troque pelo domínio real:
+Sitemap: https://www.seudominio.com.br/sitemap.xml

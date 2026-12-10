@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- SEO. Ao publicar para um cliente real, atualize também estes campos (ver README). -->
+<title>ChaveON | Chaveiro 24 horas residencial, automotivo e comercial</title>
+<meta name="description" content="Chaveiro 24 horas: residencial, automotivo, chaves codificadas, comercial e fechaduras digitais. Peça atendimento pelo WhatsApp.">
+<!-- DEMONSTRAÇÃO: mantenha noindex até personalizar para uma empresa real -->
+<meta name="robots" content="noindex, nofollow">
+<!-- <link rel="canonical" href="https://www.seudominio.com.br/"> -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ChaveON">
+<meta property="og:title" content="ChaveON | A chave certa, na hora certa">
+<meta property="og:description" content="Soluções residenciais, automotivas e comerciais. Atendimento 24 horas.">
+<meta property="og:image" content="assets/images/og-chaveon.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090909">
+
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+<link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Decide tema e abertura antes da primeira pintura (evita "piscar"). -->
+<script>
+(function (d) {
+  var h = d.documentElement, t = null, seen = null;
+  h.classList.add('js');
+  try { t = localStorage.getItem('tema'); } catch (e) {}
+  if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  h.setAttribute('data-theme', t);
+  try { seen = sessionStorage.getItem('abertura'); } catch (e) {}
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lite = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2 ||
+             (navigator.connection && navigator.connection.saveData);
+  if (lite) h.classList.add('lite');
+  var previewIntro = new URLSearchParams(location.search).get('intro') === '1';
+  if (((!seen && location.hash.length < 2) || previewIntro) && !reduce) h.classList.add('intro');
+})(document);
+</script>
+
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+
+<body>
+
+<!-- ===================== Sprite de ícones próprios ===================== -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="marca" viewBox="0 0 48 48">
+    <path d="M32 18.8A13 13 0 1 1 16 18.8" fill="none" stroke="currentColor" stroke-width="6"/>
+    <path d="M21 31V7l3-4 3 4h7v5h-7v3h5v4.5h-5V31z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-casa" viewBox="0 0 32 32"><path d="M4 14 16 4l12 10M7 12v16h18V12"/><path d="M16 15a3 3 0 0 1 1.6 5.5L19 25h-6l1.4-4.500A3 3 0 0 1 16 15z"/></symbol>
+  <symbol id="i-carro" viewBox="0 0 32 32"><path d="M5 22v-7l3.500-8h15l3.500 8v7zM5 15h22M8 22v4M24 22v4"/><path d="M9.500 18.500h3M19.500 18.500h3"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 32 32"><path d="M9 9h14v14H9zM13 13h6v6h-6zM13 4v5M19 4v5M13 23v5M19 23v5M4 13h5M4 19h5M23 13h5M23 19h5"/></symbol>
+  <symbol id="i-teclado" viewBox="0 0 32 32"><path d="M9 3h14v26H9z"/><path d="M13 8h.1M16 8h.1M19 8h.1M13 12h.1M16 12h.1M19 12h.1M13 16h.1M16 16h.1M19 16h.1" stroke-width="2.600"/><path d="M13 23h10"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 32 32"><path d="M4 28h24M6 28V8h20v20M4 8l2-4h20l2 4zM9 12h14M9 16h14M9 20h14"/><path d="M14 24h4"/></symbol>
+  <symbol id="i-24" viewBox="0 0 32 32"><path d="M27.500 12A12 12 0 1 0 28 16"/><path d="M28 5v7h-7"/><path d="M16 9v7l5 3"/></symbol>
+  <symbol id="i-chave" viewBox="0 0 32 32"><path d="M10 10a6 6 0 1 0 .1 12A6 6 0 0 0 10 10zM16 16h13M24 16v5M29 16v4"/><path d="M10 16h.1" stroke-width="3"/></symbol>
+  <symbol id="i-moderno" viewBox="0 0 32 32"><path d="M6 12h12v16H6zM9 23h6"/><path d="M22 14a7 7 0 0 0-6-6M27 14A12 12 0 0 0 16 3"/></symbol>
+  <symbol id="i-duplo" viewBox="0 0 32 32"><path d="M3 14 11 6l8 8M5 13v13h9"/><path d="M14 26v-6l3-5h9l3 5v6zM14 20h15M17 26v3M26 26v3"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 32 32"><path d="M16 3 27 7v9c0 7-5 11-11 13C10 27 5 23 5 16V7z"/><path d="M16 11a3 3 0 0 1 1.600 5.500L19 21h-6l1.400-4.500A3 3 0 0 1 16 11z"/></symbol>
+  <symbol id="i-claro" viewBox="0 0 32 32"><path d="M7 3h13l6 6v20H7zM20 3v6h6"/><path d="m11 19 4 4 7-8"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 32 32"><path d="M5 6h22v16H15l-7 6v-6H5z"/><path d="M11 12h10M11 16h6"/></symbol>
+  <symbol id="i-whats" viewBox="0 0 24 24"><path d="M12 2.500a9.500 9.500 0 0 0-8.100 14.400L2.500 21.500l4.700-1.300A9.500 9.500 0 1 0 12 2.500z" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M8.600 7.300c.4-.4 1.2-.5 1.500.1l1.100 2.500c.1.300 0 .6-.8 1.500.8 1.600 2 2.700 3.700 3.500.8-.9 1-1.2 1.4-1l2.4 1.200c.4.200.3 1.300-.5 2.1-.9.9-2.300 1.100-3.8.6-3.600-1.200-6.300-4.200-6.800-6.600-.3-1.5.8-2.9 1.8-3.900z" fill="currentColor"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s-7-7-7-12.500a7 7 0 0 1 14 0C19 15 12 22 12 22zM12 7a2.500 2.500 0 1 0 .1 5A2.500 2.500 0 0 0 12 7z"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 .1 8A4 4 0 0 0 12 8zM12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M19.100 4.900 17 7M7 17l-2.100 2.100"/></symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 15A8.500 8.500 0 0 1 9 4a8.500 8.500 0 1 0 11 11z"/></symbol>
+  <symbol id="i-seta-e" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-seta-d" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-descer" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24"><path d="m12 3 2.700 5.800 6.300.7-4.700 4.300 1.300 6.200-5.600-3.200L6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></symbol>
+</svg>
+
+<!-- ===================== Animação de abertura ===================== -->
+<div class="abertura" id="abertura" aria-hidden="true">
+  <div class="abertura__porta abertura__porta--e"></div>
+  <div class="abertura__porta abertura__porta--d"></div>
+  <div class="abertura__palco">
+    <svg class="abertura__cena" viewBox="0 0 720 460" aria-hidden="true">
+      <defs>
+        <linearGradient id="af-aco" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#30343a"/><stop offset=".18" stop-color="#b7bdc4"/>
+          <stop offset=".36" stop-color="#4a5058"/><stop offset=".55" stop-color="#e1e5e9"/>
+          <stop offset=".72" stop-color="#626a73"/><stop offset="1" stop-color="#24282e"/>
+        </linearGradient>
+        <linearGradient id="af-casco-lado" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#5c6168"/><stop offset=".24" stop-color="#23262b"/><stop offset="1" stop-color="#090a0c"/>
+        </linearGradient>
+        <linearGradient id="af-casco-frente" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#626a72"/><stop offset=".18" stop-color="#25292e"/>
+          <stop offset=".5" stop-color="#111316"/><stop offset=".82" stop-color="#2c3036"/>
+          <stop offset="1" stop-color="#08090a"/>
+        </linearGradient>
+        <linearGradient id="af-placa" x1="0" y1="0" x2=".8" y2="1">
+          <stop stop-color="#41464d"/><stop offset=".28" stop-color="#181b1f"/>
+          <stop offset=".72" stop-color="#0b0c0e"/><stop offset="1" stop-color="#353a40"/>
+        </linearGradient>
+        <radialGradient id="af-miolo-metal" cx=".34" cy=".25">
+          <stop stop-color="#737a81"/><stop offset=".26" stop-color="#292e34"/>
+          <stop offset=".72" stop-color="#111316"/><stop offset="1" stop-color="#555b62"/>
+        </radialGradient>
+        <linearGradient id="af-ouro" x1="0" y1="0" x2=".16" y2="1">
+          <stop stop-color="#fff4bd"/><stop offset=".2" stop-color="#ffe273"/>
+          <stop offset=".48" stop-color="#e5a900"/><stop offset=".72" stop-color="#9d6500"/>
+          <stop offset=".88" stop-color="#ffd548"/><stop offset="1" stop-color="#704300"/>
+        </linearGradient>
+        <linearGradient id="af-ouro-lado" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#c58c08"/><stop offset="1" stop-color="#553500"/>
+        </linearGradient>
+        <radialGradient id="af-aura">
+          <stop stop-color="#ffc400" stop-opacity=".3"/><stop offset=".45" stop-color="#a56c00" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#090909" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="af-desfoque" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="12"/>
+        </filter>
+      </defs>
+      <ellipse class="af-sombra" cx="365" cy="406" rx="171" ry="25"/>
+      <ellipse class="af-aura" cx="360" cy="244" rx="255" ry="236"/>
+      <path class="af-haste-fixa" d="M286 207V139"/>
+      <g class="af-haste-movel">
+        <path class="af-haste-metal" d="M286 139V118C286 75 319 42 360 42S434 75 434 118V207"/>
+        <path class="af-haste-luz" d="M292 136V118C292 79 322 49 360 49S428 79 428 118V167"/>
+      </g>
+      <path class="af-casco__lateral" d="M220 202Q220 166 256 166H464Q500 166 500 202V355Q500 391 464 391H256Q220 391 220 355Z" transform="translate(15 13)"/>
+      <path class="af-casco" d="M220 202Q220 166 256 166H464Q500 166 500 202V355Q500 391 464 391H256Q220 391 220 355Z"/>
+      <path class="af-casco__placa" d="M236 204Q236 183 257 183H463Q484 183 484 204V352Q484 373 463 373H257Q236 373 236 352Z"/>
+      <path class="af-casco__brilho" d="M257 174H463Q492 174 492 204V339"/>
+      <g class="af-parafusos">
+        <circle cx="253" cy="204" r="9"/><path d="m249 204 8 0m-4-4v8"/>
+        <circle cx="467" cy="204" r="9"/><path d="m463 204 8 0m-4-4v8"/>
+        <circle cx="253" cy="353" r="9"/><path d="m249 353 8 0m-4-4v8"/>
+        <circle cx="467" cy="353" r="9"/><path d="m463 353 8 0m-4-4v8"/>
+      </g>
+      <g class="af-miolo">
+        <circle class="af-miolo__base" cx="360" cy="278" r="70"/>
+        <circle class="af-miolo__aro" cx="360" cy="278" r="58"/>
+        <circle class="af-miolo__face" cx="360" cy="278" r="48"/>
+        <path class="af-miolo__brilho" d="M330 245a43 43 0 0 1 55-5"/>
+        <path class="af-miolo__furo" d="M360 248c-17 0-29 13-29 29 0 10 5 19 14 25l-11 43h52l-11-43c9-6 14-15 14-25 0-16-12-29-29-29z"/>
+        <circle class="af-miolo__pino" cx="360" cy="278" r="5"/>
+      </g>
+      <g class="af-chave__entrada">
+        <g class="af-chave__giro">
+          <path class="af-chave__haste-lado" d="M358 270H624V287H585V310H560V287H526V301H500V287H358Z"/>
+          <path class="af-chave__haste" d="M358 266H626V282H590V304H568V282H532V296H506V282H358Z"/>
+          <path class="af-chave__friso" d="M368 269H612"/>
+          <circle class="af-chave__aro-lado" cx="657" cy="278" r="44"/>
+          <circle class="af-chave__aro" cx="653" cy="274" r="43"/>
+          <circle class="af-chave__furo" cx="653" cy="274" r="18"/>
+          <circle class="af-chave__furo-aro" cx="653" cy="274" r="23"/>
+          <path class="af-chave__reflexo" d="M628 244a36 36 0 0 1 42-2"/>
+        </g>
+      </g>
+      <circle class="af-pulso" cx="360" cy="278" r="78"/>
+    </svg>  </div>
+</div>
+<button class="abertura__pular" id="pular" type="button">Pular abertura</button>
+
+<a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===================== Cabeçalho ===================== -->
+<header class="topo" id="topo">
+  <div class="topo__barra">
+    <a class="logo" href="#inicio" aria-label="ChaveON, ir para o início">
+      <svg class="logo__marca" aria-hidden="true"><use href="#marca"/></svg>
+      <span class="logo__texto" data-logo>Chave<em>ON</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#sobre">Sobre nós</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+      </ul>
+    </nav>
+
+    <div class="topo__acoes">
+      <button class="tema" id="tema" type="button" aria-label="Ativar tema claro">
+        <svg class="tema__sol" aria-hidden="true"><use href="#i-sol"/></svg>
+        <svg class="tema__lua" aria-hidden="true"><use href="#i-lua"/></svg>
+      </button>
+      <a class="btn btn--ambar btn--p topo__wa" href="#contato-final" data-wa="geral">
+        <svg aria-hidden="true"><use href="#i-whats"/></svg><span>WhatsApp</span>
+      </a>
+      <button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="progresso" aria-hidden="true"><i id="progresso"></i></div>
+</header>
+
+<!-- Menu mobile -->
+<div class="menu" id="menu" hidden>
+  <svg class="menu__fundo" aria-hidden="true"><use href="#marca"/></svg>
+  <nav aria-label="Menu mobile">
+    <ul>
+      <li style="--i:0"><a href="#inicio">Início</a></li>
+      <li style="--i:1"><a href="#servicos">Serviços</a></li>
+      <li style="--i:2"><a href="#diferenciais">Diferenciais</a></li>
+      <li style="--i:3"><a href="#sobre">Sobre nós</a></li>
+      <li style="--i:4"><a href="#perguntas">Perguntas frequentes</a></li>
+    </ul>
+  </nav>
+  <div class="menu__rodape">
+    <a class="btn btn--ambar" href="#contato-final" data-wa="geral"><svg aria-hidden="true"><use href="#i-whats"/></svg><span>Chamar no WhatsApp</span></a>
+    <p data-c="empresa.slogan">A chave certa, na hora certa.</p>
+  </div>
+</div>
+
+<main id="conteudo">
+
+<!-- ===================== Hero ===================== -->
+<section class="hero" id="inicio" aria-labelledby="hero-titulo">
+  <canvas class="hero__particulas" id="particulas" aria-hidden="true"></canvas>
+
+  <div class="hero__grade wrap">
+    <div class="hero__texto">
+      <p class="h24" data-se24>
+        <span class="h24__luz" aria-hidden="true"></span>
+        <strong>Atendimento 24 horas</strong>
+        <span class="h24__hora" data-hora></span>
+      </p>
+
+      <h1 class="hero__titulo" id="hero-titulo">
+        <span class="linha"><span>A chave <mark>certa.</mark></span></span>
+        <span class="linha"><span>Na hora que</span></span>
+        <span class="linha"><span>você <mark>precisa.</mark></span></span>
+      </h1>
+
+      <p class="hero__sub">Soluções residenciais, automotivas e comerciais. Atendimento rápido, profissional e especializado, a qualquer hora do dia.</p>
+
+      <div class="hero__botoes">
+        <a class="btn btn--ambar btn--g" href="#contato-final" data-wa="geral" data-magnetico>
+          <svg aria-hidden="true"><use href="#i-whats"/></svg><span>Solicitar atendimento</span>
+        </a>
+        <a class="btn btn--linha btn--g" href="#servicos">
+          <span>Conhecer nossos serviços</span><svg class="traco" aria-hidden="true"><use href="#i-descer"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="palco" id="palco" aria-hidden="true">
+      <div class="palco__cena">
+        <div class="camada palco__disco" data-z="0.15"><div class="disco"></div></div>
+        <div class="camada palco__mostrador" data-z="0.28"><svg viewBox="0 0 600 600" id="mostrador"></svg></div>
+        <div class="camada palco__furo" data-z="0.4">
+          <svg viewBox="0 0 200 200"><path d="M100 42a36 36 0 0 1 18 67.200L134 170H66l16-60.800A36 36 0 0 1 100 42z"/></svg>
+        </div>
+        <svg class="camada palco__rastros" data-z="0.5" viewBox="0 0 600 600">
+          <path d="M42 408C120 520 300 575 452 500"/>
+          <path d="M86 396C160 478 292 520 410 468"/>
+          <path d="M190 62C330 20 500 96 552 232"/>
+        </svg>
+        <div class="camada palco__chave" data-z="1">
+          <div class="flutua"><div class="metal metal--chave"></div></div>
+        </div>
+        <div class="camada palco__cadeado" data-z="1.7">
+          <div class="flutua flutua--2"><div class="metal metal--cadeado"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Faixa de atendimento ===================== -->
+<section class="faixa" aria-label="Formas de atendimento">
+  <ul class="faixa__lista wrap" data-grupo>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-24"/></svg><span>Atendimento<br>24 horas</span></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg><span>Serviços<br>residenciais</span></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-carro"/></svg><span>Especialistas<br>automotivos</span></li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-pessoa"/></svg><span>Atendimento<br>personalizado</span></li>
+  </ul>
+</section>
+
+<!-- ===================== Serviços ===================== -->
+<section class="servicos sec" id="servicos" aria-labelledby="serv-titulo">
+  <div class="wrap">
+    <div class="servicos__cab">
+      <h2 class="titulo" id="serv-titulo" data-titulo>Uma solução para cada fechadura.</h2>
+      <p data-reveal>Escolha o serviço. A mensagem do WhatsApp já sai com o assunto preenchido, e você só completa com o seu caso.</p>
+    </div>
+
+    <div class="bento" id="bento">
+
+      <article class="serv serv--res" data-servico="residencial" data-reveal="abrir">
+        <div class="serv__midia">
+          <img src="assets/images/servico-residencial.webp" srcset="assets/images/servico-residencial-sm.webp 600w, assets/images/servico-residencial.webp 1200w" sizes="(min-width: 62em) 56vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Chave dourada com molho inserida no cilindro de uma porta residencial escura">
+          <div class="serv__lanterna" aria-hidden="true"></div>
+        </div>
+        <div class="serv__corpo">
+          <svg class="ico" aria-hidden="true"><use href="#i-casa"/></svg>
+          <h3>Chaveiro residencial</h3>
+          <p>Serviços especializados para residências, apartamentos e condomínios.</p>
+          <a class="serv__btn" href="#contato-final" data-wa="residencial"><svg aria-hidden="true"><use href="#i-whats"/></svg><span>Pedir no WhatsApp</span></a>
+        </div>
+      </article>
+
+      <article class="serv serv--auto" data-servico="automotivo" data-reveal="abrir">
+        <div class="serv__midia">
+          <svg class="serv__ondas" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="90"/></svg>
+          <img src="assets/images/chave-automotiva.webp" width="747" height="479" loading="lazy" decoding="async" alt="Chave automotiva com controle remoto e lâmina aberta">
+        </div>
+        <div class="serv__corpo">
+          <svg class="ico" aria-hidden="true"><use href="#i-carro"/></svg>
+          <h3>Chaveiro automotivo</h3>
+          <p>Atendimento especializado para chaves e sistemas de acesso automotivo.</p>
+          <a class="serv__btn" href="#contato-final" data-wa="automotivo"><svg aria-hidden="true"><use href="#i-whats"/></svg><span>Pedir no WhatsApp</span></a>
+        </div>
+      </article>
+
+      <article class="serv serv--cod" data-servico="codificadas" data-reveal="abrir">
+        <div class="serv__midia">
+          <img src="assets/images/servico-chave-codificada.webp" srcset="assets/images/servico-chave-codificada-sm.webp 600w, assets/images/servico-chave-codificada.webp 1200w" sizes="(min-width: 62em) 28vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Chave eletrônica de carro cercada por anéis de luz que representam o sinal">
+          <div class="serv__codigo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="serv__corpo">
+          <svg class="ico" aria-hidden="true"><use href="#i-chip"/></svg>
+          <h3>Chaves codificadas</h3>
+          <p>Soluções para chaves automotivas eletrônicas e codificadas.</p>
+          <a class="serv__btn" href="#contato-final" data-wa="codificadas"><svg aria-hidden="true"><use href="#i-whats"/></svg><span>Pedir no WhatsApp</span></a>
+        </div>
+      </article>
+
+      <article class="serv serv--dig" data-servico="digitais" data-reveal="abrir">
+        <div class="serv__midia">
+          <img src="assets/images/servico-fechadura-digital.webp" srcset="assets/images/servico-fechadura-digital-sm.webp 600w, assets/images/servico-fechadura-digital.webp 1200w" sizes="(min-width: 62em) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Fechadura digital com teclado iluminado instalada em porta de madeira">
+        </div>
+        <div class="serv__corpo">
+          <svg class="ico" aria-hidden="true"><use href="#i-teclado"/></svg>
+          <h3>Fechaduras digitais</h3>
+          <p>Instalação e manutenção profissional de sistemas modernos de acesso.</p>
+          <div class="serv__senha" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <a class="serv__btn" href="#contato-final" data-wa="digitais"><svg aria-hidden="true"><use href="#i-whats"/></svg><span>Pedir no WhatsApp</span></a>
+        </div>
+      </article>
+
+      <article class="serv serv--com" data-servico="comercial" data-reveal="abrir">
+        <div class="serv__corpo">
+          <svg class="ico" aria-hidden="true"><use href="#i-loja"/></svg>
+          <h3>Chaveiro comercial</h3>
+          <p>Soluções de acesso e segurança para estabelecimentos comerciais.</p>
+          <a class="serv__btn" href="#contato-final" data-wa="comercial"><svg aria-hidden="true"><use href="#i-whats"/></svg><span>Pedir no WhatsApp</span></a>
+        </div>
+        <div class="serv__midia">
+          <img src="assets/images/servico-comercial.webp" srcset="assets/images/servico-comercial-sm.webp 600w, assets/images/servico-comercial.webp 1200w" sizes="(min-width: 62em) 34vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Molho de chaves pendurado na fechadura de uma porta de enrolar de loja">
+          <div class="serv__persiana" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </article>
+
+      <article class="serv serv--eme" data-servico="emergencia" data-reveal="abrir">
+        <div class="serv__midia">
+          <img src="assets/images/servico-emergencia.webp" srcset="assets/images/servico-emergencia-sm.webp 600w, assets/images/servico-emergencia.webp 1200w" sizes="(min-width: 62em) 66vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Maçaneta e fechadura de uma porta iluminadas à noite">
+          <div class="serv__giro" aria-hidden="true"></div>
+        </div>
+        <span class="serv__24" aria-hidden="true">24h</span>
+        <div class="serv__corpo">
+          <svg class="ico" aria-hidden="true"><use href="#i-24"/></svg>
+          <h3>Emergência 24 horas</h3>
+          <p>Atendimento para situações que exigem assistência profissional.</p>
+          <a class="serv__btn serv__btn--cheio" href="#contato-final" data-wa="emergencia"><svg aria-hidden="true"><use href="#i-whats"/></svg><span>Pedir no WhatsApp</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Scroll storytelling ===================== -->
+<section class="historia" id="historia" aria-label="Agilidade, precisão e confiança">
+  <div class="historia__fixo">
+    <div class="engrenagem engrenagem--1" data-engrenagem="1" data-dentes="22" aria-hidden="true"></div>
+    <div class="engrenagem engrenagem--2" data-engrenagem="-1.570" data-dentes="14" aria-hidden="true"></div>
+
+    <ol class="historia__passos">
+      <li class="conceito" data-conceito>
+        <h2>Agilidade</h2>
+        <p>Uma mensagem basta para começar. Diga onde você está e o que aconteceu, sem formulário e sem cadastro.</p>
+      </li>
+      <li class="conceito" data-conceito>
+        <h2>Precisão</h2>
+        <p>Cada fechadura pede a sua solução. Fotos e detalhes ajudam o chaveiro a chegar preparado para o seu caso.</p>
+      </li>
+      <li class="conceito" data-conceito>
+        <h2>Confiança</h2>
+        <p>Quem abre a sua porta precisa explicar o que faz. As condições são combinadas antes, com clareza.</p>
+      </li>
+    </ol>
+
+    <div class="historia__chave" aria-hidden="true"><canvas id="sequencia" width="720" height="432"></canvas></div>
+
+    <div class="historia__cadeados" aria-hidden="true">
+      <span class="cad" data-cad></span><span class="cad" data-cad></span><span class="cad" data-cad></span>
+    </div>
+    <div class="historia__trilho" aria-hidden="true"><i id="trilho"></i></div>
+  </div>
+</section>
+
+<!-- ===================== Emergência ===================== -->
+<section class="emergencia" id="emergencia" aria-labelledby="eme-titulo">
+  <div class="emergencia__chave" data-parallax="0.14" aria-hidden="true">
+    <img src="assets/images/chave-heroi.webp" width="989" height="1023" loading="lazy" decoding="async" alt="">
+  </div>
+  <div class="wrap emergencia__grade">
+    <h2 class="emergencia__titulo" id="eme-titulo" data-titulo>Precisando de um chaveiro agora?</h2>
+    <div class="emergencia__lado">
+      <p data-reveal>Imprevistos acontecem. Conte com atendimento especializado para encontrar a solução certa quando você mais precisa.</p>
+      <a class="btn btn--preto btn--xg destaque" href="#contato-final" data-wa="emergencia" data-magnetico>
+        <svg aria-hidden="true"><use href="#i-whats"/></svg><span>Chamar chaveiro no WhatsApp</span>
+      </a>
+      <p class="emergencia__tel" data-se="contato.telefone" hidden>Ou ligue: <a data-tel></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Diferenciais ===================== -->
+<section class="difs sec" id="diferenciais" aria-labelledby="dif-titulo">
+  <div class="wrap difs__grade">
+    <div class="difs__lado">
+      <h2 class="titulo" id="dif-titulo" data-titulo>Mais do que chaves. Tranquilidade.</h2>
+      <figure class="difs__foto" data-reveal="cortina">
+        <img src="assets/images/quadro-chaves.webp" srcset="assets/images/quadro-chaves-sm.webp 450w, assets/images/quadro-chaves.webp 900w" sizes="(min-width: 62em) 40vw, 100vw" width="900" height="1080" loading="lazy" decoding="async" alt="Fileiras de chaves virgens penduradas em um quadro de oficina">
+      </figure>
+    </div>
+
+    <ol class="difs__lista" id="difs">
+      <li data-reveal><span class="difs__num" aria-hidden="true">01</span><div><svg class="ico" aria-hidden="true"><use href="#i-chave"/></svg><h3>Atendimento especializado</h3><p>Cada tipo de fechadura e de chave pede um procedimento próprio. Você explica o caso e recebe a orientação adequada a ele.</p></div></li>
+      <li data-reveal><span class="difs__num" aria-hidden="true">02</span><div><svg class="ico" aria-hidden="true"><use href="#i-24"/></svg><h3>Disponibilidade 24 horas</h3><p>Porta trancada não escolhe horário. O canal de contato continua aberto de noite, nos fins de semana e nos feriados.</p></div></li>
+      <li data-reveal><span class="difs__num" aria-hidden="true">03</span><div><svg class="ico" aria-hidden="true"><use href="#i-moderno"/></svg><h3>Soluções modernas</h3><p>Do cilindro tradicional à fechadura com senha e à chave automotiva codificada.</p></div></li>
+      <li class="difs__quebra" data-reveal="cortina">
+        <img src="assets/images/bancada-ferramentas.webp" srcset="assets/images/bancada-ferramentas-sm.webp 600w, assets/images/bancada-ferramentas.webp 1200w" sizes="(min-width: 62em) 55vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Bancada com cadeado, chaves, controle automotivo e ferramentas organizadas">
+      </li>
+      <li data-reveal><span class="difs__num" aria-hidden="true">04</span><div><svg class="ico" aria-hidden="true"><use href="#i-duplo"/></svg><h3>Residencial e automotivo</h3><p>Casa, apartamento, condomínio ou carro: um único contato para resolver.</p></div></li>
+      <li data-reveal><span class="difs__num" aria-hidden="true">05</span><div><svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg><h3>Compromisso com a segurança</h3><p>Antes de qualquer abertura, pode ser solicitada a comprovação de que o imóvel ou o veículo é seu.</p></div></li>
+      <li data-reveal><span class="difs__num" aria-hidden="true">06</span><div><svg class="ico" aria-hidden="true"><use href="#i-claro"/></svg><h3>Transparência no atendimento</h3><p>Você sabe o que será feito e combina as condições antes de o serviço começar.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== Como funciona ===================== -->
+<section class="passos sec" id="como-funciona" aria-labelledby="passos-titulo">
+  <div class="wrap">
+    <h2 class="titulo" id="passos-titulo" data-titulo>Três passos até a solução.</h2>
+    <div class="passos__area" id="passos">
+      <svg class="passos__linha" id="linha-chave" aria-hidden="true"><path class="base"/><path class="traco-ambar"/></svg>
+      <ol>
+        <li><span class="passos__no" aria-hidden="true">01</span><h3>Entre em contato</h3><p>Toque no botão do WhatsApp. A conversa já começa com a mensagem pronta.</p></li>
+        <li><span class="passos__no" aria-hidden="true">02</span><h3>Informe o serviço necessário</h3><p>Conte o que aconteceu, onde você está e, se puder, envie uma foto.</p></li>
+        <li><span class="passos__no" aria-hidden="true">03</span><h3>Combine o atendimento</h3><p>Acerte horário, local e condições. Depois disso, é com o chaveiro.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Sobre ===================== -->
+<section class="sobre sec" id="sobre" aria-labelledby="sobre-titulo">
+  <div class="wrap sobre__grade">
+    <figure class="sobre__foto">
+      <div class="sobre__moldura" data-reveal="cortina">
+        <img src="assets/images/oficina.webp" srcset="assets/images/oficina-sm.webp 700w, assets/images/oficina.webp 1400w" sizes="(min-width: 62em) 58vw, 100vw" width="1400" height="1120" loading="lazy" decoding="async" alt="Oficina de chaveiro com máquina copiadora, quadro de chaves, gavetas e ferramentas sobre a bancada">
+      </div>
+      <div class="selo" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="selo__texto">
+          <defs><path id="circ" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
+          <text><textPath href="#circ" textLength="470" lengthAdjust="spacing" data-selo>A CHAVE CERTA, NA HORA CERTA • ChaveON •</textPath></text>
+        </svg>
+        <svg class="selo__marca"><use href="#marca"/></svg>
+      </div>
+      <figcaption>Imagem ilustrativa em 3D</figcaption>
+    </figure>
+
+    <div class="sobre__texto">
+      <h2 class="titulo" id="sobre-titulo" data-titulo>Precisão em cada detalhe.</h2>
+      <p class="sobre__lead" data-reveal>A <span data-c="empresa.nome">ChaveON</span> existe para resolver problemas de acesso com método: entender a situação, escolher a solução adequada e executar com cuidado.</p>
+      <p data-reveal>A proposta reúne o ofício tradicional do chaveiro e os sistemas atuais, como fechaduras digitais e chaves codificadas, em um atendimento profissional que trata a segurança de quem chama como parte do serviço.</p>
+      <p class="assinatura" data-reveal><svg aria-hidden="true"><use href="#marca"/></svg><span><strong data-c="empresa.nome">ChaveON</strong><span data-c="empresa.descritor">Soluções em Chaves e Segurança</span></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Avaliações ===================== -->
+<section class="avaliacoes sec" id="avaliacoes" aria-labelledby="aval-titulo">
+  <div class="wrap">
+    <div class="avaliacoes__cab">
+      <div>
+        <h2 class="titulo" id="aval-titulo" data-titulo>O que dizem os clientes.</h2>
+        <p class="aviso-demo" id="aval-aviso">Espaço reservado para avaliações reais do Google. Os cartões abaixo são exemplos de layout e não são depoimentos.</p>
+      </div>
+      <div class="avaliacoes__nav">
+        <button type="button" id="ant" aria-label="Avaliação anterior" aria-controls="carrossel"><svg aria-hidden="true"><use href="#i-seta-e"/></svg></button>
+        <button type="button" id="prox" aria-label="Próxima avaliação" aria-controls="carrossel"><svg aria-hidden="true"><use href="#i-seta-d"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <ul class="carrossel" id="carrossel" tabindex="0" aria-label="Avaliações (use as setas do teclado)">
+    <li class="etiqueta"><span class="etiqueta__tag">Exemplo de layout</span><p class="etiqueta__texto">Aqui aparece o texto de uma avaliação real, copiada do perfil da empresa no Google.</p><p class="etiqueta__autor"><strong>Nome do cliente</strong><span>Data da avaliação</span></p></li>
+    <li class="etiqueta"><span class="etiqueta__tag">Exemplo de layout</span><p class="etiqueta__texto">Avaliações curtas e longas se ajustam ao cartão sem desalinhar o carrossel.</p><p class="etiqueta__autor"><strong>Nome do cliente</strong><span>Data da avaliação</span></p></li>
+    <li class="etiqueta"><span class="etiqueta__tag">Exemplo de layout</span><p class="etiqueta__texto">Cadastre cada avaliação no arquivo config.js, com nome, nota, texto, data e link.</p><p class="etiqueta__autor"><strong>Nome do cliente</strong><span>Data da avaliação</span></p></li>
+      <li class="etiqueta"><span class="etiqueta__tag">Exemplo de layout</span><p class="etiqueta__texto">A nota em estrelas e o link para o perfil no Google aparecem automaticamente quando a avaliação é cadastrada.</p><p class="etiqueta__autor"><strong>Nome do cliente</strong><span>Data da avaliação</span></p></li>
+    <li class="etiqueta"><span class="etiqueta__tag">Exemplo de layout</span><p class="etiqueta__texto">No celular, o carrossel responde ao gesto de arrastar. No computador, aos botões, às setas do teclado e ao arrastar com o mouse.</p><p class="etiqueta__autor"><strong>Nome do cliente</strong><span>Data da avaliação</span></p></li>
+    <li class="etiqueta"><span class="etiqueta__tag">Exemplo de layout</span><p class="etiqueta__texto">Substitua estes exemplos por avaliações reais antes de publicar o site.</p><p class="etiqueta__autor"><strong>Nome do cliente</strong><span>Data da avaliação</span></p></li>
+</ul>
+</section>
+
+<!-- ===================== Região ===================== -->
+<section class="regiao sec" id="regiao" aria-labelledby="reg-titulo">
+  <div class="wrap regiao__grade">
+    <div class="regiao__texto">
+      <h2 class="titulo" id="reg-titulo" data-titulo>Região de atendimento.</h2>
+      <dl class="ficha" data-reveal>
+        <div><dt>Cidade</dt><dd data-local="cidade">A definir</dd></div>
+        <div><dt>Bairros atendidos</dt><dd data-local="bairros">A definir</dd></div>
+        <div><dt>Municípios próximos</dt><dd data-local="municipios">A definir</dd></div>
+        <div><dt>Horário de funcionamento</dt><dd data-local="horario">24 horas, todos os dias</dd></div>
+        <div><dt>Endereço comercial</dt><dd data-local="endereco">A definir</dd></div>
+      </dl>
+      <a class="btn btn--linha" href="#regiao" id="maps"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Abrir no Google Maps</span></a>
+    </div>
+    <figure class="mapa" data-reveal="cortina">
+      <svg viewBox="0 0 640 560" id="mapa" role="img" aria-label="Mapa ilustrativo da área de atendimento, sem localização real"></svg>
+      <figcaption>Mapa ilustrativo. Não representa uma localização real.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== Perguntas frequentes ===================== -->
+<section class="faq sec" id="perguntas" aria-labelledby="faq-titulo">
+  <div class="wrap faq__grade">
+    <div class="faq__lado">
+      <h2 class="titulo" id="faq-titulo" data-titulo>Perguntas frequentes.</h2>
+      <p data-reveal>Ficou alguma dúvida? Pergunte direto.</p>
+      <a class="btn btn--linha" href="#contato-final" data-wa="orcamento"><svg aria-hidden="true"><use href="#i-whats"/></svg><span>Perguntar no WhatsApp</span></a>
+    </div>
+    <div class="faq__lista" id="faq">
+      <details><summary>Vocês atendem 24 horas?</summary><p>Sim. O atendimento funciona 24 horas por dia. Envie uma mensagem informando o local e o que aconteceu para combinar o deslocamento.</p></details>
+      <details><summary>Realizam atendimento automotivo?</summary><p>Sim. Atendemos chaves e sistemas de acesso automotivo. Informe marca, modelo e ano do veículo para confirmarmos a solução disponível.</p></details>
+      <details><summary>Trabalham com chaves codificadas?</summary><p>Sim. A possibilidade depende do veículo e do tipo de chave, por isso pedimos marca, modelo e ano antes de confirmar.</p></details>
+      <details><summary>Instalam fechaduras digitais?</summary><p>Sim, com instalação e manutenção. Uma foto da porta e da fechadura atual ajuda a indicar um modelo compatível.</p></details>
+      <details><summary>Como solicito um orçamento?</summary><p>Toque em qualquer botão de WhatsApp do site, descreva o serviço e, se puder, envie fotos. As condições são combinadas antes do atendimento.</p></details>
+      <details><summary>Quais regiões são atendidas?</summary><p>As cidades e os bairros atendidos aparecem na seção Região de atendimento. Se o seu endereço não estiver na lista, pergunte pelo WhatsApp.</p></details>
+      <details><summary>Quais informações preciso fornecer para solicitar atendimento?</summary><p>Seu nome, o endereço do atendimento, o tipo de serviço e uma descrição do problema. Para veículos, inclua marca, modelo e ano. Um comprovante de propriedade ou de moradia pode ser solicitado no local.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA final ===================== -->
+<section class="final" id="contato-final" aria-labelledby="final-titulo">
+  <div class="final__chave" data-parallax="0.1" aria-hidden="true">
+    <div class="metal metal--latao"></div>
+  </div>
+  <div class="wrap final__conteudo">
+    <h2 class="final__titulo" id="final-titulo" data-titulo>Seu problema. Nossa próxima solução.</h2>
+    <p data-reveal>Conte o que aconteceu. O primeiro passo é uma mensagem.</p>
+    <a class="btn btn--ambar btn--xg" href="#contato-final" data-wa="geral" data-magnetico>
+      <svg aria-hidden="true"><use href="#i-whats"/></svg><span>Chamar no WhatsApp</span>
+    </a>
+  </div>
+</section>
+</main>
+
+<!-- ===================== Rodapé ===================== -->
+<footer class="rodape">
+  <div class="wrap rodape__grade">
+    <div class="rodape__marca">
+      <a class="logo" href="#inicio" aria-label="ChaveON, voltar ao início"><svg class="logo__marca" aria-hidden="true"><use href="#marca"/></svg><span class="logo__texto" data-logo>Chave<em>ON</em></span></a>
+      <p data-c="empresa.descricao">Soluções residenciais, automotivas e comerciais em chaves, fechaduras e controle de acesso.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <h2>Navegação</h2>
+      <ul><li><a href="#inicio">Início</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#diferenciais">Diferenciais</a></li><li><a href="#sobre">Sobre nós</a></li><li><a href="#perguntas">Perguntas frequentes</a></li></ul>
+    </nav>
+    <div>
+      <h2>Serviços</h2>
+      <ul id="rodape-servicos">
+        <li><a href="#servicos">Chaveiro residencial</a></li><li><a href="#servicos">Chaveiro automotivo</a></li><li><a href="#servicos">Chaves codificadas</a></li><li><a href="#servicos">Fechaduras digitais</a></li><li><a href="#servicos">Chaveiro comercial</a></li><li><a href="#servicos">Emergência 24 horas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Horários e contato</h2>
+      <ul>
+        <li data-local="horario">24 horas, todos os dias</li>
+        <li><a href="#contato-final" data-wa="geral">WhatsApp</a></li>
+        <li>Telefone: <span data-contato="telefone">a definir</span></li>
+        <li>E-mail: <span data-contato="email">a definir</span></li>
+      </ul>
+      <h2>Redes sociais</h2>
+      <ul class="redes"><li><a href="#" data-rede="instagram">Instagram</a></li><li><a href="#" data-rede="facebook">Facebook</a></li><li><a href="#" data-rede="google">Google</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap rodape__base">
+    <p>© <span id="ano">2026</span> <span data-c="empresa.nome">ChaveON</span>. Todos os direitos reservados.</p>
+    <p><a href="#politica-de-privacidade" id="abrir-privacidade">Política de privacidade</a></p>
+    <p class="pegasus">Desenvolvido por Pegasus Websites.</p>
+  </div>
+  <p class="wrap rodape__demo" data-demo>Projeto de demonstração comercial. A ChaveON é uma empresa fictícia e as imagens são ilustrações em 3D.</p>
+</footer>
+
+<!-- Botão flutuante (desktop) e barra fixa (mobile) -->
+<a class="flutuante" href="#contato-final" data-wa="geral" id="flutuante" aria-label="Chamar no WhatsApp">
+  <svg aria-hidden="true"><use href="#i-whats"/></svg><span aria-hidden="true">Atendimento</span>
+</a>
+<div class="barra" id="barra">
+  <a class="barra__wa" href="#contato-final" data-wa="geral"><svg aria-hidden="true"><use href="#i-whats"/></svg><span>Chamar no WhatsApp</span></a>
+  <a class="barra__tel" href="#contato-final" data-ligar aria-label="Ligar"><svg aria-hidden="true"><use href="#i-fone"/></svg></a>
+</div>
+
+<!-- Aviso de demonstração -->
+<dialog class="janela" id="demo" aria-labelledby="demo-titulo">
+  <button type="button" class="janela__fechar" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+  <h2 id="demo-titulo">Site de demonstração</h2>
+  <p id="demo-texto">Nenhum número de WhatsApp foi configurado. Em um site real, este botão abriria a conversa com a mensagem abaixo.</p>
+  <blockquote id="demo-msg"></blockquote>
+  <button type="button" class="btn btn--ambar" data-fechar><span>Entendi</span></button>
+</dialog>
+
+<dialog class="janela" id="privacidade" aria-labelledby="priv-titulo">
+  <button type="button" class="janela__fechar" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+  <h2 id="priv-titulo">Política de privacidade</h2>
+  <div id="priv-texto">
+    <p>Este site não possui formulários nem cadastro. A preferência de tema fica salva no seu navegador e a animação de abertura é lembrada apenas durante a sessão.</p>
+    <p>Ao tocar em um botão de WhatsApp, você sai do site e passa a conversar pelo aplicativo, sujeito à política do próprio WhatsApp.</p>
+  </div>
+  <button type="button" class="btn btn--ambar" data-fechar><span>Fechar</span></button>
+</dialog>
+
+</body>
+</html>
