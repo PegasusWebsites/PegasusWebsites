@@ -1,4 +1,24 @@
 (function(){
+  const header=document.querySelector(".top");
+  const menuButton=header?.querySelector(".menu-toggle");
+  const nav=header?.querySelector(".nav");
+  function closeMenu(){
+    header?.classList.remove("menu-open");
+    menuButton?.setAttribute("aria-expanded","false");
+    menuButton?.setAttribute("aria-label","Abrir menu");
+  }
+  if(header&&menuButton&&nav){
+    menuButton.addEventListener("click",()=>{
+      const open=menuButton.getAttribute("aria-expanded")!=="true";
+      header.classList.toggle("menu-open",open);
+      menuButton.setAttribute("aria-expanded",String(open));
+      menuButton.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
+    });
+    nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+    addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
+    addEventListener("resize",()=>{if(innerWidth>900)closeMenu();},{passive:true});
+  }
+
   const hero=document.querySelector(".hero");
   const stage=hero?.querySelector(".stage");
   const scene=hero?.querySelector(".product-scene");
