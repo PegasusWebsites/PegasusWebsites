@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="VINCO">
+  <rect width="32" height="32" rx="7" fill="#0A0D0F"/>
+  <polygon points="5.4,7 10.9,7 16,20.2 21.1,7 26.6,7 18.6,25.4 13.4,25.4" fill="#F3F1EB"/>
+  <path d="M7.6 15.6 L17.2 11.4" stroke="#FF693D" stroke-width="1.7" fill="none"/>
+</svg>

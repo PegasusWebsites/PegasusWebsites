@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VINCO Estética Automotiva | Polimento, vitrificação e higienização</title>
+  <meta name="description" content="Conheça os cuidados da VINCO para pintura e interior. Veja como avaliar marcas no verniz e escolher entre lavagem, polimento, vitrificação e higienização.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A0D0F">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="VINCO Estética Automotiva">
+  <meta property="og:title" content="VINCO Estética Automotiva | Polimento, vitrificação e higienização">
+  <meta property="og:description" content="Conheça os cuidados da VINCO para pintura e interior. Veja como avaliar marcas no verniz e escolher entre lavagem, polimento, vitrificação e higienização.">
+  <meta property="og:image" content="assets/img/og-vinco.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fastback azul-petróleo em estúdio escuro, com reflexo branco no capô. Imagem ilustrativa gerada por IA.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="cloth.js" as="script" media="(prefers-reduced-motion: no-preference)">
+  <script>
+    // Sem JS, em links internos e com movimento reduzido a página aparece direto.
+    if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("wiping");
+      setTimeout(function () {
+        var wipe = document.querySelector(".site-wipe");
+        if (!wipe || !wipe.width) document.documentElement.classList.remove("wiping");
+      }, 1700);
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="topo">
+  <canvas class="site-wipe" aria-hidden="true" width="0" height="0"></canvas>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="vinco-mark" viewBox="0 0 204 40">
+      <defs>
+        <mask id="vinco-vcut" maskUnits="userSpaceOnUse" x="-2" y="-2" width="52" height="44">
+          <rect x="-2" y="-2" width="52" height="44" fill="#fff"/>
+          <path d="M2 19.4 L25 10.8" stroke="#000" stroke-width="1.9" fill="none"/>
+        </mask>
+      </defs>
+      <polygon mask="url(#vinco-vcut)" points="0,0 11.4,0 23,29 34.6,0 46,0 28.4,40 17.6,40" fill="currentColor"/>
+      <rect x="52" y="0" width="10" height="40" fill="currentColor"/>
+      <path d="M68 40V0h9.6l18.9 25V0H106v40h-9.6L77.6 15v25z" fill="currentColor"/>
+      <path d="M149 12.5C145 7.2 139 5 132 5c-9.5 0-15 6.5-15 15s5.5 15 15 15c7 0 13-2.2 17-7.5" fill="none" stroke="currentColor" stroke-width="10"/>
+      <ellipse cx="182" cy="20" rx="17" ry="15" fill="none" stroke="currentColor" stroke-width="10"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="hdr-inner">
+      <a class="brand" href="#topo" aria-label="VINCO Estética Automotiva, início">
+        <svg class="wordmark" viewBox="0 0 204 40" aria-hidden="true" focusable="false"><use href="#vinco-mark" width="204" height="40"/></svg>
+        <span class="brand-desc">Estética Automotiva</span>
+      </a>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#inspecao">Inspeção</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#processo">Processo</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+        <a class="btn nav-cta" href="#mensagem-geral" data-open-preview>Pedir avaliação <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <section class="hero" id="abertura" aria-labelledby="hero-title">
+      <div class="hero-media">
+      <picture>
+        <source media="(orientation: portrait) and (max-width: 767px) and (max-aspect-ratio: 66/100)" type="image/avif" srcset="assets/img/hero-mobile-480.avif 480w, assets/img/hero-mobile-640.avif 640w, assets/img/hero-mobile-852.avif 852w" sizes="100vw">
+        <source media="(orientation: portrait) and (max-width: 767px) and (max-aspect-ratio: 66/100)" type="image/webp" srcset="assets/img/hero-mobile-480.webp 480w, assets/img/hero-mobile-640.webp 640w, assets/img/hero-mobile-852.webp 852w" sizes="100vw">
+        <source media="(orientation: portrait)" type="image/avif" srcset="assets/img/hero-tablet-640.avif 640w, assets/img/hero-tablet-1041.avif 1041w" sizes="100vw">
+        <source media="(orientation: portrait)" type="image/webp" srcset="assets/img/hero-tablet-640.webp 640w, assets/img/hero-tablet-1041.webp 1041w" sizes="100vw">
+        <source type="image/avif" srcset="assets/img/hero-desktop-960.avif 960w, assets/img/hero-desktop-1280.avif 1280w, assets/img/hero-desktop-1586.avif 1586w" sizes="100vw">
+        <source type="image/webp" srcset="assets/img/hero-desktop-960.webp 960w, assets/img/hero-desktop-1280.webp 1280w, assets/img/hero-desktop-1586.webp 1586w" sizes="100vw">
+        <img class="hero-img" id="hero-img" src="assets/img/hero-desktop-1280.webp" width="1586" height="992" alt="Para-lama e farol de um fastback azul-petróleo em estúdio escuro, com um reflexo branco que acompanha a curva do capô." fetchpriority="high" decoding="async">
+      </picture>
+        <div class="hero-shade" aria-hidden="true"></div>
+      </div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span class="h1-line">Pode olhar</span> <span class="h1-line">de perto<span class="period">.</span></span></h1>
+          <p class="lead">Polimento, vitrificação e higienização interna. Mostre o que incomoda no seu carro e a gente ajuda a escolher o cuidado certo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="cta-hero" href="#mensagem-geral" data-open-preview>Pedir avaliação <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <a class="link-sec" href="#inspecao">Ver o acabamento <svg class="down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-base">
+        <p class="hero-cap">Imagem ilustrativa gerada por IA</p>
+        <button class="replay" type="button" hidden><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg> Rever abertura</button>
+      </div>
+    </section>
+
+    <section class="insp" id="inspecao" aria-labelledby="insp-h">
+      <div class="insp-head">
+        <h2 id="insp-h" data-reveal="title">Onde olhar na pintura</h2>
+        <p class="insp-lead" data-reveal="copy">Repare ao redor do reflexo. É ali que as marcas finas de lavagem ficam mais fáceis de ver.<span class="insp-hint"> Selecione um ponto para ampliar.</span></p>
+      </div>
+      <div class="insp-stage">
+        <figure class="insp-fig" data-reveal="photo">
+          <div class="insp-frame" id="insp-frame">
+            <picture>
+              <source type="image/avif" srcset="assets/img/inspecao-macro-768.avif 768w, assets/img/inspecao-macro-1152.avif 1152w, assets/img/inspecao-macro-1536.avif 1536w" sizes="(min-width: 960px) 54vw, 89vw">
+              <source type="image/webp" srcset="assets/img/inspecao-macro-768.webp 768w, assets/img/inspecao-macro-1152.webp 1152w, assets/img/inspecao-macro-1536.webp 1536w" sizes="(min-width: 960px) 54vw, 89vw">
+              <img class="insp-img" src="assets/img/inspecao-macro-1152.webp" width="1536" height="1024" alt="Macro do verniz azul-petróleo com uma faixa branca de reflexo e marcas circulares finas ao redor dela." loading="lazy" decoding="async" id="insp-img">
+            </picture>
+          </div>
+          <figcaption>Imagem ilustrativa gerada por IA</figcaption>
+        </figure>
+        <div class="insp-panel">
+          <div class="zoom" data-reveal="photo" id="zoom" role="img" aria-label="Recorte ampliado da pintura">
+            <picture>
+              <source type="image/avif" srcset="assets/img/inspecao-macro-1536.avif">
+              <img id="zoom-img" src="assets/img/inspecao-macro-1536.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+            </picture>
+            <span class="zoom-tag" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.5 16.5 22 22M18.5 10.5a8 8 0 1 0-16 0 8 8 0 1 0 16 0M7 10.5h7M10.5 7v7"/></svg><span>Recorte ampliado</span></span>
+          </div>
+          <ol class="pt-list" data-reveal="copy" id="pt-list">
+          <li class="pt is-active" data-pt="0" data-x="17.8" data-y="32.3" data-zoom-label="Recorte ampliado: marcas circulares finas ao redor do reflexo.">
+            <h3 class="pt-h"><button class="pt-btn" type="button" id="pt-btn-1" disabled aria-expanded="true" aria-controls="zoom pt-desc-1"><span class="pt-n" aria-hidden="true">1</span><span>Marcas circulares</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+            <p class="pt-desc" id="pt-desc-1">Linhas finas em círculo ao redor do reflexo costumam ser marcas de lavagem. Sob luz direta elas aparecem. Na sombra, quase somem.</p>
+          </li>
+          <li class="pt" data-pt="1" data-x="65.1" data-y="68.8" data-zoom-label="Recorte ampliado: trecho em que a faixa de luz fica mais fina e definida.">
+            <h3 class="pt-h"><button class="pt-btn" type="button" id="pt-btn-2" disabled aria-expanded="true" aria-controls="zoom pt-desc-2"><span class="pt-n" aria-hidden="true">2</span><span>Borda do reflexo</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+            <p class="pt-desc" id="pt-desc-2">Compare com o ponto 1. A faixa de luz fica mais definida aqui. Perto das marcas, ela costuma parecer mais espalhada.</p>
+          </li>
+          <li class="pt" data-pt="2" data-x="59.5" data-y="38" data-zoom-label="Recorte ampliado: granulado fino do acabamento metálico em área sem reflexo.">
+            <h3 class="pt-h"><button class="pt-btn" type="button" id="pt-btn-3" disabled aria-expanded="true" aria-controls="zoom pt-desc-3"><span class="pt-n" aria-hidden="true">3</span><span>Granulado do metálico</span><svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3>
+            <p class="pt-desc" id="pt-desc-3">Nem tudo que brilha é marca. Pontinhos pequenos e espalhados geralmente fazem parte do acabamento metálico da pintura.</p>
+          </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc" id="servicos" aria-labelledby="svc-h">
+      <div class="svc-wrap">
+        <header class="svc-head" data-reveal="title">
+          <h2 id="svc-h">O que incomoda no seu carro?</h2>
+        </header>
+        <ul class="svc-list" id="svc-list">
+        <li class="svc-item is-open" data-service="lavagem">
+          <h3 class="svc-h" data-reveal="row">
+            <button class="svc-btn" type="button" id="svc-btn-1" disabled aria-expanded="true" aria-controls="svc-body-1">
+              <span class="svc-txt"><span class="svc-q">A sujeira fica nos cantos?</span><span class="svc-name">Lavagem detalhada</span></span>
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="svc-panel" id="svc-body-1" role="region" aria-labelledby="svc-btn-1">
+            <div class="svc-panel-in">
+              <figure class="svc-fig" data-reveal="photo">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/servico-lavagem-560.avif 560w, assets/img/servico-lavagem-840.avif 840w, assets/img/servico-lavagem-1122.avif 1122w" sizes="(min-width: 960px) 37vw, (min-width: 620px) 34vw, 89vw">
+                  <source type="image/webp" srcset="assets/img/servico-lavagem-560.webp 560w, assets/img/servico-lavagem-840.webp 840w, assets/img/servico-lavagem-1122.webp 1122w" sizes="(min-width: 960px) 37vw, (min-width: 620px) 34vw, 89vw">
+                  <img class="svc-img" src="assets/img/servico-lavagem-840.webp" width="1122" height="1402" alt="Pincel macio com espuma alcançando a borda de uma roda de liga leve, com gotas de água sobre o pneu e o aro." loading="lazy" decoding="async">
+                </picture>
+                <figcaption>Imagem ilustrativa gerada por IA</figcaption>
+              </figure>
+              <div data-reveal="copy">
+                <div class="svc-body">
+                  <p>Rodas, emblemas, frestas e outras áreas que acumulam sujeira recebem atenção individual durante a lavagem.</p>
+                  <a class="btn btn-line" href="#mensagem-geral" data-open-preview data-service="lavagem">Pedir avaliação <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="svc-item" data-service="polimento">
+          <h3 class="svc-h" data-reveal="row">
+            <button class="svc-btn" type="button" id="svc-btn-2" disabled aria-expanded="true" aria-controls="svc-body-2">
+              <span class="svc-txt"><span class="svc-q">Aparecem marcas no sol?</span><span class="svc-name">Polimento técnico</span></span>
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="svc-panel" id="svc-body-2" role="region" aria-labelledby="svc-btn-2">
+            <div class="svc-panel-in">
+              <figure class="svc-fig">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/servico-polimento-560.avif 560w, assets/img/servico-polimento-840.avif 840w, assets/img/servico-polimento-1122.avif 1122w" sizes="(min-width: 960px) 37vw, (min-width: 620px) 34vw, 89vw">
+                  <source type="image/webp" srcset="assets/img/servico-polimento-560.webp 560w, assets/img/servico-polimento-840.webp 840w, assets/img/servico-polimento-1122.webp 1122w" sizes="(min-width: 960px) 37vw, (min-width: 620px) 34vw, 89vw">
+                  <img class="svc-img" src="assets/img/servico-polimento-840.webp" width="1122" height="1402" alt="Mãos com luvas pretas guiam uma politriz com boina amarela sobre o capô azul-petróleo, com fita de proteção laranja na borda do farol." loading="lazy" decoding="async">
+                </picture>
+                <figcaption>Imagem ilustrativa gerada por IA</figcaption>
+              </figure>
+              <div class="svc-body">
+                <p>Avaliamos a pintura sob luz direta para entender quais marcas podem ser suavizadas e qual acabamento é possível preservar.</p>
+                <a class="btn btn-line" href="#mensagem-geral" data-open-preview data-service="polimento">Pedir avaliação <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="svc-item" data-service="vitrificacao">
+          <h3 class="svc-h" data-reveal="row">
+            <button class="svc-btn" type="button" id="svc-btn-3" disabled aria-expanded="true" aria-controls="svc-body-3">
+              <span class="svc-txt"><span class="svc-q">Quer facilitar a manutenção da pintura?</span><span class="svc-name">Vitrificação</span></span>
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="svc-panel" id="svc-body-3" role="region" aria-labelledby="svc-btn-3">
+            <div class="svc-panel-in">
+              <figure class="svc-fig">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/servico-vitrificacao-560.avif 560w, assets/img/servico-vitrificacao-840.avif 840w, assets/img/servico-vitrificacao-1122.avif 1122w" sizes="(min-width: 960px) 37vw, (min-width: 620px) 34vw, 89vw">
+                  <source type="image/webp" srcset="assets/img/servico-vitrificacao-560.webp 560w, assets/img/servico-vitrificacao-840.webp 840w, assets/img/servico-vitrificacao-1122.webp 1122w" sizes="(min-width: 960px) 37vw, (min-width: 620px) 34vw, 89vw">
+                  <img class="svc-img" src="assets/img/servico-vitrificacao-840.webp" width="1122" height="1402" alt="Aplicador revestido de microfibra cinza sobre a lataria azul-petróleo, com o retrovisor ao fundo." loading="lazy" decoding="async">
+                </picture>
+                <figcaption>Imagem ilustrativa gerada por IA</figcaption>
+              </figure>
+              <div class="svc-body">
+                <p>Depois de avaliar e preparar a superfície, aplicamos uma camada de proteção. A manutenção continua importante para conservar o acabamento.</p>
+                <a class="btn btn-line" href="#mensagem-geral" data-open-preview data-service="vitrificacao">Pedir avaliação <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="svc-item" data-service="higienizacao">
+          <h3 class="svc-h" data-reveal="row">
+            <button class="svc-btn" type="button" id="svc-btn-4" disabled aria-expanded="true" aria-controls="svc-body-4">
+              <span class="svc-txt"><span class="svc-q">Os bancos ou carpetes estão manchados?</span><span class="svc-name">Higienização interna</span></span>
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="svc-panel" id="svc-body-4" role="region" aria-labelledby="svc-btn-4">
+            <div class="svc-panel-in">
+              <figure class="svc-fig">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/servico-higienizacao-560.avif 560w, assets/img/servico-higienizacao-840.avif 840w, assets/img/servico-higienizacao-1122.avif 1122w" sizes="(min-width: 960px) 37vw, (min-width: 620px) 34vw, 89vw">
+                  <source type="image/webp" srcset="assets/img/servico-higienizacao-560.webp 560w, assets/img/servico-higienizacao-840.webp 840w, assets/img/servico-higienizacao-1122.webp 1122w" sizes="(min-width: 960px) 37vw, (min-width: 620px) 34vw, 89vw">
+                  <img class="svc-img" src="assets/img/servico-higienizacao-840.webp" width="1122" height="1402" alt="Mão com luva preta passando um pano de microfibra cinza em um banco de couro perfurado, com costura clara." loading="lazy" decoding="async">
+                </picture>
+                <figcaption>Imagem ilustrativa gerada por IA</figcaption>
+              </figure>
+              <div class="svc-body">
+                <p>O cuidado muda conforme o tecido, o revestimento e o tipo de mancha. A avaliação ajuda a definir o que pode ser tratado.</p>
+                <a class="btn btn-line" href="#mensagem-geral" data-open-preview data-service="higienizacao">Pedir avaliação <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="proc" id="processo" aria-labelledby="proc-h">
+      <div class="proc-wrap">
+        <header class="proc-head" data-reveal="title">
+          <h2 id="proc-h">Da inspeção à entrega</h2>
+        </header>
+        <div class="proc-grid">
+          <div class="proc-media" data-reveal="photo" aria-hidden="false">
+            <div class="proc-stack">
+            <div class="proc-fig is-active" data-step="0">
+              <picture>
+                <source type="image/avif" srcset="assets/img/processo-avaliar-768.avif 768w, assets/img/processo-avaliar-1152.avif 1152w, assets/img/processo-avaliar-1536.avif 1536w" sizes="(min-width: 1024px) 58vw, 100vw">
+                <source type="image/webp" srcset="assets/img/processo-avaliar-768.webp 768w, assets/img/processo-avaliar-1152.webp 1152w, assets/img/processo-avaliar-1536.webp 1536w" sizes="(min-width: 1024px) 58vw, 100vw">
+                <img src="assets/img/processo-avaliar-1152.webp" width="1536" height="1024" alt="Mão com luva preta segurando uma lanterna de inspeção diante da lateral de um fastback azul-petróleo, em um espaço escuro com luz de teto." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="proc-fig" data-step="1">
+              <picture>
+                <source type="image/avif" srcset="assets/img/processo-tratar-768.avif 768w, assets/img/processo-tratar-1152.avif 1152w, assets/img/processo-tratar-1536.avif 1536w" sizes="(min-width: 1024px) 58vw, 100vw">
+                <source type="image/webp" srcset="assets/img/processo-tratar-768.webp 768w, assets/img/processo-tratar-1152.webp 1152w, assets/img/processo-tratar-1536.webp 1536w" sizes="(min-width: 1024px) 58vw, 100vw">
+                <img src="assets/img/processo-tratar-1152.webp" width="1536" height="1024" alt="Mãos com luvas pretas aplicando fita de mascaramento laranja ao lado do retrovisor, na borda do vidro." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="proc-fig" data-step="2">
+              <picture>
+                <source type="image/avif" srcset="assets/img/processo-conferir-768.avif 768w, assets/img/processo-conferir-1152.avif 1152w, assets/img/processo-conferir-1536.avif 1536w" sizes="(min-width: 1024px) 58vw, 100vw">
+                <source type="image/webp" srcset="assets/img/processo-conferir-768.webp 768w, assets/img/processo-conferir-1152.webp 1152w, assets/img/processo-conferir-1536.webp 1536w" sizes="(min-width: 1024px) 58vw, 100vw">
+                <img src="assets/img/processo-conferir-1152.webp" width="1536" height="1024" alt="Reflexo branco longo acompanhando a curva da lateral azul-petróleo, perto da maçaneta." loading="lazy" decoding="async">
+              </picture>
+            </div>
+            </div>
+            <p class="proc-cap">Imagens ilustrativas geradas por IA</p>
+          </div>
+          <ol class="proc-steps" id="proc-steps">
+          <li class="proc-step is-active" data-step="0">
+            <figure class="proc-inline" data-reveal="photo">
+              <picture>
+                <source type="image/avif" srcset="assets/img/processo-avaliar-768.avif 768w, assets/img/processo-avaliar-1152.avif 1152w, assets/img/processo-avaliar-1536.avif 1536w" sizes="100vw">
+                <source type="image/webp" srcset="assets/img/processo-avaliar-768.webp 768w, assets/img/processo-avaliar-1152.webp 1152w, assets/img/processo-avaliar-1536.webp 1536w" sizes="100vw">
+                <img src="assets/img/processo-avaliar-1152.webp" width="1536" height="1024" alt="Mão com luva preta segurando uma lanterna de inspeção diante da lateral de um fastback azul-petróleo, em um espaço escuro com luz de teto." loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="proc-cap">Imagem ilustrativa gerada por IA</figcaption>
+            </figure>
+            <div data-reveal="copy">
+              <p class="proc-n"><span aria-hidden="true">01</span></p>
+              <h3>Avaliar</h3>
+              <p>Você mostra o que incomoda. A gente examina a superfície e explica o que dá para fazer.</p>
+            </div>
+          </li>
+          <li class="proc-step" data-step="1">
+            <figure class="proc-inline" data-reveal="photo">
+              <picture>
+                <source type="image/avif" srcset="assets/img/processo-tratar-768.avif 768w, assets/img/processo-tratar-1152.avif 1152w, assets/img/processo-tratar-1536.avif 1536w" sizes="100vw">
+                <source type="image/webp" srcset="assets/img/processo-tratar-768.webp 768w, assets/img/processo-tratar-1152.webp 1152w, assets/img/processo-tratar-1536.webp 1536w" sizes="100vw">
+                <img src="assets/img/processo-tratar-1152.webp" width="1536" height="1024" alt="Mãos com luvas pretas aplicando fita de mascaramento laranja ao lado do retrovisor, na borda do vidro." loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="proc-cap">Imagem ilustrativa gerada por IA</figcaption>
+            </figure>
+            <div data-reveal="copy">
+              <p class="proc-n"><span aria-hidden="true">02</span></p>
+              <h3>Tratar</h3>
+              <p>Com o serviço combinado, preparamos cada área e trabalhamos de acordo com o material.</p>
+            </div>
+          </li>
+          <li class="proc-step" data-step="2">
+            <figure class="proc-inline" data-reveal="photo">
+              <picture>
+                <source type="image/avif" srcset="assets/img/processo-conferir-768.avif 768w, assets/img/processo-conferir-1152.avif 1152w, assets/img/processo-conferir-1536.avif 1536w" sizes="100vw">
+                <source type="image/webp" srcset="assets/img/processo-conferir-768.webp 768w, assets/img/processo-conferir-1152.webp 1152w, assets/img/processo-conferir-1536.webp 1536w" sizes="100vw">
+                <img src="assets/img/processo-conferir-1152.webp" width="1536" height="1024" alt="Reflexo branco longo acompanhando a curva da lateral azul-petróleo, perto da maçaneta." loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="proc-cap">Imagem ilustrativa gerada por IA</figcaption>
+            </figure>
+            <div data-reveal="copy">
+              <p class="proc-n"><span aria-hidden="true">03</span></p>
+              <h3>Conferir</h3>
+              <p>Revisamos o acabamento sob luz direta e orientamos os cuidados para as próximas lavagens.</p>
+            </div>
+          </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="duvidas" aria-labelledby="faq-h">
+      <div class="faq-wrap">
+        <header class="faq-head" data-reveal="title">
+          <h2 id="faq-h">Antes de pedir a avaliação</h2>
+        </header>
+        <div class="faq-list">
+        <details class="faq-item" data-reveal="row" name="faq">
+          <summary><span>Todo risco sai no polimento?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>A profundidade da marca e o estado da pintura fazem diferença. Alguns riscos podem ser suavizados, enquanto outros exigem reparo de pintura.</p></div>
+        </details>
+        <details class="faq-item" data-reveal="row" name="faq">
+          <summary><span>Preciso polir antes de vitrificar?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>A preparação depende do estado da superfície. Primeiro verificamos se há marcas que precisam de correção.</p></div>
+        </details>
+        <details class="faq-item" data-reveal="row" name="faq">
+          <summary><span>Quanto tempo o carro precisa ficar no estúdio?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>O prazo varia com o serviço e a condição do carro. Antes de agendar, confirme o tempo previsto para a retirada.</p></div>
+        </details>
+        <details class="faq-item" data-reveal="row" name="faq">
+          <summary><span>Dá para pedir uma avaliação por foto?</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>Sim. Uma foto do carro inteiro e outra do detalhe ajudam na primeira conversa. Para confirmar o tratamento, pode ser preciso examinar o carro pessoalmente.</p></div>
+        </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="end" id="avaliacao" aria-labelledby="end-h">
+      <div class="end-media" data-reveal="background">
+      <picture>
+        <source type="image/avif" srcset="assets/img/encerramento-traseira-800.avif 800w, assets/img/encerramento-traseira-1200.avif 1200w, assets/img/encerramento-traseira-1672.avif 1672w" sizes="100vw">
+        <source type="image/webp" srcset="assets/img/encerramento-traseira-800.webp 800w, assets/img/encerramento-traseira-1200.webp 1200w, assets/img/encerramento-traseira-1672.webp 1672w" sizes="100vw">
+        <img class="end-img" id="end-img" src="assets/img/encerramento-traseira-1200.webp" width="1672" height="941" alt="Traseira do fastback azul-petróleo com a lanterna vermelha e uma linha de luz que acompanha a coluna e a tampa do porta-malas." loading="lazy" decoding="async">
+      </picture>
+        <div class="end-shade" aria-hidden="true"></div>
+      </div>
+      <div class="end-inner">
+        <div class="end-copy" data-reveal="copy">
+          <h2 id="end-h">Quer mostrar o seu carro?</h2>
+          <p class="end-lead">Conte o que você percebeu. Se puder, envie uma foto de perto e outra da peça inteira.</p>
+          <a class="btn btn-primary" id="cta-final" href="#mensagem-geral" data-open-preview data-final-cta><span data-cta-label>Preparar mensagem</span> <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <p class="end-note" data-demo-note>Demonstração. Nenhuma mensagem será enviada.</p>
+          <div class="msg-static" id="mensagem-geral">
+            <p class="msg-label">Mensagem geral</p>
+            <p class="msg-text">Olá, VINCO! Quero avaliar meu carro. Posso enviar algumas fotos e explicar o que está me incomodando?</p>
+            <p class="msg-hint">Selecione e copie o texto acima. Este é um projeto demonstrativo e nenhuma mensagem é enviada.</p>
+            <a class="btn btn-line-light" id="wa-direct" hidden>Abrir no WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="end-cap">Imagem ilustrativa gerada por IA</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-inner" data-reveal="row">
+      <div class="foot-brand">
+        <svg class="wordmark" viewBox="0 0 204 40" role="img" aria-label="VINCO Estética Automotiva" focusable="false"><use href="#vinco-mark" width="204" height="40"/></svg>
+        <p>Estética Automotiva</p>
+      </div>
+      <nav class="foot-nav" aria-label="Rodapé">
+        <ul>
+          <li><a href="#inspecao">Inspeção</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#processo">Processo</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a href="#topo">Voltar ao topo</a></li>
+        </ul>
+      </nav>
+      <p class="foot-note">Projeto demonstrativo • Marca fictícia<br>As fotografias deste site são ilustrativas e foram geradas por IA.</p>
+    </div>
+  </footer>
+
+  <div class="cta-bar" id="cta-bar" role="region" aria-label="Ação rápida" aria-hidden="true">
+    <a class="btn btn-primary" href="#mensagem-geral" data-open-preview tabindex="-1">Pedir avaliação <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+
+  <dialog class="preview" id="preview" aria-labelledby="pv-title">
+    <div class="pv-inner">
+      <button class="pv-close" id="pv-close" type="button" aria-label="Fechar"><span aria-hidden="true"></span></button>
+      <h2 id="pv-title">Prepare sua mensagem</h2>
+      <p class="pv-demo" id="pv-demo"><strong>Demonstração</strong> • Nenhuma mensagem será enviada</p>
+      <div class="pv-field">
+        <label for="pv-subject">Assunto</label>
+        <select id="pv-subject" autofocus>
+          <option value="geral">Geral (sem assunto definido)</option>
+          <option value="lavagem">Lavagem detalhada</option>
+          <option value="polimento">Polimento técnico</option>
+          <option value="vitrificacao">Vitrificação</option>
+          <option value="higienizacao">Higienização interna</option>
+        </select>
+      </div>
+      <div class="pv-field">
+        <label for="pv-text">Mensagem (você pode editar)</label>
+        <textarea id="pv-text" rows="5" spellcheck="true"></textarea>
+      </div>
+      <div class="pv-actions">
+        <button class="btn btn-primary" id="pv-copy" type="button">Copiar mensagem</button>
+        <a class="btn btn-line-light" id="pv-wa" hidden>Abrir no WhatsApp <span aria-hidden="true">↗</span></a>
+        <button class="btn-text" id="pv-reset" type="button" hidden>Usar o texto sugerido</button>
+      </div>
+      <p class="pv-status" id="pv-status" role="status" aria-live="polite"></p>
+      <p class="pv-help" id="pv-help">Na conversa, inclua uma foto do carro inteiro e outra de perto.</p>
+    </div>
+  </dialog>
+
+  <script src="config.js" defer></script>
+  <script src="light-paths.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="cloth.js" defer></script>
+</body>
+</html>
