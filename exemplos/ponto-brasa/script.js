@@ -61,14 +61,22 @@
     const openingEase=opening*opening*(3-2*opening);
     const moving=clamp((progress-.62)/.34);
     const moveEase=moving*moving*(3-2*moving);
-    const copyProgress=clamp((moving-.15)/.65);
+    const copyProgress=innerWidth<=900?clamp((moving-.6)/.35):clamp((moving-.15)/.65);
     const copyEase=copyProgress*copyProgress*(3-2*copyProgress);
     const mobile=innerWidth<=900;
     const sceneWidth=Math.min(740,innerWidth*(mobile?0.84:0.72));
-    const endScale=mobile?0.48:0.62;
-    const margin=mobile?innerWidth*0.06:Math.min(190,Math.max(110,innerWidth*0.12));
-    const targetX=mobile?innerWidth*0.24:Math.max(0,innerWidth/2-margin-sceneWidth*endScale/2);
-    const targetY=mobile?-innerHeight*0.24:-innerHeight*0.15;
+    let endScale=0.62;
+    const margin=Math.min(190,Math.max(110,innerWidth*0.12));
+    let targetX=Math.max(0,innerWidth/2-margin-sceneWidth*endScale/2);
+    let targetY=-innerHeight*0.15;
+    if(mobile&&copy){
+      /* No celular o lanche ocupa só o espaço livre acima do texto, sem sobrepor. */
+      const room=Math.max(120,copy.offsetTop-16);
+      const burgerHeight=Math.min(scene.clientHeight,scene.clientWidth*1.5)||1;
+      endScale=Math.min(0.7,room/burgerHeight);
+      targetX=0;
+      targetY=8+room/2-scene.offsetParent.clientHeight/2;
+    }
 
     scene.style.setProperty("--scene-x",(targetX*moveEase).toFixed(1)+"px");
     scene.style.setProperty("--scene-y",(targetY*moveEase).toFixed(1)+"px");

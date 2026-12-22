@@ -116,9 +116,6 @@ p{margin:0}
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
 /* Template demo labels and interaction feedback */
-.demo-banner{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem var(--pad);background:#0B2540;color:#fff;font-size:.9rem;line-height:1.4}
-.demo-banner strong{margin-right:.55rem;color:#F2B705}
-.demo-banner a{color:#fff;font-weight:600;text-underline-offset:3px;white-space:nowrap}
 .demo-feedback{min-height:1.6rem;margin:.8rem 0 0;color:#0B2540;font-weight:600;line-height:1.5}
 .demo-feedback:empty{display:none}
-@media(max-width:640px){.demo-banner{align-items:flex-start;flex-direction:column;gap:.35rem;padding:.7rem 1rem}.demo-banner a{white-space:normal}.demo-feedback{font-size:.92rem}}
+@media(max-width:640px){.demo-feedback{font-size:.92rem}}

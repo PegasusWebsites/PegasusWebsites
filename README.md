@@ -1,24 +1,22 @@
 # Pegasus Websites
 
-Site estático em HTML, CSS e JavaScript. Abra `index.html` para visualizar ou publique a pasta em uma hospedagem estática.
-
-## Personalização
-
-- O cabeçalho e o rodapé servem `logo.webp` e `logo1.webp`, com os PNGs originais como alternativa para navegadores antigos. O favicon e o ícone do iPhone usam PNGs pequenos (`favicon-32.png` e `apple-touch-icon.png`) para compatibilidade.
-- `js/config.js` reúne os dados de contato. Sem número configurado, o link abre o WhatsApp com a mensagem pronta e deixa a escolha do destinatário para a pessoa; preenchendo `whatsapp` com DDI e DDD, ele abre a conversa da Pegasus. Nenhum e-mail comercial foi fornecido; por isso, ele não aparece na interface.
-- Textos, perguntas e projetos demonstrativos ficam em `index.html`. Os projetos sinalizados como conceito devem ser substituídos por trabalhos reais antes de divulgar como portfólio.
-- `privacidade.html` ainda contém um aviso de conteúdo pendente; revise e complete essa página antes de publicar.
-- Configure o domínio real antes de adicionar URLs canônicas e um sitemap com endereços públicos.
+Site estático em HTML, CSS e JavaScript. Abra `index.html` para visualizar ou publique a pasta inteira em uma hospedagem estática.
 
 ## Estrutura
 
-- `css/style.css`: identidade visual, animações e adaptação para celular e desktop.
-- `js/main.js`: menu, tema, barra de leitura, animações 3D, canais flutuantes de contato e formulário para WhatsApp.
-- `404.html`, `contato.html`, `obrigado.html` e `privacidade.html`: páginas auxiliares.
+- `css/style.css`: todo o visual do site (temas claro e escuro, animações, celular e computador).
+- `js/main.js`: menu, tema, vitrine animada do topo, antes e depois, canais de contato e formulário para WhatsApp.
+- `js/config.js`: WhatsApp e Instagram.
+- `js/demo-badge.js`: aviso "apenas uma demonstração" com o botão de voltar, usado nas cinco demos. Ao transformar um template em site de cliente, **remova a tag `<script>` desse arquivo**.
+- `img/previews/`: capturas das demos usadas no topo e nos cards (`nome-d.webp` 1100×688 para computador, `nome-m.webp` 390×844 para celular). Se mudar o visual de uma demo, troque a captura.
+- `fonts/`: fonte Inter hospedada no próprio site (licença inclusa).
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: ícones da marca.
+- `404.html`, `contato.html`, `obrigado.html`, `privacidade.html`: páginas auxiliares.
 
+## Antes de publicar
 
-## Atualização: contato na página inicial
-Os botões de orçamento levam à seção `#contato`, no fim de `index.html`, com canais de WhatsApp e Instagram e formulário. O envio abre o WhatsApp com a mensagem preenchida. Como o número comercial ainda não foi informado, a pessoa escolhe o destinatário no próprio WhatsApp. `contato.html` agora só redireciona para essa seção.
+- `privacidade.html` ainda tem campos marcados como PENDENTE (razão social, CNPJ, canal de contato, base legal e prazo de guarda).
+- Configure o domínio real antes de adicionar URLs canônicas e atualizar o `sitemap.xml`.
 
 ## Templates demonstrativos
 

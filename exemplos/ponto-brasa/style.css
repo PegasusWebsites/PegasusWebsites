@@ -210,9 +210,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 }
 
 /* Identificação e mensagens do template demonstrativo */
-.demo-banner{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem clamp(18px,4vw,56px);background:#201a17;color:#fff7ed;font-size:.9rem;line-height:1.45}
-.demo-banner strong{margin-right:.55rem;color:#f6b33d}
-.demo-banner a{color:#fff7ed;font-weight:700;text-underline-offset:3px;white-space:nowrap}
 .demo-feedback{min-height:0;margin:0;padding:0;background:#201a17;color:#fff7ed;text-align:center;font-size:.9rem;line-height:1.5}
 .demo-feedback:not(:empty){padding:.6rem clamp(18px,4vw,56px)}
-@media(max-width:620px){.demo-banner{align-items:flex-start;flex-direction:column;gap:.35rem;padding:.7rem 1rem}.demo-banner a{white-space:normal}}
+@media(max-width:620px){}
+
+/* Celular: texto compacto, abaixo do lanche e acima dos botões flutuantes */
+@media(max-width:900px){
+  .hero-copy{bottom:84px}
+}
+@media(max-width:620px){
+  .hero-copy h1{font-size:clamp(2.1rem,10vw,3rem);margin-bottom:12px}
+  .hero-copy .lead{font-size:.92rem;line-height:1.55;margin-bottom:16px}
+  .hero-copy .eyebrow{margin-bottom:10px}
+  .hero-copy .cta{display:flex;flex-wrap:nowrap;gap:10px}
+  .hero-copy .facts{display:none}
+}
+@media(max-width:620px) and (max-height:740px){
+  .hero-copy .lead{display:none}
+}
