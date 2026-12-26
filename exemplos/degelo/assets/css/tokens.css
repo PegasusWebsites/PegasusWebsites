@@ -1,0 +1,55 @@
+/* Degelo: variáveis do design system */
+@font-face {
+  font-family: "Climate Crisis";
+  src: url("../fonts/climate-crisis.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  /* Cores da marca */
+  --pistache: #cbd7a2;
+  --casca: #2b0f22;
+  --polpa: #8e2c57;
+  --leite: #fafaf6;
+
+  /* Fundo e texto do contexto atual; cada seção pode redefinir */
+  --fundo: var(--leite);
+  --tinta: var(--casca);
+
+  /* Tipografia */
+  --letra-marca: "Climate Crisis", "Arial Black", sans-serif;
+  --letra-texto: "Instrument Sans", system-ui, sans-serif;
+  --t-pequeno: 0.9375rem;
+  --t-corpo: clamp(1.0625rem, 0.99rem + 0.32vw, 1.25rem);
+  --t-titulo: clamp(2.125rem, 1.3rem + 3.5vw, 4.5rem);
+  --t-sabor: clamp(1.5rem, 0.9rem + 1.9vw, 2.75rem);
+
+  /* Derretimento das letras: 1979 inteiro, 2050 quase nada */
+  --inteiro: "YEAR" 1979;
+  --sabor: "YEAR" 1992;
+  --cedendo: "YEAR" 2022;
+
+  /* Espaço */
+  --margem: clamp(1.25rem, 4vw, 4rem);
+  --e-1: 0.5rem;
+  --e-2: 1rem;
+  --e-3: 1.5rem;
+  --e-4: 2.5rem;
+  --e-5: 4rem;
+  --e-secao: clamp(5rem, 11vw, 10rem);
+  --altura-topo: 4rem;
+
+  /* Traço e movimento */
+  --traco: 1px solid currentColor;
+  --rapido: 0.2s;
+  --medio: 0.5s;
+  --assenta: cubic-bezier(0.22, 0.9, 0.3, 1);
+}

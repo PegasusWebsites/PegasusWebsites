@@ -5,8 +5,16 @@
   const entrada = document.getElementById('entrada');
   const saida = document.getElementById('saida');
   const hospedes = document.getElementById('hospedes');
-  const feedback = document.getElementById('demo-feedback');
-  if (!form || !entrada || !saida || !hospedes || !feedback) return;
+  const quarto = document.getElementById('quarto');
+  const resumo = document.getElementById('resumo');
+  const aviso = document.getElementById('aviso');
+  if (!form || !entrada || !saida || !hospedes || !quarto || !resumo || !aviso) return;
+  /* diárias e lotação ilustrativas */
+  const QUARTOS = {
+    standard: { nome: 'Standard', diaria: 320, max: 2 },
+    superior: { nome: 'Superior vista mar', diaria: 460, max: 3 },
+    familia: { nome: 'Suíte família', diaria: 690, max: 5 }
+  };
   const localISODate = (date) => {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -33,13 +41,27 @@
       return;
     }
     saida.setCustomValidity('');
-    feedback.textContent = 'Simulação: entrada ' + formatDate(entrada.value) + ', saída ' + formatDate(saida.value) + ', para ' + hospedes.value + (hospedes.value === '1' ? ' hóspede.' : ' hóspedes.') + ' Nenhum dado foi enviado.';
+    const escolha = QUARTOS[quarto.value];
+    const pessoas = Number(hospedes.value);
+    if (pessoas > escolha.max) {
+      resumo.textContent = 'O quarto ' + escolha.nome + ' recebe até ' + escolha.max + ' hóspedes. Escolha um quarto maior para ' + pessoas + ' pessoas.';
+      return;
+    }
+    const noites = Math.round((new Date(saida.value) - new Date(entrada.value)) / 864e5);
+    const total = (noites * escolha.diaria).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    resumo.textContent = escolha.nome + ', de ' + formatDate(entrada.value) + ' a ' + formatDate(saida.value) + ': ' + noites + (noites === 1 ? ' noite' : ' noites') + ' por ' + total + '. Simulação: nenhum dado foi enviado.';
+  });
+  document.querySelectorAll('[data-quarto]').forEach((link) => {
+    link.addEventListener('click', () => { quarto.value = link.dataset.quarto; });
   });
   saida.addEventListener('input', () => saida.setCustomValidity(''));
+  let timer = 0;
   document.querySelectorAll('[data-demo-contact]').forEach((button) => {
     button.addEventListener('click', () => {
-      feedback.textContent = 'Este é um template fictício. Nenhuma conversa foi aberta; os canais reais são definidos para cada cliente.';
-      feedback.focus();
+      aviso.textContent = 'Aqui o WhatsApp da recepção abriria. É uma demonstração: nenhuma conversa foi iniciada.';
+      aviso.classList.add('visivel');
+      clearTimeout(timer);
+      timer = setTimeout(() => aviso.classList.remove('visivel'), 5000);
     });
   });
 })();

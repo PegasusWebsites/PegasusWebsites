@@ -15,11 +15,14 @@
     nav.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
   }
+  let timer = 0;
   document.querySelectorAll('[data-demo-action]').forEach((button) => {
     button.addEventListener('click', () => {
       if (!status) return;
-      status.textContent = 'Este é um template fictício. Nenhum pedido ou contato foi enviado; os canais reais são configurados para cada cliente.';
-      status.focus();
+      status.textContent = '“' + button.textContent.trim() + '” é um botão de demonstração. No site real, ele abre o canal do mercado.';
+      status.classList.add('on');
+      clearTimeout(timer);
+      timer = setTimeout(() => status.classList.remove('on'), 5000);
     });
   });
 })();

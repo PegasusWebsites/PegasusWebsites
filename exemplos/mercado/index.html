@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quintal Mercado · Ofertas da semana</title>
+<title>Quintal Mercado | Ofertas da semana</title>
+<meta name="description" content="Demonstração de site para mercado de bairro: encarte, ofertas da semana, categorias, delivery e clube.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,9 +31,9 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="pill rise"><b></b>Template de mercado · demonstração</p>
+        <p class="pill rise"><b></b>Ofertas válidas até domingo</p>
         <h1 class="rise">Compra boa começa no encarte.</h1>
-        <p class="lead rise">Uma vitrine para destacar produtos, categorias e serviços de um mercado de bairro. Os valores desta página são cenográficos.</p>
+        <p class="lead rise">Hortifrúti do dia, pão quente e açougue na hora. Confira as ofertas da semana e receba tudo em casa.</p>
         <div class="cta rise">
           <a class="btn" href="#ofertas">Ver ofertas da semana</a>
           <a class="btn ghost" href="#delivery">Pedir no delivery</a>
@@ -46,9 +48,9 @@
         <div class="sheet">
           <small>Destaque do encarte</small>
           <div class="item"><span>🍅</span>Tomate italiano</div>
-          <div class="price"><sup>R$</sup><span class="big">4</span><span class="cents">,99</span></div>
-          <p class="un">preço ilustrativo por quilo</p>
-          <p class="valid">Oferta cenográfica · sem validade comercial</p>
+          <div class="price" role="img" aria-label="R$ 4,99"><sup>R$</sup><span class="big"></span><span class="cents">,99</span></div>
+          <p class="un">o quilo, na banca de hortifrúti</p>
+          <p class="valid">Preço ilustrativo, sem validade comercial</p>
         </div>
       </div>
     </div>
@@ -65,36 +67,36 @@
     <div class="wrap">
       <div class="head">
         <h2>Ofertas da semana</h2>
-        <p>Explore uma demonstração de encarte e ofertas. Produtos, valores e condições são fictícios.</p>
+        <p>Os destaques e os encartes de cada setor, em um só lugar.</p>
       </div>
       <div class="tabs">
-        <input type="radio" name="t" id="t1" checked aria-label="Encarte da semana"><input type="radio" name="t" id="t2" aria-label="Hortifrúti e açougue"><input type="radio" name="t" id="t3" aria-label="Fim de semana"><input type="radio" name="t" id="t4" aria-label="Destaques">
-        <div class="tablist"><label for="t1">Encarte da semana</label><label for="t2">Hortifrúti e açougue</label><label for="t3">Fim de semana</label><label for="t4">Destaques</label></div>
+        <input type="radio" name="t" id="t1" aria-label="Hortifrúti"><input type="radio" name="t" id="t2" aria-label="Açougue"><input type="radio" name="t" id="t3" aria-label="Fim de semana"><input type="radio" name="t" id="t4" checked aria-label="Destaques">
+        <div class="tablist"><label for="t4">Destaques</label><label for="t1">Hortifrúti</label><label for="t2">Açougue</label><label for="t3">Fim de semana</label></div>
 
         <div class="pane p1">
           <article class="flyer-demo flyer-produce">
-            <p class="flyer-kicker">QUINTAL · FEIRA DA SEMANA</p>
+            <p class="flyer-kicker">Feira da semana</p>
             <h3>Mais cor para<br>sua mesa.</h3>
-            <p>Uma prévia visual para organizar ofertas de hortifrúti.</p>
-            <div class="flyer-products"><span>🥬 <b>Folhas frescas</b></span><span>🍅 <b>Tomate da estação</b></span><span>🍊 <b>Frutas da feira</b></span></div>
+            <p>Colheita que chega cedo e vai direto para a banca.</p>
+            <div class="flyer-products"><span>🥬 <b>Folhas frescas, maço</b><em>R$ 3,49</em></span><span>🍅 <b>Tomate italiano, kg</b><em>R$ 4,99</em></span><span>🍊 <b>Laranja-pera, kg</b><em>R$ 3,99</em></span></div>
             <small>Produtos e valores ilustrativos</small>
           </article>
         </div>
         <div class="pane p2">
           <article class="flyer-demo flyer-butcher">
-            <p class="flyer-kicker">QUINTAL · AÇOUGUE</p>
+            <p class="flyer-kicker">Açougue</p>
             <h3>Escolhas para<br>o seu almoço.</h3>
-            <p>Uma composição de encarte para destacar cortes e itens especiais.</p>
-            <div class="flyer-products"><span>🥩 <b>Cortes selecionados</b></span><span>🍗 <b>Frango resfriado</b></span><span>🌿 <b>Temperos frescos</b></span></div>
-            <small>Ofertas cenográficas · sem validade comercial</small>
+            <p>Cortes na hora, do jeito que a receita pede.</p>
+            <div class="flyer-products"><span>🥩 <b>Alcatra, kg</b><em>R$ 42,90</em></span><span>🍗 <b>Coxa e sobrecoxa, kg</b><em>R$ 12,90</em></span><span>🌿 <b>Temperos frescos, maço</b><em>R$ 2,99</em></span></div>
+            <small>Produtos e valores ilustrativos</small>
           </article>
         </div>
         <div class="pane p3">
           <article class="flyer-demo flyer-weekend">
-            <p class="flyer-kicker">QUINTAL · FIM DE SEMANA</p>
+            <p class="flyer-kicker">Fim de semana</p>
             <h3>Reúna quem<br>você gosta.</h3>
-            <p>Um modelo de campanha para churrasco, bebidas e acompanhamentos.</p>
-            <div class="flyer-products"><span>🥖 <b>Padaria</b></span><span>🍉 <b>Frutas geladas</b></span><span>🧃 <b>Bebidas</b></span></div>
+            <p>Tudo para o churrasco, das bebidas aos acompanhamentos.</p>
+            <div class="flyer-products"><span>🥖 <b>Pão de alho, pacote</b><em>R$ 14,90</em></span><span>🍉 <b>Melancia, kg</b><em>R$ 2,49</em></span><span>🧃 <b>Suco integral, 1 L</b><em>R$ 11,90</em></span></div>
             <small>Produtos e valores ilustrativos</small>
           </article>
         </div>
@@ -152,7 +154,7 @@
     </div>
   </section>
 
-  <section id="categorias" style="padding-top:0">
+  <section id="categorias">
     <div class="wrap">
       <div class="head">
         <h2>Tudo da feira à padaria</h2>
@@ -179,7 +181,7 @@
           <li>Frete grátis acima de R$ 120</li>
           <li>Pague no app, Pix ou na entrega</li>
         </ul>
-        <button class="btn" type="button" data-demo-action>Simular pedido pelo WhatsApp</button>
+        <button class="btn" type="button" data-demo-action>Pedir pelo WhatsApp</button>
         <div class="route" aria-hidden="true"><span>🛵</span></div>
       </div>
       <div class="panel club">
@@ -191,7 +193,7 @@
           <li>Ofertas exclusivas toda quarta</li>
           <li>Cupom de aniversário</li>
         </ul>
-        <button class="btn" type="button" data-demo-action>Simular cadastro no clube</button>
+        <button class="btn" type="button" data-demo-action>Entrar para o clube</button>
       </div>
     </div>
   </section>
@@ -200,15 +202,15 @@
     <div class="wrap loc">
       <div class="info">
         <h2>Venha conhecer a loja.</h2>
-        <address>Endereço ilustrativo<br>Localização definida para cada cliente</address>
+        <address>Rua do Quintal, 45, Centro<br>Estacionamento gratuito na loja</address>
         <div class="hours">
-          <div>Horário da loja <span>A configurar</span></div>
-          <div>Delivery <span>A configurar</span></div>
-          <div>Feriados <span>A configurar</span></div>
+          <div>Segunda a sábado <span>7h às 22h</span></div>
+          <div>Domingos e feriados <span>8h às 20h</span></div>
+          <div>Delivery <span>8h às 21h</span></div>
         </div>
         <div class="contacts">
-          <button class="btn" type="button" data-demo-action>Simular ligação</button>
-          <button class="btn ghost" type="button" data-demo-action>Simular e-mail</button>
+          <button class="btn" type="button" data-demo-action>Ligar para a loja</button>
+          <button class="btn ghost" type="button" data-demo-action>Enviar e-mail</button>
         </div>
       </div>
       <div class="map" role="img" aria-label="Mapa decorativo, sem endereço real">
@@ -218,12 +220,12 @@
     </div>
   </section>
 </main>
-<p class="demo-status" id="demo-status" role="status" aria-live="polite" tabindex="-1"></p>
+<p class="demo-status" id="demo-status" role="status" aria-live="polite"></p>
 
 <footer>
   <div class="wrap">
-    <span>Quintal Mercado · template fictício</span>
-    <span>Conteúdo e canais de contato são demonstrativos e não enviam dados.</span>
+    <span>Quintal Mercado, marca fictícia para demonstração</span>
+    <span>Endereço, preços e contatos ilustrativos. Nenhum dado é enviado.</span>
   </div>
 </footer>
 
