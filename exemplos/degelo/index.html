@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Degelo: sorvetes de jabuticaba, pistache e mais seis sabores</title>
+  <meta name="description" content="Oito sabores de sorvete em casquinha, copo ou pote para levar. Projeto demonstrativo de uma sorveteria fictícia, criado pela Pegasus Websites.">
+  <!-- Projeto demonstrativo: remova a linha abaixo somente ao adaptar para um cliente real -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#CBD7A2">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Degelo. Coma antes que derreta.">
+  <meta property="og:description" content="Sorveteria fictícia. Projeto demonstrativo da Pegasus Websites.">
+  <!-- Ao publicar, troque por uma URL absoluta -->
+  <meta property="og:image" content="assets/img/compartilhar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/climate-crisis.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/secoes.css">
+  <script src="assets/js/entrada.js"></script>
+  <script src="assets/js/degelo.js" defer></script>
+  <script src="assets/js/sabores.js" defer></script>
+  <script src="assets/js/pedido.js" defer></script>
+  <script src="assets/js/loja.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": "#site", "name": "Degelo (projeto demonstrativo)", "inLanguage": "pt-BR", "creator": { "@type": "Organization", "name": "Pegasus Websites" } },
+      { "@type": "WebPage", "@id": "#pagina", "isPartOf": { "@id": "#site" }, "name": "Degelo", "description": "Site demonstrativo de uma sorveteria fictícia.", "inLanguage": "pt-BR" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="topo__marca" href="#inicio" aria-label="Degelo, voltar ao início"><span aria-hidden="true" data-degelo="pagina">Degelo</span></a>
+    <nav class="topo__nav" aria-label="Principal">
+      <a href="#sabores">Sabores</a>
+      <a href="#formatos">Como servir</a>
+      <a href="#visite">Visite</a>
+    </nav>
+    <a class="topo__pedir" href="#visite" data-pedir>Pedir</a>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <div class="hero__quadro">
+        <p class="hero__nome" aria-hidden="true" data-degelo="hero">Degelo</p>
+        <div class="cena">
+          <picture><source type="image/avif" srcset="assets/img/hero-poca-900.avif 900w, assets/img/hero-poca-1800.avif 1800w" sizes="(min-width: 900px) 78vw, 190vw"><img class="cena__poca" src="assets/img/hero-poca-1800.webp" srcset="assets/img/hero-poca-900.webp 900w, assets/img/hero-poca-1800.webp 1800w" sizes="(min-width: 900px) 78vw, 190vw" width="1800" height="1080" alt=""></picture>
+          <picture><source type="image/avif" srcset="assets/img/hero-lados-900.avif 900w, assets/img/hero-lados-1800.avif 1800w" sizes="(min-width: 900px) 78vw, 190vw"><img class="cena__lados" src="assets/img/hero-lados-1800.webp" srcset="assets/img/hero-lados-900.webp 900w, assets/img/hero-lados-1800.webp 1800w" sizes="(min-width: 900px) 78vw, 190vw" width="1800" height="1080" alt=""></picture>
+          <picture><source type="image/avif" srcset="assets/img/hero-centro-900.avif 900w, assets/img/hero-centro-1800.avif 1800w" sizes="(min-width: 900px) 78vw, 190vw"><img class="cena__centro" src="assets/img/hero-centro-1800.webp" srcset="assets/img/hero-centro-900.webp 900w, assets/img/hero-centro-1800.webp 1800w" sizes="(min-width: 900px) 78vw, 190vw" width="1800" height="1080" alt="Três bolas de sorvete: jabuticaba, pistache e coco queimado. A de pistache começa a derreter." fetchpriority="high"></picture>
+        </div>
+        <div class="hero__texto">
+          <h1 id="titulo">Coma antes que derreta.</h1>
+          <p>Oito sabores, servidos no minuto em que a borda começa a ceder.</p>
+          <div class="acoes">
+            <a class="botao" href="#sabores">Conheça nossos sabores</a>
+            <a class="botao botao--linha" href="#visite" data-pedir>Peça pelo WhatsApp</a>
+          </div>
+          <p class="hero__aviso">Sorveteria fictícia, criada pela Pegasus Websites como demonstração. Imagens ilustrativas em 3D.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sabores" id="sabores" aria-labelledby="titulo-sabores" data-sabor="jabuticaba">
+      <svg class="sabores__calda" viewBox="0 0 1200 1250" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V1040C1180 1040 1172 1062 1168 1100C1164 1140 1128 1140 1124 1100C1120 1050 1090 1030 1050 1034C1010 1038 1006 1080 1002 1150C998 1222 938 1222 934 1150C930 1070 900 1032 850 1032C800 1032 790 1050 784 1082C778 1112 742 1112 738 1080C732 1040 690 1024 640 1028C590 1032 584 1090 580 1180C576 1250 508 1250 504 1178C500 1080 470 1034 420 1034C370 1034 366 1060 362 1106C358 1146 318 1146 314 1104C310 1046 270 1028 222 1030C172 1032 170 1080 166 1136C162 1190 106 1190 102 1134C98 1060 60 1036 0 1036Z"/></svg>
+      <div class="sabores__quadro">
+        <div class="sabores__cabeca">
+          <h2 id="titulo-sabores">Oito sabores, todos com pressa.</h2>
+          <div class="filtro" role="group" aria-label="Filtrar sabores">
+            <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+            <button type="button" data-filtro="frutas" aria-pressed="false">Frutas</button>
+            <button type="button" data-filtro="cremosos" aria-pressed="false">Cremosos</button>
+          </div>
+        </div>
+        <ul class="sabores__lista" role="list">
+          <li class="sabor" data-sabor="jabuticaba" data-categoria="frutas">
+            <h3 class="sabor__nome"><button type="button" aria-expanded="true" aria-controls="sabor-jabuticaba">Jabuticaba</button></h3>
+            <div class="sabor__palco" id="sabor-jabuticaba">
+              <picture><source type="image/avif" srcset="assets/img/sabor-jabuticaba-480.avif 480w, assets/img/sabor-jabuticaba-960.avif 960w" sizes="(min-width: 900px) 60vw, 106vw"><img class="sabor__bola" src="assets/img/sabor-jabuticaba-960.webp" srcset="assets/img/sabor-jabuticaba-480.webp 480w, assets/img/sabor-jabuticaba-960.webp 960w" sizes="(min-width: 900px) 60vw, 106vw" width="960" height="760" alt="Bola de sorvete roxa, com pedacinhos de casca" loading="lazy" decoding="async"></picture>
+              <div class="sabor__texto">
+                <p>Casca e polpa batidas juntas. Começa doce e termina com aquele aperto na língua.</p>
+                <a class="elo" href="#visite" data-pedir data-pedir-sabor="Jabuticaba">Pedir jabuticaba</a>
+              </div>
+            </div>
+          </li>
+          <li class="sabor" data-sabor="cupuacu" data-categoria="frutas">
+            <h3 class="sabor__nome"><button type="button" aria-expanded="true" aria-controls="sabor-cupuacu">Cupuaçu</button></h3>
+            <div class="sabor__palco" id="sabor-cupuacu">
+              <picture><source type="image/avif" srcset="assets/img/sabor-cupuacu-480.avif 480w, assets/img/sabor-cupuacu-960.avif 960w" sizes="(min-width: 900px) 60vw, 106vw"><img class="sabor__bola" src="assets/img/sabor-cupuacu-960.webp" srcset="assets/img/sabor-cupuacu-480.webp 480w, assets/img/sabor-cupuacu-960.webp 960w" sizes="(min-width: 900px) 60vw, 106vw" width="960" height="760" alt="Bola de sorvete cor de marfim, com faixas de polpa amarelada" loading="lazy" decoding="async"></picture>
+              <div class="sabor__texto">
+                <p>Ácido, perfumado e teimoso. O sabor continua na boca depois que a colher já foi.</p>
+                <a class="elo" href="#visite" data-pedir data-pedir-sabor="Cupuaçu">Pedir cupuaçu</a>
+              </div>
+            </div>
+          </li>
+          <li class="sabor" data-sabor="maracuja" data-categoria="frutas">
+            <h3 class="sabor__nome"><button type="button" aria-expanded="true" aria-controls="sabor-maracuja">Maracujá</button></h3>
+            <div class="sabor__palco" id="sabor-maracuja">
+              <picture><source type="image/avif" srcset="assets/img/sabor-maracuja-480.avif 480w, assets/img/sabor-maracuja-960.avif 960w" sizes="(min-width: 900px) 60vw, 106vw"><img class="sabor__bola" src="assets/img/sabor-maracuja-960.webp" srcset="assets/img/sabor-maracuja-480.webp 480w, assets/img/sabor-maracuja-960.webp 960w" sizes="(min-width: 900px) 60vw, 106vw" width="960" height="760" alt="Bola de sorvete amarela, com sementes escuras" loading="lazy" decoding="async"></picture>
+              <div class="sabor__texto">
+                <p>Azedo na medida de fechar um olho. As sementes ficam, porque estalam.</p>
+                <a class="elo" href="#visite" data-pedir data-pedir-sabor="Maracujá">Pedir maracujá</a>
+              </div>
+            </div>
+          </li>
+          <li class="sabor" data-sabor="goiaba" data-categoria="frutas">
+            <h3 class="sabor__nome"><button type="button" aria-expanded="true" aria-controls="sabor-goiaba">Goiaba <small>com queijo</small></button></h3>
+            <div class="sabor__palco" id="sabor-goiaba">
+              <picture><source type="image/avif" srcset="assets/img/sabor-goiaba-480.avif 480w, assets/img/sabor-goiaba-960.avif 960w" sizes="(min-width: 900px) 60vw, 106vw"><img class="sabor__bola" src="assets/img/sabor-goiaba-960.webp" srcset="assets/img/sabor-goiaba-480.webp 480w, assets/img/sabor-goiaba-960.webp 960w" sizes="(min-width: 900px) 60vw, 106vw" width="960" height="760" alt="Bola de sorvete clara, com faixas vermelhas de goiabada" loading="lazy" decoding="async"></picture>
+              <div class="sabor__texto">
+                <p>Goiabada em faixas sobre sorvete de queijo fresco. Romeu e Julieta sem o final triste.</p>
+                <a class="elo" href="#visite" data-pedir data-pedir-sabor="Goiaba com queijo">Pedir goiaba com queijo</a>
+              </div>
+            </div>
+          </li>
+          <li class="sabor" data-sabor="pistache" data-categoria="cremosos">
+            <h3 class="sabor__nome"><button type="button" aria-expanded="true" aria-controls="sabor-pistache">Pistache</button></h3>
+            <div class="sabor__palco" id="sabor-pistache">
+              <picture><source type="image/avif" srcset="assets/img/sabor-pistache-480.avif 480w, assets/img/sabor-pistache-960.avif 960w" sizes="(min-width: 900px) 60vw, 106vw"><img class="sabor__bola" src="assets/img/sabor-pistache-960.webp" srcset="assets/img/sabor-pistache-480.webp 480w, assets/img/sabor-pistache-960.webp 960w" sizes="(min-width: 900px) 60vw, 106vw" width="960" height="760" alt="Bola de sorvete verde, com pedaços de pistache" loading="lazy" decoding="async"></picture>
+              <div class="sabor__texto">
+                <p>Tostado, levemente salgado, com pedaços para mastigar no fim.</p>
+                <a class="elo" href="#visite" data-pedir data-pedir-sabor="Pistache">Pedir pistache</a>
+              </div>
+            </div>
+          </li>
+          <li class="sabor" data-sabor="coco" data-categoria="cremosos">
+            <h3 class="sabor__nome"><button type="button" aria-expanded="true" aria-controls="sabor-coco">Coco queimado</button></h3>
+            <div class="sabor__palco" id="sabor-coco">
+              <picture><source type="image/avif" srcset="assets/img/sabor-coco-480.avif 480w, assets/img/sabor-coco-960.avif 960w" sizes="(min-width: 900px) 60vw, 106vw"><img class="sabor__bola" src="assets/img/sabor-coco-960.webp" srcset="assets/img/sabor-coco-480.webp 480w, assets/img/sabor-coco-960.webp 960w" sizes="(min-width: 900px) 60vw, 106vw" width="960" height="760" alt="Bola de sorvete branca, com lascas tostadas de coco" loading="lazy" decoding="async"></picture>
+              <div class="sabor__texto">
+                <p>Fitas de coco tostadas até quase passar do ponto. Quase.</p>
+                <a class="elo" href="#visite" data-pedir data-pedir-sabor="Coco queimado">Pedir coco queimado</a>
+              </div>
+            </div>
+          </li>
+          <li class="sabor" data-sabor="doce" data-categoria="cremosos">
+            <h3 class="sabor__nome"><button type="button" aria-expanded="true" aria-controls="sabor-doce">Doce de leite <small>com flor de sal</small></button></h3>
+            <div class="sabor__palco" id="sabor-doce">
+              <picture><source type="image/avif" srcset="assets/img/sabor-doce-480.avif 480w, assets/img/sabor-doce-960.avif 960w" sizes="(min-width: 900px) 60vw, 106vw"><img class="sabor__bola" src="assets/img/sabor-doce-960.webp" srcset="assets/img/sabor-doce-480.webp 480w, assets/img/sabor-doce-960.webp 960w" sizes="(min-width: 900px) 60vw, 106vw" width="960" height="760" alt="Bola de sorvete cor de caramelo, com grãos de sal" loading="lazy" decoding="async"></picture>
+              <div class="sabor__texto">
+                <p>Caramelo fundo, sal na superfície. A segunda colherada chega antes de a primeira acabar.</p>
+                <a class="elo" href="#visite" data-pedir data-pedir-sabor="Doce de leite com flor de sal">Pedir doce de leite com flor de sal</a>
+              </div>
+            </div>
+          </li>
+          <li class="sabor" data-sabor="chocolate" data-categoria="cremosos">
+            <h3 class="sabor__nome"><button type="button" aria-expanded="true" aria-controls="sabor-chocolate">Chocolate 70%</button></h3>
+            <div class="sabor__palco" id="sabor-chocolate">
+              <picture><source type="image/avif" srcset="assets/img/sabor-chocolate-480.avif 480w, assets/img/sabor-chocolate-960.avif 960w" sizes="(min-width: 900px) 60vw, 106vw"><img class="sabor__bola" src="assets/img/sabor-chocolate-960.webp" srcset="assets/img/sabor-chocolate-480.webp 480w, assets/img/sabor-chocolate-960.webp 960w" sizes="(min-width: 900px) 60vw, 106vw" width="960" height="760" alt="Bola de sorvete marrom-escura, com lascas de chocolate" loading="lazy" decoding="async"></picture>
+              <div class="sabor__texto">
+                <p>Escuro, denso, com pouco açúcar. Para quem gosta do amargo e não pede desculpa.</p>
+                <a class="elo" href="#visite" data-pedir data-pedir-sabor="Chocolate 70%">Pedir chocolate 70%</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="formatos" id="formatos" aria-labelledby="titulo-formatos">
+      <h2 id="titulo-formatos">Três jeitos de correr contra o tempo.</h2>
+      <ul class="formatos__linha" role="list">
+          <li class="formato formato--copo">
+            <picture><source type="image/avif" srcset="assets/img/formato-copo-360.avif 360w, assets/img/formato-copo-720.avif 720w" sizes="(min-width: 900px) 30vw, 60vw"><img class="formato__img" src="assets/img/formato-copo-720.webp" srcset="assets/img/formato-copo-360.webp 360w, assets/img/formato-copo-720.webp 720w" sizes="(min-width: 900px) 30vw, 60vw" width="720" height="656" alt="Copo escuro com a marca Degelo e duas bolas, maracujá e jabuticaba" loading="lazy" decoding="async"></picture>
+            <div class="formato__texto">
+              <h3>Copo</h3>
+              <p>Duas bolas. Para conversar sem perder nada pelo braço.</p>
+              <a class="elo" href="#visite" data-pedir data-pedir-formato="Copo">Pedir no copo</a>
+            </div>
+          </li>
+          <li class="formato formato--pote">
+            <picture><source type="image/avif" srcset="assets/img/formato-pote-360.avif 360w, assets/img/formato-pote-720.avif 720w" sizes="(min-width: 900px) 30vw, 60vw"><img class="formato__img" src="assets/img/formato-pote-720.webp" srcset="assets/img/formato-pote-360.webp 360w, assets/img/formato-pote-720.webp 720w" sizes="(min-width: 900px) 30vw, 60vw" width="720" height="458" alt="Pote verde com a marca Degelo, cheio de sorvete de goiaba com queijo" loading="lazy" decoding="async"></picture>
+            <div class="formato__texto">
+              <h3>Pote</h3>
+              <p>Até três sabores, para levar. O único que espera por você em casa.</p>
+              <a class="elo" href="#visite" data-pedir data-pedir-formato="Pote">Pedir no pote</a>
+            </div>
+          </li>
+          <li class="formato formato--casquinha">
+            <picture><source type="image/avif" srcset="assets/img/formato-casquinha-360.avif 360w, assets/img/formato-casquinha-720.avif 720w" sizes="(min-width: 900px) 30vw, 60vw"><img class="formato__img" src="assets/img/formato-casquinha-720.webp" srcset="assets/img/formato-casquinha-360.webp 360w, assets/img/formato-casquinha-720.webp 720w" sizes="(min-width: 900px) 30vw, 60vw" width="720" height="1251" alt="Casquinha de waffle com uma bola de doce de leite, apoiada em um suporte" loading="lazy" decoding="async"></picture>
+            <div class="formato__texto">
+              <h3>Casquinha</h3>
+              <p>Uma bola. Lamba primeiro pelas bordas, sempre.</p>
+              <a class="elo" href="#visite" data-pedir data-pedir-formato="Casquinha">Pedir na casquinha</a>
+            </div>
+          </li>
+      </ul>
+    </section>
+
+    <section class="historia" id="historia" aria-labelledby="titulo-historia">
+      <div class="historia__foto"><picture><source type="image/avif" srcset="assets/img/close-700.avif 700w, assets/img/close-1170.avif 1170w" sizes="(min-width: 900px) 58vw, 100vw"><img src="assets/img/close-1170.webp" srcset="assets/img/close-700.webp 700w, assets/img/close-1170.webp 1170w" sizes="(min-width: 900px) 58vw, 100vw" width="1170" height="1140" alt="Superfície de um sorvete de jabuticaba vista bem de perto, com ondas e brilho de derretimento" loading="lazy" decoding="async"></picture></div>
+      <div class="historia__texto">
+        <h2 id="titulo-historia">O minuto do degelo</h2>
+        <p>Sorvete duro demais tem pouco gosto. O frio adormece a língua e segura o aroma.</p>
+        <p>Mole demais, virou milk-shake sem querer.</p>
+        <p>Entre um e outro existe um minuto. A borda brilha, cede e começa a escorrer. A Degelo foi pensada para servir o sorvete exatamente aí.</p>
+        <p class="nota">A marca é fictícia. O minuto existe.</p>
+      </div>
+    </section>
+
+    <section class="visite" id="visite" aria-labelledby="titulo-visite">
+      <div class="visite__cabeca">
+        <h2 id="titulo-visite">Horários e endereço</h2>
+        <p class="visite__agora" data-agora hidden></p>
+        <address>Endereço de demonstração<br>Num site real, aqui entram a rua, o bairro e a rota no mapa.</address>
+        <a class="botao" href="#visite" data-pedir>Montar um pedido</a>
+      </div>
+      <table class="horarios">
+        <caption class="so-leitor">Horários de funcionamento</caption>
+        <tbody>
+              <tr data-dia="1"><th scope="row">Segunda</th><td>Fechado</td></tr>
+              <tr data-dia="2" data-abre="12" data-fecha="21"><th scope="row">Terça</th><td>12h às 21h</td></tr>
+              <tr data-dia="3" data-abre="12" data-fecha="21"><th scope="row">Quarta</th><td>12h às 21h</td></tr>
+              <tr data-dia="4" data-abre="12" data-fecha="21"><th scope="row">Quinta</th><td>12h às 21h</td></tr>
+              <tr data-dia="5" data-abre="12" data-fecha="23"><th scope="row">Sexta</th><td>12h às 23h</td></tr>
+              <tr data-dia="6" data-abre="12" data-fecha="23"><th scope="row">Sábado</th><td>12h às 23h</td></tr>
+              <tr data-dia="0" data-abre="12" data-fecha="20"><th scope="row">Domingo</th><td>12h às 20h</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="duvidas" id="duvidas" aria-labelledby="titulo-duvidas">
+      <h2 id="titulo-duvidas">Dúvidas antes da fila</h2>
+      <div class="duvidas__lista">
+          <details>
+            <summary>Quais sabores levam leite?</summary>
+            <p>Todos os cremosos e a goiaba com queijo. Jabuticaba, cupuaçu e maracujá são feitos com água.</p>
+          </details>
+          <details>
+            <summary>Tem castanhas, glúten ou soja?</summary>
+            <p>O pistache contém castanhas e a casquinha contém glúten. Os sabores dividem o mesmo balcão, então pode haver traços em todos. Em caso de alergia, avise antes do pedido.</p>
+          </details>
+          <details>
+            <summary>Posso pedir e retirar?</summary>
+            <p>Pode. Escolha o formato e os sabores, envie a mensagem e retire no balcão.</p>
+          </details>
+          <details>
+            <summary>O pote aguenta o caminho?</summary>
+            <p>Em bolsa térmica, cerca de 40 minutos. Se amolecer um pouco, melhor: é o ponto em que ele fica mais gostoso.</p>
+          </details>
+          <details>
+            <summary>Fazem encomendas para festas?</summary>
+            <p>Sim, em potes. Combine os sabores com pelo menos três dias de antecedência.</p>
+          </details>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="titulo-final">
+      <p class="final__nome" aria-hidden="true" data-degelo="final">Degelo</p>
+      <picture><source type="image/avif" srcset="assets/img/derretido-900.avif 900w, assets/img/derretido-1800.avif 1800w" sizes="(min-width: 900px) 80vw, 130vw"><img class="final__poca" src="assets/img/derretido-1800.webp" srcset="assets/img/derretido-900.webp 900w, assets/img/derretido-1800.webp 1800w" sizes="(min-width: 900px) 80vw, 130vw" width="1800" height="454" alt="Os três sorvetes do início, agora quase totalmente derretidos" loading="lazy" decoding="async"></picture>
+      <div class="final__texto">
+        <h2 class="marca" id="titulo-final">O seu já derreteu.</h2>
+        <div class="acoes">
+          <a class="botao" href="#inicio" data-servir-outro>Servir outro</a>
+          <a class="botao botao--linha" href="#visite" data-pedir>Peça pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__convite">
+      <p class="rodape__titulo">Este site não vende sorvete. O próximo pode vender o seu.</p>
+      <p>A Degelo é uma marca fictícia, criada pela Pegasus Websites para mostrar o que um site de sorveteria pode ser. Sabores, horários e história são inventados, e as imagens são ilustrações em 3D.</p>
+      <!-- CONTATO DA PEGASUS: mesmo número de js/config.js, na raiz do site -->
+      <a class="botao botao--claro" href="https://api.whatsapp.com/send?phone=5544999988567&amp;text=Oi!%20Vi%20o%20site%20da%20Degelo%20e%20quero%20um%20site%20assim%20para%20a%20minha%20sorveteria." target="_blank" rel="noopener noreferrer">Quero um site assim</a>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href="#sabores">Sabores</a>
+      <a href="#formatos">Como servir</a>
+      <a href="#historia">O minuto do degelo</a>
+      <a href="#visite">Visite</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <p class="rodape__fim">Pegasus Websites, 2026. Este site não usa cookies nem coleta dados.</p>
+  </footer>
+
+  <div class="barra" data-barra><a class="botao" href="#visite" data-pedir>Pedir</a></div>
+
+  <!-- Cliente real: preencha data-whatsapp com DDI, DDD e número (ex.: 5511999999999) e o botão de envio aparece -->
+  <dialog class="pedido" id="pedido" aria-labelledby="titulo-pedido" data-whatsapp="">
+    <form method="dialog">
+      <div class="pedido__topo">
+        <h2 id="titulo-pedido">Monte seu pedido</h2>
+        <button type="submit" class="pedido__fechar" value="fechar" formnovalidate>Fechar</button>
+      </div>
+      <fieldset class="pedido__formatos">
+        <legend>Como servir</legend>
+        <label><input type="radio" name="formato" value="Casquinha" data-max="1"> <span>Casquinha <small>1 sabor</small></span></label>
+        <label><input type="radio" name="formato" value="Copo" data-max="2" checked> <span>Copo <small>até 2</small></span></label>
+        <label><input type="radio" name="formato" value="Pote" data-max="3"> <span>Pote <small>até 3</small></span></label>
+      </fieldset>
+      <fieldset class="pedido__sabores">
+        <legend>Sabores <span data-contagem></span></legend>
+        <div>
+              <label><input type="checkbox" name="sabor" value="Jabuticaba"> <span>Jabuticaba</span></label>
+              <label><input type="checkbox" name="sabor" value="Cupuaçu"> <span>Cupuaçu</span></label>
+              <label><input type="checkbox" name="sabor" value="Maracujá"> <span>Maracujá</span></label>
+              <label><input type="checkbox" name="sabor" value="Goiaba com queijo"> <span>Goiaba com queijo</span></label>
+              <label><input type="checkbox" name="sabor" value="Pistache"> <span>Pistache</span></label>
+              <label><input type="checkbox" name="sabor" value="Coco queimado"> <span>Coco queimado</span></label>
+              <label><input type="checkbox" name="sabor" value="Doce de leite com flor de sal"> <span>Doce de leite com flor de sal</span></label>
+              <label><input type="checkbox" name="sabor" value="Chocolate 70%"> <span>Chocolate 70%</span></label>
+        </div>
+      </fieldset>
+      <div class="pedido__fim">
+        <p class="pedido__rotulo" id="rotulo-mensagem">Mensagem que seria enviada</p>
+        <output class="pedido__mensagem" aria-labelledby="rotulo-mensagem" data-mensagem></output>
+        <div class="acoes">
+          <a class="botao" href="https://api.whatsapp.com/send" data-enviar hidden target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
+          <button type="button" class="botao" data-copiar>Copiar mensagem</button>
+        </div>
+        <p class="pedido__nota" data-nota>Demonstração: nada é enviado. Num site real, aqui fica o botão que abre o WhatsApp da loja com a mensagem pronta.</p>
+        <p class="so-leitor" role="status" data-retorno></p>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../../js/demo-badge.js" data-bar=".barra--visivel"></script>
+</body>
+</html>

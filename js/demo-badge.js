@@ -13,11 +13,10 @@
     var host = document.createElement("div");
     host.id = "pegasus-demo";
     var root = host.attachShadow({ mode: "open" });
-    root.innerHTML =
-      "<style>" +
+    var css =
       ":host{all:initial}" +
       "*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif}" +
-      ".box{position:fixed;z-index:2147483000;left:max(18px,env(safe-area-inset-left));bottom:calc(var(--lift,18px) + env(safe-area-inset-bottom));transition:bottom .3s;color:#f5f7fb;background:rgba(14,18,28,.86);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.38);animation:in .6s .5s cubic-bezier(.2,.9,.25,1.15) both}" +
+      ".box{position:fixed;z-index:2147483000;left:max(18px,env(safe-area-inset-left));bottom:calc(var(--lift,18px) + env(safe-area-inset-bottom));transition:bottom .3s;color:#f5f7fb;background:rgba(14,18,28,.86);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.38);animation:in .6s 1.8s cubic-bezier(.2,.9,.25,1.15) both}" +
       "@keyframes in{from{opacity:0;transform:translateY(24px) scale(.94)}}" +
       "svg{width:26px;height:20px;flex:none}" +
       "a{color:inherit;text-decoration:none}" +
@@ -35,8 +34,8 @@
       "[hidden]{display:none!important}" +
       "@media(max-width:640px){.box{left:12px;bottom:calc(var(--lift,14px) + env(safe-area-inset-bottom))}.demo{display:none}}" +
       "@media(prefers-reduced-motion:reduce){.box{animation:none}}" +
-      "@media print{.box{display:none}}" +
-      "</style>" +
+      "@media print{.box{display:none}}";
+    root.innerHTML =
       '<aside class="box card" aria-label="Aviso de demonstração">' +
       '<div class="head">' + mark + '<span>Apenas uma demonstração</span><button type="button" class="min" aria-label="Minimizar aviso">–</button></div>' +
       "<p>Este site é um exemplo criado pela Pegasus Websites. Marca, dados e ofertas são fictícios.</p>" +
@@ -45,17 +44,24 @@
       '<button type="button" class="open" aria-label="Ver detalhes da demonstração">' + mark + '<span class="demo">Demonstração</span></button>' +
       '<a class="back" href="' + home + '">← Voltar à Pegasus</a></aside>';
 
+    /* Folha criada por script: funciona também nas demos com política de segurança (CSP) que proíbe <style>. */
+    try {
+      var sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+      root.adoptedStyleSheets = [sheet];
+    } catch (e) {
+      var style = document.createElement("style");
+      style.textContent = css;
+      root.insertBefore(style, root.firstChild);
+    }
+
     var card = root.querySelector(".card"), pill = root.querySelector(".pill");
-    var timer;
     function show(open) {
-      clearTimeout(timer);
       card.hidden = !open;
       pill.hidden = open;
     }
     root.querySelector(".min").addEventListener("click", function () { show(false); });
     root.querySelector(".open").addEventListener("click", function () { show(true); });
-    card.addEventListener("pointerenter", function () { clearTimeout(timer); });
-    card.addEventListener("focusin", function () { clearTimeout(timer); });
     document.body.appendChild(host);
 
     if (barSelector) {
@@ -70,9 +76,8 @@
       lift();
     }
 
-    /* No celular o cartão começa recolhido para não cobrir a demonstração. */
-    if (window.matchMedia("(max-width:640px)").matches) show(false);
-    else timer = setTimeout(function () { show(false); }, 9000);
+    /* Começa recolhido para não cobrir o conteúdo da demonstração; um clique abre os detalhes. */
+    show(false);
   }
   if (document.body) mount();
   else document.addEventListener("DOMContentLoaded", mount);

@@ -111,8 +111,9 @@ if(footer){
   '<p>Dê asas ao seu negócio. Landing pages feitas para apresentar sua marca com clareza.</p></div>'+
   '<nav aria-label="Navegação no rodapé"><h2>Navegação</h2><ul>'+
   links.map(function(l){ return '<li><a href="'+href(l[1])+'">'+l[0]+'</a></li>'; }).join("")+
-  '<li><a href="'+href("contato")+'">Contato e orçamento</a></li><li><a href="privacidade.html">Privacidade</a></li>'+
-  '</ul></nav></div><div class="foot-bottom"><span>© '+new Date().getFullYear()+' Pegasus Websites. Todos os direitos reservados.</span>'+
+  '<li><a href="'+href("contato")+'">Orçamento</a></li></ul></nav>'+
+  '<nav aria-label="Canais de contato"><h2>Fale com a gente</h2><ul class="one"><li><a href="'+wa+'">WhatsApp</a></li>'+
+  '<li><a href="'+instagramUrl+'" target="_blank" rel="noopener noreferrer">Instagram</a></li></ul></nav></div><div class="foot-bottom"><span>© '+new Date().getFullYear()+' Pegasus Websites. Todos os direitos reservados.</span>'+
   '<a href="privacidade.html">Política de privacidade</a></div></div>';
 
  dock = document.createElement("div");
@@ -148,7 +149,8 @@ if("IntersectionObserver" in window && !reduceMotion){
   entries.forEach(function(entry){
    if(entry.isIntersecting){ entry.target.classList.add("in"); io.unobserve(entry.target); }
   });
- },{rootMargin:"0px 0px -40px 0px",threshold:.06});
+ /* a margem de cima inclui o que ficou para trás em uma rolagem rápida */
+ },{rootMargin:"100000px 0px 10% 0px",threshold:0});
  reveals.forEach(function(el){ io.observe(el); });
 }else{
  reveals.forEach(function(el){ el.classList.add("in"); });

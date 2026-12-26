@@ -1,0 +1,72 @@
+/* A Faixa */
+.faixa { display: none; }
+.js main { position: relative; }
+.js .faixa { display: block; position: absolute; z-index: 1; inset: 0; width: 100%; max-width: none; height: 100%; overflow: visible; pointer-events: none; }
+.faixa__linha { fill: none; stroke: var(--faixa); stroke-linejoin: round; }
+.faixa__retencao { stroke: #fff; fill: none; }
+.faixa__vaga { fill: none; stroke: #AEB8C4; stroke-width: 2.500; }
+.faixa__guia { fill: none; stroke: #AEB8C4; stroke-width: 4; stroke-linecap: round; }
+.faixa__carro { opacity: 0; transition: opacity .3s; }
+.faixa__carro.ativo { opacity: 1; }
+
+/* Abertura */
+.abertura { display: none; }
+.com-abertura .abertura { display: block; position: fixed; z-index: 100; inset: 0; overflow: hidden; animation: abertura-garantia 0s 3s forwards; }
+.com-abertura .faixa { visibility: hidden; }
+@keyframes abertura-garantia { to { visibility: hidden; } }
+.abertura__cena { position: absolute; inset: 0; overflow: hidden; }
+.abertura__painel { position: absolute; inset: 0; background: var(--noite); }
+.abertura__mundo { position: absolute; inset: 0; perspective: 78vh; perspective-origin: 50% 34%; }
+.abertura__pista { position: absolute; left: 50%; bottom: 0; width: max(100vw, 620px); height: 300vh; margin-left: calc(max(100vw, 620px) / -2); transform-origin: 50% 100%; transform: rotateX(80deg); }
+.abertura__borda { position: absolute; top: 0; bottom: 0; width: 16px; background: var(--refletivo); transform-origin: 50% 100%; }
+.abertura__borda--e { left: 12%; }
+.abertura__borda--d { right: 12%; }
+.abertura__tracos { position: absolute; left: calc(50% - 11px); bottom: -120vh; width: 22px; height: 420vh; background: repeating-linear-gradient(to top, var(--faixa) 0 26vh, transparent 26vh 40vh); }
+.abertura__nome { position: absolute; left: 50%; bottom: 62vh; font: 850 min(23.500vw, 250px)/.74 var(--titulo); font-stretch: 62%; letter-spacing: .02em; color: var(--refletivo); transform: translateX(-50%) scaleY(3.200); transform-origin: 50% 100%; white-space: nowrap; background: var(--noite); box-shadow: 0 0 0 1.500vh var(--noite); }
+.abertura__carro { position: absolute; left: 50%; top: 34%; width: min(72vw, 620px); margin-left: calc(min(72vw, 620px) / -2); transform-origin: 50% 12%; overflow: visible; }
+.abertura__linha { position: absolute; inset: 0; background: var(--faixa); opacity: 0; }
+.abertura__pular { position: absolute; right: 20px; bottom: 24px; min-height: 48px; padding: 12px 20px 9px; border: 2px solid var(--refletivo); border-radius: var(--raio); background: var(--noite); color: var(--refletivo); font: 700 1rem/1.2 var(--texto); cursor: pointer; }
+.abertura__pular:focus-visible { outline-color: #fff; }
+
+/* Entradas: só valem com JavaScript e sem pedido de menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .js .linha > span { transform: translateY(112%); }
+  .js .hero.pronto .linha > span { transform: none; transition: transform .62s var(--saida); }
+  .js .hero.pronto .linha:nth-child(2) > span { transition-delay: .07s; }
+  .js .hero.pronto .linha:nth-child(3) > span { transition-delay: .14s; }
+
+  .hero.veio-da-abertura .hero__apoio, .hero.veio-da-abertura .acoes { animation: chega .45s var(--saida) .16s backwards; }
+  @keyframes chega { from { opacity: 0; transform: translateY(14px); } }
+
+  .js .placa li { opacity: 0; transform: translateX(-36px); }
+  .js .placa.visto li { opacity: 1; transform: none; transition: opacity .35s, transform .55s var(--saida); }
+  .js .placa.visto li:nth-child(2) { transition-delay: .09s; }
+  .js .placa.visto li:nth-child(3) { transition-delay: .18s; }
+
+  .vitrine picture.atual { transition: clip-path .5s var(--saida); }
+
+  .js [data-revela] picture { clip-path: inset(0 0 0 100%); }
+  .js [data-revela] img { transform: translateX(9%) scale(1.080); }
+  .js [data-revela].visto picture { clip-path: inset(0); transition: clip-path .9s var(--saida); }
+  .js [data-revela].visto img { transform: none; transition: transform 1.200s var(--saida); }
+
+  .js .veiculo__carro { transform: translateX(-100vw); }
+  .js .veiculo__palco.visto .veiculo__carro { transform: none; transition: transform 1.500s cubic-bezier(.12, .8, .24, 1); }
+  .js .veiculo__carro .roda { transform: rotate(-760deg); }
+  .js .veiculo__palco.visto .roda { transform: none; transition: transform 1.500s cubic-bezier(.12, .8, .24, 1); }
+
+  .js .mapa #rota { stroke-dasharray: 560; stroke-dashoffset: 560; }
+  .js .mapa.visto #rota { stroke-dashoffset: 0; transition: stroke-dashoffset 1.100s ease-in-out .1s; }
+  .js .mapa__pino { opacity: 0; transform: translateY(-26px); }
+  .js .mapa.visto .mapa__pino { opacity: 1; transform: none; transition: opacity .2s 1s, transform .4s var(--saida) 1s; }
+
+  .duvidas details[open] p { animation: resposta .28s var(--saida); }
+  @keyframes resposta { from { opacity: 0; transform: translateY(-8px); } }
+
+  .dialogo[open] { animation: resposta .22s var(--saida); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

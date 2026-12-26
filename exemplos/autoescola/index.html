@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Autoescola em Porto Sereno: carro e moto | Primeira</title>
+<meta name="description" content="Aulas de carro e moto em Porto Sereno, com o mesmo instrutor do primeiro dia à prova. Primeira habilitação A e B, adição de categoria e aulas para habilitados.">
+<!-- DEMONSTRAÇÃO: remover a linha abaixo na versão de um cliente real -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Autoescola Primeira: sua jornada para dirigir começa aqui">
+<meta property="og:description" content="Aulas de carro e moto em Porto Sereno, com o mesmo instrutor do primeiro dia à prova.">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carro azul de farol aceso em uma avenida no fim da tarde">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1B33">
+<link rel="icon" href="assets/svg/icone.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/secoes.css">
+<link rel="stylesheet" href="assets/css/movimento.css">
+<script src="assets/js/partida.js"></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/movimento.js" defer></script>
+<script src="assets/js/abertura.js" defer></script>
+<script src="assets/js/navegacao.js" defer></script>
+<script src="assets/js/contato.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://example.com/#escola",
+  "name": "Autoescola Primeira",
+  "description": "Autoescola com aulas de carro e moto, adição de categoria, aulas para habilitados e reciclagem.",
+  "url": "https://example.com/",
+  "image": "https://example.com/assets/img/compartilhar.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Avenida do Sol Nascente, 240, Centro",
+    "addressLocality": "Porto Sereno",
+    "addressCountry": "BR"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00" }
+  ],
+  "areaServed": "Porto Sereno"
+}
+</script>
+</head>
+<body>
+
+<svg class="so-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="marca" viewBox="0 0 48 48">
+    <path d="M10 10v28M24 10v28M38 10v28M10 24h28" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M24 24H10V10" fill="none" stroke="#F2B705" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="10" r="6.5" fill="#F2B705"/>
+  </symbol>
+  <symbol id="seta" viewBox="0 0 48 48">
+    <path d="M24 4 42 23l-6 6-8-8.4V44h-8V20.600L12 29l-6-6z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="abertura" id="abertura">
+  <div class="abertura__cena" aria-hidden="true">
+    <div class="abertura__painel abertura__painel--sai"></div>
+    <div class="abertura__painel abertura__painel--fica"></div>
+    <div class="abertura__linha"></div>
+    <div class="abertura__mundo">
+      <div class="abertura__pista">
+        <i class="abertura__borda abertura__borda--e"></i>
+        <i class="abertura__borda abertura__borda--d"></i>
+        <i class="abertura__tracos"></i>
+        <b class="abertura__nome">PRIMEIRA</b>
+      </div>
+    </div>
+    <svg class="abertura__carro" viewBox="0 0 400 240">
+      <defs>
+        <linearGradient id="rastro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3D" stop-opacity=".9"/><stop offset=".25" stop-color="#FF3B30" stop-opacity=".4"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></linearGradient>
+        <radialGradient id="brilho"><stop offset="0" stop-color="#FF5A4D" stop-opacity=".75"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path d="M34 128L-250 1000H-120L92 128zM366 128L650 1000H520L308 128z" fill="url(#rastro)"/>
+      <path d="M50 96C56 88 66 82 80 78L118 26C126 15 138 9 154 7C184 3 216 3 246 7C262 9 274 15 282 26L320 78C334 82 344 88 350 96C362 114 368 138 368 164V204C368 212 362 216 354 216H322C314 216 310 212 310 204V196H90V204C90 212 86 216 78 216H46C38 216 32 212 32 204V164C32 138 38 114 50 96z" fill="#040A15"/>
+      <path d="M128 34C133 27 141 23 152 21C184 17 216 17 248 21C259 23 267 27 272 34L300 76C234 70 166 70 100 76z" fill="#0F2342"/>
+      <ellipse cx="66" cy="124" rx="86" ry="52" fill="url(#brilho)"/><ellipse cx="334" cy="124" rx="86" ry="52" fill="url(#brilho)"/>
+      <path d="M44 114L112 122V130L42 134zM356 114L288 122V130L358 134z" fill="#FF6A5E"/>
+      <path d="M112 124H288V128H112z" fill="#B3261E"/>
+    </svg>
+  </div>
+  <button class="abertura__pular" type="button">Pular abertura</button>
+</div>
+
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<aside class="aviso-demo" aria-label="Aviso"><p>Site de demonstração da Pegasus Websites. A escola, o endereço e os contatos são fictícios.</p></aside>
+
+<header class="topo" id="topo">
+  <div class="topo__dentro">
+    <a class="logo" href="#conteudo" aria-label="Autoescola Primeira, início">
+      <svg class="logo__marca" aria-hidden="true"><use href="#marca"/></svg>
+      <span class="logo__nome" id="logo-nome">Primeira</span>
+    </a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-botao__texto">Menu</span>
+      <span class="menu-botao__riscos" aria-hidden="true"></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#categorias">Categorias</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#escola">A escola</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+        <li><a href="#onde">Onde estamos</a></li>
+      </ul>
+      <a class="botao botao--contorno" href="#contato" data-whatsapp="Olá! Vim pelo site e quero informações sobre a autoescola.">Falar no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <svg class="faixa" id="faixa" aria-hidden="true" focusable="false"></svg>
+
+  <section class="hero" id="inicio">
+    <div class="hero__foto" data-parallax>
+      <picture>
+        <source media="(min-width: 900px)" type="image/avif" srcset="assets/img/pista-960.avif 960w, assets/img/pista-1400.avif 1400w" sizes="62vw">
+        <source media="(min-width: 900px)" type="image/webp" srcset="assets/img/pista-960.webp 960w, assets/img/pista-1400.webp 1400w" sizes="62vw">
+        <source type="image/avif" srcset="assets/img/pista-larga-480.avif 480w, assets/img/pista-larga-800.avif 800w, assets/img/pista-larga-1200.avif 1200w" sizes="125vw">
+        <img src="assets/img/pista-larga-800.webp" srcset="assets/img/pista-larga-480.webp 480w, assets/img/pista-larga-800.webp 800w, assets/img/pista-larga-1200.webp 1200w" sizes="125vw" width="1200" height="634" alt="Carro azul de farol aceso em uma avenida no fim da tarde" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="hero__texto miolo">
+      <h1 class="hero__titulo">
+        <span class="linha"><span>Sua jornada</span></span>
+        <span class="linha"><span>para dirigir</span></span>
+        <span class="linha"><span>começa aqui.</span></span>
+      </h1>
+      <p class="hero__apoio">Aulas de carro e moto em Porto Sereno, com o mesmo instrutor do primeiro dia à prova de direção.</p>
+      <div class="acoes">
+        <a class="botao botao--faixa" href="#contato" data-whatsapp="Olá! Vim pelo site e quero começar minha habilitação.">Falar no WhatsApp</a>
+        <a class="botao botao--contorno" href="#categorias">Ver categorias</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao pergunta" id="preciso" aria-labelledby="t-preciso">
+    <div class="miolo">
+      <div class="pergunta__texto">
+        <h2 id="t-preciso">Ainda preciso de autoescola?</h2>
+        <div>
+          <p class="destaque">Pela regra, não. Desde dezembro de 2025, dá para estudar a teoria por conta própria e fazer as aulas práticas com um instrutor autônomo. O mínimo são 2&nbsp;horas de volante.</p>
+          <p>Os dois caminhos levam à mesma CNH. Veja o que muda quando a escola acompanha você.</p>
+        </div>
+      </div>
+      <table class="pistas" role="table">
+        <caption class="so-leitor">Comparação entre fazer o processo por conta própria e com a Autoescola Primeira</caption>
+        <thead role="rowgroup">
+          <tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Por conta própria</th><th scope="col" role="columnheader">Com a Primeira</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Teoria</th><td role="cell">Curso gratuito no aplicativo do governo, no seu ritmo.</td><td role="cell">Turma à noite, com professor para tirar dúvidas na hora.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Aulas práticas</th><td role="cell">Você procura o instrutor e confere se ele é autorizado.</td><td role="cell">Instrutor fixo, agenda única e um plano de aulas para você.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Carro</th><td role="cell">O seu ou o do instrutor, sem adaptação obrigatória.</td><td role="cell">Carro com freio e embreagem também do lado do instrutor.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Detran</th><td role="cell">Você acompanha etapas e agendamentos.</td><td role="cell">A secretaria avisa cada etapa e o que levar.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Dia da prova</th><td role="cell">Você combina qual carro vai usar.</td><td role="cell">Você faz a prova no carro em que treinou.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="secao categorias" id="categorias" aria-labelledby="t-categorias">
+    <div class="miolo">
+      <h2 id="t-categorias">Para onde você quer ir?</h2>
+      <div class="categorias__grade">
+        <div class="placa" id="placa">
+          <h3 class="placa__titulo">Primeira habilitação</h3>
+          <ul>
+            <li><a href="#contato" data-categoria="moto" data-foto="moto"><b class="placa__letra">A</b><span class="placa__nome">Moto</span><svg class="placa__seta" aria-hidden="true"><use href="#seta"/></svg></a></li>
+            <li><a href="#contato" data-categoria="carro" data-foto="carro"><b class="placa__letra">B</b><span class="placa__nome">Carro</span><svg class="placa__seta" aria-hidden="true"><use href="#seta"/></svg></a></li>
+            <li><a href="#contato" data-categoria="carro-moto" data-foto="estrada"><b class="placa__letra">AB</b><span class="placa__nome">Carro e moto</span><svg class="placa__seta" aria-hidden="true"><use href="#seta"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="vitrine" id="vitrine" aria-hidden="true">
+          <picture data-foto="estrada" class="atual"><source type="image/avif" srcset="assets/img/estrada-480.avif 480w, assets/img/estrada-900.avif 900w" sizes="(min-width: 900px) 40vw, 92vw"><img src="assets/img/estrada-900.webp" srcset="assets/img/estrada-480.webp 480w, assets/img/estrada-900.webp 900w" sizes="(min-width: 900px) 40vw, 92vw" width="900" height="953" alt="" loading="lazy"></picture>
+          <picture data-foto="moto"><source type="image/avif" srcset="assets/img/moto-480.avif 480w, assets/img/moto-900.avif 900w" sizes="(min-width: 900px) 40vw, 1px"><img src="assets/img/moto-900.webp" srcset="assets/img/moto-480.webp 480w, assets/img/moto-900.webp 900w" sizes="(min-width: 900px) 40vw, 1px" width="900" height="1116" alt="" loading="lazy"></picture>
+          <picture data-foto="carro"><source type="image/avif" srcset="assets/img/carro-480.avif 480w, assets/img/carro-900.avif 900w" sizes="(min-width: 900px) 40vw, 1px"><img src="assets/img/carro-900.webp" srcset="assets/img/carro-480.webp 480w, assets/img/carro-900.webp 900w" sizes="(min-width: 900px) 40vw, 1px" width="900" height="1087" alt="" loading="lazy"></picture>
+        </div>
+        <div class="saidas">
+          <h3>Para quem já tem CNH</h3>
+          <ul>
+            <li><a href="#contato" data-categoria="adicao"><strong>Adição de categoria</strong><span>Inclua moto ou carro na sua habilitação.</span></a></li>
+            <li><a href="#contato" data-categoria="habilitado"><strong>Aulas para habilitados</strong><span>Volte a dirigir no seu bairro, no seu trajeto.</span></a></li>
+            <li><a href="#contato" data-categoria="reciclagem"><strong>Reciclagem</strong><span>Curso para quem teve a CNH suspensa.</span></a></li>
+          </ul>
+          <p class="nota">O valor depende da categoria e do número de aulas. Peça o orçamento pelo WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao etapas" id="como-funciona" aria-labelledby="t-etapas">
+    <div class="miolo">
+      <div class="etapas__abre">
+        <h2 id="t-etapas">Do cadastro à CNH</h2>
+        <p>São sete etapas na primeira habilitação. Em cada uma, veja o que a regra pede e o que a escola faz por você.</p>
+      </div>
+      <ol class="etapas__lista" id="etapas">
+        <li class="etapa">
+          <h3>Abrir o processo</h3>
+          <div class="etapa__regra"><h4>A regra</h4><p>O pedido é feito pelo aplicativo CNH do Brasil ou no Detran, que também coleta a biometria.</p></div>
+          <div class="etapa__escola"><h4>A escola</h4><p>Faz o cadastro com você na recepção e confere os documentos.</p></div>
+        </li>
+        <li class="etapa">
+          <h3>Curso teórico</h3>
+          <div class="etapa__regra"><h4>A regra</h4><p>Não há carga horária mínima. Você escolhe onde estudar.</p></div>
+          <div class="etapa__escola"><h4>A escola</h4><p>Tem turma presencial à noite, de segunda a quinta.</p></div>
+        </li>
+        <li class="etapa">
+          <h3>Exames de saúde</h3>
+          <div class="etapa__regra"><h4>A regra</h4><p>Avaliação psicológica e exame físico e mental. O toxicológico também é exigido, e o momento varia por estado.</p></div>
+          <div class="etapa__escola"><h4>A escola</h4><p>Explica a ordem usada no seu Detran e o que levar em cada exame.</p></div>
+        </li>
+        <li class="etapa">
+          <h3>Prova teórica</h3>
+          <div class="etapa__regra"><h4>A regra</h4><p>São 30 questões e é preciso acertar 20. A segunda tentativa pode ser feita sem nova taxa.</p></div>
+          <div class="etapa__escola"><h4>A escola</h4><p>Aplica simulados com as questões do banco nacional.</p></div>
+        </li>
+        <li class="etapa etapa--baliza">
+          <h3>Aulas práticas</h3>
+          <div class="etapa__regra"><h4>A regra</h4><p>No mínimo 2&nbsp;horas por categoria, com instrutor autorizado, depois da aprovação na prova teórica.</p></div>
+          <div class="etapa__escola"><h4>A escola</h4><p>Avalia você na primeira aula e propõe quantas horas fazer. Você treina rua, ladeira, baliza e avenida cheia.</p></div>
+        </li>
+        <li class="etapa">
+          <h3>Prova de direção</h3>
+          <div class="etapa__regra"><h4>A regra</h4><p>Um trajeto definido pelo Detran. Passa quem soma no máximo 10 pontos em faltas. Não há limite de tentativas.</p></div>
+          <div class="etapa__escola"><h4>A escola</h4><p>Leva o carro em que você treinou.</p></div>
+        </li>
+        <li class="etapa">
+          <h3>Permissão e CNH</h3>
+          <div class="etapa__regra"><h4>A regra</h4><p>A Permissão para Dirigir vale um ano. Depois, a CNH sai sem novo pedido, se não houver infração que impeça.</p></div>
+          <div class="etapa__escola"><h4>A escola</h4><p>Continua aberta para treinar estrada, chuva ou aquele trajeto que ainda assusta.</p></div>
+        </li>
+      </ol>
+      <p class="nota">Regras revisadas em 25 de dezembro de 2026, com base na <a href="https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao10202025.pdf/@@display-file/file" rel="noopener">Resolução Contran 1.020/2025</a>. A ordem das primeiras etapas e as taxas variam por estado.</p>
+    </div>
+  </section>
+
+  <section class="secao escola" id="escola" aria-labelledby="t-escola">
+    <div class="miolo escola__grade">
+      <figure class="parabrisa" data-revela>
+        <picture>
+          <source type="image/avif" srcset="assets/img/aula-640.avif 640w, assets/img/aula-1000.avif 1000w, assets/img/aula-1400.avif 1400w" sizes="(min-width: 900px) 56vw, 92vw">
+          <img src="assets/img/aula-1000.webp" srcset="assets/img/aula-640.webp 640w, assets/img/aula-1000.webp 1000w, assets/img/aula-1400.webp 1400w" sizes="(min-width: 900px) 56vw, 92vw" width="1400" height="861" alt="Homem orienta um rapaz sentado ao volante" loading="lazy">
+        </picture>
+        <figcaption>Imagem ilustrativa</figcaption>
+      </figure>
+      <div class="escola__texto">
+        <h2 id="t-escola">O mesmo instrutor, da primeira volta à prova</h2>
+        <p>A primeira aula é em rua vazia. Você liga o carro, sai, para e repete até o pé aprender o ponto da embreagem.</p>
+        <p>Depois vêm ladeira, rotatória, baliza e avenida em horário de pico, na ordem em que você estiver pronto.</p>
+        <p>Quem já conhece você sabe o que falta treinar. Nenhuma aula recomeça do zero.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao veiculo" id="veiculos" aria-labelledby="t-veiculo">
+    <div class="miolo veiculo__abre">
+      <h2 id="t-veiculo">O carro em que você aprende é o carro da prova</h2>
+      <p>São dois hatches manuais, um automático e duas motos de 160 cilindradas.</p>
+    </div>
+    <div class="veiculo__palco" id="palco">
+      <div class="veiculo__faixa" id="faixa-larga" aria-hidden="true"></div>
+      <svg class="veiculo__carro" id="carro" viewBox="0 0 1000 350" role="img" aria-label="Desenho de um hatch branco visto de lado, com a faixa amarela e a inscrição AUTOESCOLA">
+        <defs>
+          <path id="corpo" d="M84 268C70 266 62 258 60 244L56 204C55 180 62 160 76 144L122 62C130 47 142 40 160 37C250 24 352 22 436 29C490 33 530 45 568 70L650 118C744 121 832 130 892 149C926 161 943 182 947 212L950 244C951 260 942 268 928 269L854 270A76 76 0 0 0 702 270L296 270A76 76 0 0 0 144 270Z"/>
+          <clipPath id="corte-corpo"><use href="#corpo"/></clipPath>
+        </defs>
+        <ellipse cx="500" cy="333" rx="450" ry="10" fill="#0B1B33" opacity=".18"/>
+        <path d="M143 269a77 77 0 0 1 154 0zM701 269a77 77 0 0 1 154 0z" fill="#070F1E"/>
+        <use href="#corpo" fill="#fff"/>
+        <g clip-path="url(#corte-corpo)">
+          <path d="M40 214C300 224 700 224 970 212V300H40z" fill="#E6EBF1"/>
+          <path d="M40 250H970V300H40z" fill="#232A34"/>
+          <path d="M650 118C744 121 832 130 892 149L836 146C770 137 710 133 626 134z" fill="#E6EBF1"/>
+          <rect x="40" y="160" width="930" height="44" fill="#F2B705"/>
+        </g>
+        <path d="M136 122L160 74C166 62 176 56 192 54L230 51C232 74 232 98 230 122zM246 50C296 46 346 45 392 47V122H246zM408 48C466 50 508 62 544 85L600 122H408z" fill="#12294C"/>
+        <path d="M300 47l34 75h22l-34-76zM440 51l44 71h32l-52-66z" fill="#fff" opacity=".13"/>
+        <path d="M400 128V246M238 128C234 158 240 186 262 204C280 218 292 232 298 248M400 247H640C654 230 660 206 660 180C658 158 650 142 636 128" fill="none" stroke="#0B1B33" stroke-opacity=".38" stroke-width="2.500"/>
+        <path d="M344 143h36M566 143h36" stroke="#12294C" stroke-width="7" stroke-linecap="round"/>
+        <path d="M572 122C570 106 578 98 594 98C610 98 618 106 618 116C618 122 614 124 606 124z" fill="#fff" stroke="#12294C" stroke-width="3"/>
+        <path d="M842 139C876 143 908 154 930 174C904 176 878 171 860 161C848 154 842 147 842 139z" fill="#EAF2FF" stroke="#12294C" stroke-width="3"/>
+        <path d="M874 154l28 9" stroke="#9DB4D2" stroke-width="5" stroke-linecap="round"/>
+        <path d="M82 134L112 138C118 150 114 166 100 176L60 178C62 160 70 146 82 134z" fill="#C8322B"/>
+        <path d="M902 230h45" stroke="#12294C" stroke-width="6" stroke-linecap="round"/>
+        <text x="524" y="195" text-anchor="middle" class="veiculo__inscricao">AUTOESCOLA</text>
+        <g class="roda"><circle cx="220" cy="268" r="66" fill="#12161C"/><circle cx="220" cy="268" r="44" fill="#C3CCD6"/><circle cx="220" cy="268" r="37" fill="#12161C"/><path d="M220 268V229M220 268L257 256M220 268L243 300M220 268L197 300M220 268L183 256" stroke="#C3CCD6" stroke-width="13"/><circle cx="220" cy="268" r="11" fill="#12161C"/></g>
+        <g class="roda"><circle cx="778" cy="268" r="66" fill="#12161C"/><circle cx="778" cy="268" r="44" fill="#C3CCD6"/><circle cx="778" cy="268" r="37" fill="#12161C"/><path d="M778 268V229M778 268L815 256M778 268L801 300M778 268L755 300M778 268L741 256" stroke="#C3CCD6" stroke-width="13"/><circle cx="778" cy="268" r="11" fill="#12161C"/></g>
+      </svg>
+    </div>
+    <div class="miolo">
+      <ul class="veiculo__itens">
+        <li><h3>Faixa amarela</h3><p>Avisa os outros motoristas de que há um aluno ao volante. A norma exige.</p></li>
+        <li><h3>Comando duplo</h3><p>O instrutor também tem freio e embreagem. A norma não exige mais, mas aqui continua.</p></li>
+        <li><h3>Segundo retrovisor</h3><p>O instrutor vê o que vem atrás sem depender do seu espelho.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao duvidas" id="duvidas" aria-labelledby="t-duvidas">
+    <div class="miolo duvidas__grade">
+      <h2 id="t-duvidas">Dúvidas de quem está começando</h2>
+      <div class="duvidas__lista">
+        <details open><summary>Preciso de autoescola para tirar a CNH?</summary><p>Não. Desde dezembro de 2025, a autoescola é uma opção na primeira habilitação. As aulas práticas continuam obrigatórias, com no mínimo 2&nbsp;horas por categoria, e podem ser feitas com autoescola ou com instrutor autônomo autorizado.</p></details>
+        <details><summary>Como funciona a matrícula?</summary><p>Você fala com a gente pelo WhatsApp ou na recepção, escolhe a categoria e recebe o orçamento por escrito. Se fechar, abrimos o processo juntos e marcamos a primeira turma teórica.</p></details>
+        <details><summary>Quais categorias vocês atendem?</summary><p>Moto (A), carro (B) e as duas juntas (AB). Também fazemos adição de categoria, aulas para habilitados e curso de reciclagem.</p></details>
+        <details><summary>Como são organizadas as aulas?</summary><p>A teoria acontece em turma, à noite. As aulas práticas são individuais, em horário marcado, sempre com o mesmo instrutor.</p></details>
+        <details><summary>Quais documentos preciso levar?</summary><p>Um documento oficial de identificação e o CPF. Alguns estados pedem outros itens, como comprovante de residência. Confirmamos a lista do Detran antes da sua visita.</p></details>
+        <details><summary>Como consulto os valores?</summary><p>Peça pelo WhatsApp. O orçamento separa o que é da escola do que é pago ao Detran, à clínica e ao laboratório.</p></details>
+        <details><summary>Como entro em contato?</summary><p>Pelo WhatsApp, em qualquer botão desta página, ou direto na recepção.</p></details>
+        <details><summary>Onde fica a escola?</summary><p>Na Avenida do Sol Nascente, 240, no Centro de Porto Sereno, a uma quadra do Terminal Central.</p></details>
+        <details><summary>Quais são os horários?</summary><p>De segunda a sexta, das 8h às 20h. No sábado, das 8h às 13h.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao onde" id="onde" aria-labelledby="t-onde">
+    <div class="miolo onde__grade">
+      <div class="onde__texto">
+        <h2 id="t-onde">A uma quadra do Terminal Central</h2>
+        <address>Avenida do Sol Nascente, 240<br>Centro, Porto Sereno</address>
+        <table class="horarios">
+          <caption>Atendimento</caption>
+          <tbody>
+            <tr><th scope="row">Segunda a sexta</th><td>8h às 20h</td></tr>
+            <tr><th scope="row">Sábado</th><td>8h às 13h</td></tr>
+            <tr><th scope="row">Domingo</th><td>Fechado</td></tr>
+          </tbody>
+        </table>
+        <a class="botao botao--azul" href="#onde" data-rota>Ver rota no mapa</a>
+      </div>
+      <svg class="mapa" id="mapa" viewBox="0 0 720 520" role="img" aria-label="Mapa ilustrado: do Terminal Central, siga pela Rua da Balsa e vire na Avenida do Sol Nascente">
+        <rect width="720" height="520" fill="#DCE3EB"/>
+        <path d="M-10 452C120 420 210 474 330 446S560 392 740 430V540H-10z" fill="#B9CCE4"/>
+        <g fill="none" stroke="#fff" stroke-linecap="round">
+          <path d="M-20 330 740 214" stroke-width="30"/>
+          <path d="M-20 130 740 40" stroke-width="18"/>
+          <path d="M120-20 176 440M300-20 352 436M560-20 604 402" stroke-width="18"/>
+          <path d="M430-20 482 420" stroke-width="12"/>
+          <path d="M-20 236 740 128M-20 420 340 366 740 318" stroke-width="12"/>
+        </g>
+        <path d="M206 146l74-9 8 66-74 11zM500 90l58-8 8 60-58 8z" fill="#C4D3C6"/>
+        <path id="rota" d="M138 128 160 303 519 248" fill="none" stroke="#F2B705" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="138" cy="128" r="13" fill="#fff" stroke="#0B1B33" stroke-width="6"/>
+        <g class="mapa__pino"><path d="M519 248c-30-34-44-56-44-78a44 44 0 0 1 88 0c0 22-14 44-44 78z" fill="#0B57C2"/><svg x="497" y="147" width="44" height="44" color="#fff"><use href="#marca"/></svg></g>
+        <g class="mapa__nomes"><text x="24" y="96">Terminal Central</text><text transform="translate(204 338) rotate(-8.700)">Avenida do Sol Nascente</text><text transform="translate(104 204) rotate(83)">Rua da Balsa</text></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="secao contato" id="contato" aria-labelledby="t-contato">
+    <div class="miolo contato__grade">
+      <div>
+        <h2 id="t-contato">Conte o que você quer dirigir</h2>
+        <p>A mensagem se escreve enquanto você preenche. Você confere e envia pelo WhatsApp.</p>
+        <div class="balao" aria-live="polite" aria-atomic="true"><p id="previa">Olá! Quero informações sobre a autoescola.</p></div>
+      </div>
+      <form class="formulario" id="formulario" action="#contato" novalidate>
+        <div class="campo">
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="erro-nome">
+          <p class="erro" id="erro-nome" hidden>Escreva seu nome para completar a mensagem.</p>
+        </div>
+        <fieldset class="campo" id="campo-categoria" aria-describedby="erro-categoria">
+          <legend>O que você procura</legend>
+          <div class="opcoes">
+            <label><input type="radio" name="categoria" value="moto" data-frase="a habilitação de moto, categoria A"><span>Moto (A)</span></label>
+            <label><input type="radio" name="categoria" value="carro" data-frase="a habilitação de carro, categoria B"><span>Carro (B)</span></label>
+            <label><input type="radio" name="categoria" value="carro-moto" data-frase="a habilitação de carro e moto, categorias A e B"><span>Carro e moto (AB)</span></label>
+            <label><input type="radio" name="categoria" value="adicao" data-frase="adição de categoria"><span>Adição de categoria</span></label>
+            <label><input type="radio" name="categoria" value="habilitado" data-frase="aulas para habilitados"><span>Aulas para habilitados</span></label>
+            <label><input type="radio" name="categoria" value="reciclagem" data-frase="o curso de reciclagem"><span>Reciclagem</span></label>
+          </div>
+          <p class="erro" id="erro-categoria" hidden>Escolha uma opção para sabermos por onde começar.</p>
+        </fieldset>
+        <button class="botao botao--faixa" id="enviar" type="submit">Continuar no WhatsApp</button>
+        <p class="nota">Este site não guarda seus dados. Eles vão só na mensagem que você mesmo envia. <a href="privacidade.html">Política de privacidade</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo rodape__grade">
+    <div>
+      <p class="logo"><svg class="logo__marca" aria-hidden="true"><use href="#marca"/></svg><span class="logo__nome">Primeira</span></p>
+      <p>Autoescola em Porto Sereno.<br>Avenida do Sol Nascente, 240, Centro.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <ul>
+        <li><a href="#categorias">Categorias</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+        <li><a href="privacidade.html">Privacidade</a></li>
+      </ul>
+    </nav>
+    <p class="rodape__demo">Projeto de demonstração da Pegasus Websites. A Autoescola Primeira é uma marca fictícia. As fotos são ilustrativas e vêm do Pexels.</p>
+  </div>
+</footer>
+
+<div class="barra-contato" id="barra-contato">
+  <a class="botao botao--faixa" href="#contato" data-whatsapp="Olá! Vim pelo site e quero começar minha habilitação.">Falar no WhatsApp</a>
+</div>
+
+<dialog class="dialogo" id="dialogo" aria-labelledby="dialogo-titulo">
+  <h2 id="dialogo-titulo">Aqui o WhatsApp abriria</h2>
+  <p id="dialogo-texto">Esta é uma demonstração, sem número real. No site do cliente, a conversa abre com esta mensagem pronta:</p>
+  <div class="balao" id="dialogo-balao"><p id="dialogo-mensagem"></p></div>
+  <form method="dialog"><button class="botao botao--azul" type="submit">Entendi</button></form>
+</dialog>
+
+<script src="../../js/demo-badge.js" data-bar=".barra-contato.visivel"></script>
+</body>
+</html>

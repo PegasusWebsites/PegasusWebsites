@@ -1,0 +1,6 @@
+# Demonstração: fora dos buscadores.
+# No site do cliente, trocar por "Allow: /" e atualizar o endereço do sitemap.
+User-agent: *
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml

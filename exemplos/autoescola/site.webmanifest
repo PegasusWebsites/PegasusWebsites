@@ -1,0 +1,10 @@
+{
+  "name": "Autoescola Primeira (demonstração)",
+  "short_name": "Primeira",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#0B1B33",
+  "theme_color": "#0B1B33",
+  "icons": [{ "src": "assets/svg/icone.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

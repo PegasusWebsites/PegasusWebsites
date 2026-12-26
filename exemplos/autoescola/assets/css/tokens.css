@@ -1,0 +1,31 @@
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 600 850; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Overpass"; src: url("../fonts/overpass.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  /* Cores da marca. Trocar aqui muda o site inteiro. */
+  --noite: #0B1B33;
+  --placa: #0B57C2;
+  --refletivo: #F4F6F8;
+  --asfalto: #2B3038;
+  --nevoa: #DCE3EB;
+  --faixa: #F2B705;       /* só na linha e no botão principal */
+  --erro: #B3261E;
+
+  --titulo: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --texto: "Overpass", "Segoe UI", Arial, sans-serif;
+
+  --margem: clamp(28px, 6.500vw, 104px);
+  --respiro: clamp(96px, 10.5vw, 148px);
+  --raio: 10px;
+  --foco: var(--placa);
+
+  /* Inclinação do hero, em % da largura: topo e base da linha */
+  --topo-x: 61;
+  --base-x: 43;
+  --cabecalho: 76px;
+
+  --saida: cubic-bezier(.16, .84, .3, 1);
+}
+
+/* Telas largas: o texto do hero começa mais à direita, então a divisa acompanha */
+@media (min-width: 1500px) { :root { --topo-x: 66; --base-x: 49; } }

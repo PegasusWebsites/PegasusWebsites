@@ -1,0 +1,366 @@
+/* Degelo: composição de cada seção, na ordem da página */
+
+/* Topo ------------------------------------------------------------------ */
+.topo {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  height: var(--altura-topo);
+  padding-inline: var(--margem);
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  transition: background-color var(--medio);
+}
+.topo__marca {
+  margin-right: auto;
+  font: 400 1.5rem / 1 var(--letra-marca);
+  font-variation-settings: var(--inteiro);
+  text-decoration: none;
+  transition: opacity var(--rapido), visibility var(--rapido);
+}
+.topo__nav { display: flex; gap: var(--e-3); }
+.topo__nav a, .topo__pedir { padding-block: 0.6rem; font-weight: 600; font-size: 1rem; text-underline-offset: 0.35em; }
+.topo__nav a { text-decoration: none; }
+.topo__nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.topo--hero { --fundo: transparent; }
+.topo--hero .topo__marca { opacity: 0; visibility: hidden; }
+
+/* No celular, o pedido fica no Hero e na barra fixa */
+@media (max-width: 699px) {
+  .topo__pedir, .topo__nav [href="#formatos"] { display: none; }
+}
+
+/* Hero ------------------------------------------------------------------- */
+.hero { --fundo: var(--pistache); container-type: inline-size; }
+.hero__quadro {
+  position: relative;
+  min-height: 100svh;
+  /* Embaixo, espaço para o aviso flutuante da demonstração; num cliente real, use var(--e-4) */
+  padding: var(--altura-topo) var(--margem) 5.25rem;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+.hero__nome {
+  font: 400 calc((100cqw - 2 * var(--margem)) / 5) / 0.95 var(--letra-marca);
+  font-variation-settings: var(--inteiro);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.cena { position: relative; pointer-events: none; }
+.cena img { width: 100%; max-width: none; }
+.cena picture:not(:first-child) img { position: absolute; inset: 0; }
+.cena .cena__centro { transform-origin: 50% 86%; }
+.cena .cena__poca { transform-origin: 50% 75%; }
+.hero__texto { position: relative; display: grid; gap: var(--e-2); max-width: 26rem; }
+.hero__texto h1 { font-size: clamp(2rem, 9.4cqw, 2.75rem); }
+.hero__texto .acoes { margin-top: var(--e-1); }
+.hero__aviso { font-size: 0.875rem; line-height: 1.45; }
+
+/* Telas estreitas ou quase quadradas empilham; as largas sobrepõem */
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  .cena { --l: min(190cqw, 100svh); width: var(--l); margin: calc(var(--l) * -0.085) 0 calc(var(--l) * -0.03) 50%; transform: translateX(-48%); }
+  .hero__texto { margin-top: auto; }
+  .hero__texto .botao { flex: 1 1 100%; }
+}
+
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .hero__quadro { min-height: max(100svh, 40rem); }
+  /* O segundo limite impede que as bolas cubram mais que o pé das letras */
+  .cena { position: absolute; right: -8cqw; bottom: 2.5cqw; width: min(78cqw, 1.95 * (max(100svh, 40rem) - var(--altura-topo) - 15.5cqw)); }
+  .hero__texto { margin-top: auto; max-width: 25cqw; }
+  .hero__texto h1 { font-size: clamp(1.75rem, 2.75cqw, 3.5rem); }
+  .hero__texto .acoes { flex-direction: column; align-items: flex-start; }
+}
+
+/* Antes da abertura: tudo some por um instante, só com JavaScript ativo */
+.abrindo .hero__nome, .abrindo .hero__texto, .abrindo .cena img, .abrindo .topo { opacity: 0; }
+
+/* Sabores ---------------------------------------------------------------- */
+.sabores, .sabor { transition: color var(--rapido) 0.22s; }
+[data-sabor="jabuticaba"] { --fundo: #edbfcb; --tinta: var(--casca); }
+[data-sabor="cupuacu"] { --fundo: #7a4a2e; --tinta: var(--leite); }
+[data-sabor="maracuja"] { --fundo: #cdb8dc; --tinta: var(--casca); }
+[data-sabor="goiaba"] { --fundo: #f0a596; --tinta: var(--casca); }
+[data-sabor="pistache"] { --fundo: #a9bc74; --tinta: var(--casca); }
+[data-sabor="coco"] { --fundo: #93543a; --tinta: var(--leite); }
+[data-sabor="doce"] { --fundo: #f0d3a6; --tinta: var(--casca); }
+[data-sabor="chocolate"] { --fundo: #d79a7e; --tinta: var(--casca); }
+
+.sabores { position: relative; overflow: clip; }
+.sabores__quadro { position: relative; }
+.sabores__cabeca { padding: var(--e-5) var(--margem) var(--e-4); display: grid; gap: var(--e-3); }
+.sabores__calda, .filtro { display: none; }
+
+.sabor { padding: var(--e-4) var(--margem); background: var(--fundo); color: var(--tinta); }
+.sabor__nome { font: 400 var(--t-sabor) / 1 var(--letra-marca); font-variation-settings: var(--sabor); }
+.sabor__nome button {
+  padding: 0.28em 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.sabor__nome small { font: 600 0.42em / 1 var(--letra-texto); letter-spacing: 0; white-space: nowrap; }
+.sabor__bola { width: min(100%, 36rem); }
+.js .sabor__bola { width: 100%; }
+.sabor__texto { display: grid; gap: var(--e-1); justify-items: start; max-width: 24rem; }
+
+.js .filtro { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-3); }
+.filtro button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filtro button[aria-pressed="true"] { border-bottom-color: currentColor; }
+
+.js .sabor { padding: 0; background: none; color: inherit; }
+.js .sabor__nome button { cursor: pointer; transition: font-variation-settings var(--medio) var(--assenta); font-variation-settings: var(--cedendo); }
+.js .sabor__nome button[aria-expanded="true"] { font-variation-settings: var(--sabor); }
+.js .sabor__palco { position: absolute; visibility: hidden; pointer-events: none; }
+.js .sabor--ativo .sabor__palco { visibility: visible; pointer-events: auto; }
+.js .sabores__calda {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 125%;
+  fill: var(--calda, transparent);
+  visibility: hidden;
+}
+.js .sabores__calda--caindo { visibility: visible; }
+
+@media (hover: hover) {
+  .js .sabor__nome button:hover { font-variation-settings: "YEAR" 2005; }
+  .js .sabor__nome button[aria-expanded="true"]:hover { font-variation-settings: var(--sabor); }
+}
+
+@media (max-width: 899px) {
+  .js .sabores__quadro { padding-bottom: var(--e-5); }
+  .js .sabores__cabeca { padding-bottom: var(--e-2); }
+  .js .sabores__lista { position: relative; padding: calc(min(82vw, 25rem) + 9.5rem) var(--margem) 0; }
+  .js .sabor__palco { top: 0; left: var(--margem); right: var(--margem); }
+  .js .sabor__bola { width: min(106vw, 32rem); max-width: none; margin-left: calc(50% - min(53vw, 16rem)); }
+}
+
+@media (min-width: 900px) {
+  .sabores__cabeca h2 { max-width: 12ch; }
+  .js .sabor__nome button { padding-block: min(0.28em, 0.9svh); }
+  .js .sabores__quadro { min-height: max(calc(100svh - var(--altura-topo)), 43rem); display: flex; flex-direction: column; }
+  .js .sabores__cabeca { padding-top: var(--e-5); padding-bottom: var(--e-3); gap: var(--e-2); }
+  .js .sabores__lista { flex: 1; padding: 0 var(--margem) var(--e-4); display: flex; flex-direction: column; }
+  .js .sabor__nome { width: fit-content; position: relative; z-index: 1; }
+  .js .sabor__palco { right: var(--margem); bottom: var(--e-4); width: min(57vw, 94svh); }
+  .js .sabor__texto { margin: 0 0 0 auto; width: 22rem; max-width: 100%; position: relative; }
+}
+
+/* Como servir ------------------------------------------------------------ */
+.formatos { padding-block: clamp(4rem, 8vw, 7rem) var(--e-secao); }
+.formatos h2 { padding-inline: var(--margem); max-width: 14ch; box-sizing: content-box; }
+.formatos__linha { margin-top: var(--e-5); }
+.formato__texto { padding: var(--e-3) var(--margem) 0; border-top: 2px solid var(--casca); display: grid; gap: var(--e-1); justify-items: start; align-content: start; }
+.formato h3 { font-size: 1.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.formato__texto p { max-width: 24rem; }
+.formato picture { display: flex; justify-content: center; }
+/* As larguras mantêm a proporção real entre as três peças */
+.formato--casquinha { --peca: 47.7; --pe: 0.1027; }
+.formato--copo { --peca: 58.8; --pe: 0.0833; }
+.formato--pote { --peca: 88.6; --pe: 0.0553; }
+.formato__img { width: calc(var(--peca) * var(--escala)); margin-bottom: calc(var(--peca) * var(--escala) * var(--pe) * -1); }
+
+@media (max-width: 899px) {
+  .formatos__linha { --escala: 1vw; display: grid; gap: var(--e-5); }
+}
+
+@media (min-width: 900px) {
+  /* A casquinha sobe ao lado do título */
+  .formatos__linha { --escala: 0.54vw; margin-top: -11vw; display: grid; grid-template-columns: 33fr 41fr 26fr; }
+  .formato { grid-row: span 2; display: grid; grid-template-rows: subgrid; align-items: end; }
+  .formato__texto { height: 100%; }
+}
+
+/* O minuto do degelo ------------------------------------------------------ */
+.historia { --fundo: var(--casca); --tinta: var(--leite); display: grid; overflow: clip; }
+.historia__foto { overflow: clip; min-height: 20rem; }
+.historia__foto img { width: 100%; height: 100%; object-fit: cover; }
+.historia__texto { padding: var(--e-5) var(--margem) var(--e-secao); display: grid; gap: var(--e-3); align-content: center; }
+.historia__texto p { max-width: 30rem; }
+.historia__texto h2 { margin-bottom: var(--e-2); }
+.nota { font-size: var(--t-pequeno); }
+
+@media (min-width: 900px) {
+  .historia { grid-template-columns: 58fr 42fr; min-height: 90svh; }
+  /* O título invade a imagem; o fundo escuro da foto garante a leitura */
+  .historia__texto h2 { position: relative; margin-left: -9vw; }
+}
+
+/* Visite ----------------------------------------------------------------- */
+.visite { padding: var(--e-secao) var(--margem); display: grid; gap: var(--e-5); }
+.visite__cabeca { display: grid; gap: var(--e-3); align-content: start; justify-items: start; }
+.visite__agora { font-weight: 700; }
+.horarios { width: 100%; border-collapse: collapse; font-size: clamp(1.125rem, 0.9rem + 1vw, 1.75rem); }
+.horarios th, .horarios td { padding: 0.55em 0; border-top: var(--traco); font-weight: 400; text-align: left; }
+.horarios td { text-align: right; font-variant-numeric: tabular-nums; }
+.horarios tr:last-child > * { border-bottom: var(--traco); }
+.horarios [aria-current] > * { font-weight: 700; color: var(--polpa); }
+
+@media (min-width: 900px) {
+  .visite { grid-template-columns: 5fr 6fr; column-gap: 8vw; }
+}
+
+/* Dúvidas ---------------------------------------------------------------- */
+.duvidas { padding: var(--e-4) var(--margem) var(--e-secao); }
+.duvidas__lista { margin-top: var(--e-4); max-width: 56rem; }
+.duvidas details { border-top: var(--traco); }
+.duvidas details:last-child { border-bottom: var(--traco); }
+.duvidas summary {
+  padding: 1.15rem 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-3);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.duvidas summary::-webkit-details-marker { display: none; }
+/* Uma gota que desce quando a resposta abre */
+.duvidas summary::after {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.35rem;
+  border-radius: 0 50% 50%;
+  background: var(--polpa);
+  transform: rotate(45deg);
+  transition: transform var(--medio) var(--assenta);
+}
+.duvidas details[open] summary::after { transform: translateY(0.35rem) rotate(45deg) scale(1.35); }
+.duvidas details p { padding-bottom: 1.4rem; max-width: 42rem; }
+
+@media (min-width: 900px) {
+  .duvidas { display: grid; grid-template-columns: 5fr 6fr; column-gap: 8vw; }
+  .duvidas__lista { margin-top: 0; }
+}
+
+/* Final ------------------------------------------------------------------ */
+.final { --fundo: var(--pistache); position: relative; padding: var(--e-5) var(--margem) var(--e-secao); container-type: inline-size; overflow: clip; }
+.final__nome {
+  font: 400 calc(100cqw / 5) / 0.95 var(--letra-marca);
+  font-variation-settings: "YEAR" 2050;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.final__poca { width: 130cqw; max-width: none; margin: -4cqw 0 0 -15cqw; }
+.final__texto { position: relative; display: grid; gap: var(--e-3); }
+
+@media (min-width: 900px) {
+  .final__poca { width: 84cqw; margin: -5cqw 0 1cqw 16cqw; }
+}
+
+/* Rodapé ----------------------------------------------------------------- */
+.rodape { --fundo: var(--casca); --tinta: var(--leite); padding: var(--e-5) var(--margem) 7rem; display: grid; gap: var(--e-5); }
+.rodape__convite { display: grid; gap: var(--e-3); max-width: 40rem; }
+.rodape__titulo { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.rodape nav { display: grid; justify-items: start; }
+.rodape nav a { padding-block: 0.4rem; text-underline-offset: 0.35em; }
+.rodape__fim { font-size: var(--t-pequeno); }
+
+@media (min-width: 900px) {
+  .rodape { grid-template-columns: 1fr auto; padding-bottom: var(--e-4); }
+  .rodape__fim { grid-column: 1 / -1; }
+}
+
+/* Barra fixa do celular --------------------------------------------------- */
+.barra {
+  position: fixed;
+  z-index: 15;
+  inset: auto 0 0;
+  padding: 0.75rem var(--margem) calc(0.75rem + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.3s var(--assenta), visibility 0.3s;
+}
+.barra .botao { width: 100%; }
+.barra--visivel { transform: none; visibility: visible; }
+
+@media (min-width: 700px) {
+  .barra { display: none; }
+}
+
+/* Pedido ----------------------------------------------------------------- */
+.pedido {
+  width: min(46rem, 100%);
+  max-width: none;
+  max-height: 100dvh;
+  margin: auto 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--leite);
+  color: var(--casca);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pedido::backdrop { background: rgb(43 15 34 / 0.6); }
+.pedido form { padding: var(--e-3) clamp(1.25rem, 4vw, 2.5rem) var(--e-4); display: grid; gap: var(--e-3); }
+.pedido__topo { display: flex; justify-content: space-between; align-items: start; gap: var(--e-2); }
+.pedido h2:not(.marca) { letter-spacing: -0.03em; font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.25rem); }
+.pedido__fechar { min-height: 2.75rem; padding: 0 0.25rem; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.35em; cursor: pointer; }
+.pedido legend { margin-bottom: var(--e-1); font-weight: 700; }
+.pedido legend span { font-weight: 400; }
+.pedido__formatos { display: grid; grid-template-columns: repeat(3, 1fr); }
+.pedido__formatos legend { grid-column: 1 / -1; }
+.pedido__sabores > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: var(--e-3); }
+.pedido label { position: relative; display: block; cursor: pointer; }
+.pedido input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pedido label span { display: block; }
+.pedido__formatos label span { padding: 0.7rem 0.75rem; border: 2px solid var(--casca); font-weight: 600; }
+.pedido__formatos label + label span { border-left: 0; }
+.pedido__formatos small { display: block; font-weight: 400; font-size: 0.875rem; }
+.pedido__sabores label span { padding: 0.55rem 0 0.55rem 2rem; border-bottom: 1px solid var(--casca); }
+.pedido__sabores label::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--casca);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+.pedido__sabores label:has(:checked)::before { background: var(--polpa); border-color: var(--polpa); }
+.pedido__sabores label:has(:checked) span { font-weight: 700; }
+.pedido__sabores label:has(:disabled) { opacity: 0.6; }
+.pedido__sabores input:disabled { cursor: not-allowed; }
+.pedido__formatos :checked + span { background: var(--casca); color: var(--leite); }
+.pedido label:has(:focus-visible) { outline: 3px solid var(--polpa); outline-offset: 2px; z-index: 1; }
+.pedido__fim { display: grid; gap: var(--e-2); }
+.pedido__rotulo { font-weight: 700; }
+.pedido__mensagem { display: block; margin-top: calc(var(--e-1) * -1); padding: 1rem 1.25rem; background: var(--pistache); }
+.pedido__nota { font-size: var(--t-pequeno); }
+
+@media (min-width: 700px) {
+  .pedido { height: 100dvh; margin: 0 0 0 auto; }
+}
+
+/* Impressão --------------------------------------------------------------- */
+@media print {
+  .topo, .barra, .filtro { display: none !important; }
+}
+
+/* Página não encontrada (404.html) ---------------------------------------- */
+.perdida {
+  min-height: 100svh;
+  padding: var(--e-4) var(--margem);
+  display: grid;
+  gap: var(--e-3);
+  align-content: center;
+  justify-items: start;
+  container-type: inline-size;
+  background: var(--pistache);
+}

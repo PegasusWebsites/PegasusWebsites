@@ -1,0 +1,107 @@
+/* Degelo: base, tipografia e componentes compartilhados */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, address, fieldset, legend, table { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+address { font-style: normal; }
+img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--altura-topo); -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 400 var(--t-corpo) / 1.5 var(--letra-texto);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+main:focus { outline: none; }
+
+section, .rodape, .topo, .barra { background: var(--fundo); color: var(--tinta); }
+
+h1, .marca {
+  font: 400 var(--t-titulo) / 1.04 var(--letra-marca);
+  font-variation-settings: var(--inteiro);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2:not(.marca) {
+  font: 600 var(--t-titulo) / 1.02 var(--letra-texto);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* Botões */
+.acoes { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--casca);
+  background: var(--casca);
+  color: var(--leite);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--rapido), border-color var(--rapido), color var(--rapido), transform var(--rapido);
+}
+.botao:focus-visible { outline-color: var(--casca); }
+.botao:active { transform: translateY(2px); }
+.botao--linha { background: transparent; color: var(--casca); }
+.botao--claro { justify-self: start; background: var(--pistache); border-color: var(--pistache); color: var(--casca); }
+.botao--claro:focus-visible { outline-color: var(--leite); }
+
+.elo {
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  transition: text-underline-offset var(--rapido);
+}
+
+@media (hover: hover) {
+  .botao:hover { background: var(--polpa); border-color: var(--polpa); color: var(--leite); }
+  .elo:hover { text-underline-offset: 0.15em; }
+}
+
+/* Acessibilidade */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: fixed;
+  z-index: 30;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--casca);
+  color: var(--leite);
+  transform: translateY(-200%);
+}
+.pular:focus { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; }
+}

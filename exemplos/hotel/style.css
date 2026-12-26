@@ -13,10 +13,10 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--fundo);color:var(--marinho);font-family:var(--corpo);overflow-x:hidden}
+body{margin:0;background:var(--fundo);color:var(--marinho);font-family:var(--corpo);overflow-x:clip}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--marinho);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--marinho);outline-offset:2px}
 h1,h2,h3{font-family:var(--titulo);margin:0}
 p{margin:0}
 .container{max-width:1360px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
@@ -32,7 +32,7 @@ p{margin:0}
 
 /* Toldo (animação de entrada) */
 .toldo{transform-origin:top;animation:descer 1s cubic-bezier(.2,.9,.3,1.15) both}
-.toldo-listras{height:88px;background:repeating-linear-gradient(90deg,var(--cobalto) 0 72px,#fff 72px 144px)}
+.toldo-listras{height:34px;background:repeating-linear-gradient(90deg,var(--cobalto) 0 72px,#fff 72px 144px)}
 .toldo-barra{height:40px;background-color:var(--aqua);background-image:radial-gradient(circle at 36px 0,var(--cobalto) 35px,transparent 36px),radial-gradient(circle at 108px 0,#fff 35px,transparent 36px);background-size:144px 40px;background-repeat:repeat-x}
 
 /* Topo */
@@ -44,18 +44,21 @@ p{margin:0}
 .menu{display:flex;flex-wrap:wrap;gap:28px;font-size:16px;font-weight:500}
 
 /* Hero */
-.hero{padding-top:56px;padding-bottom:88px}
-.hero-topo{display:flex;flex-wrap:wrap;gap:48px;align-items:center;margin-bottom:48px}
+.hero{padding-top:36px;padding-bottom:72px}
+.hero-topo{display:flex;flex-wrap:wrap;gap:48px;align-items:center;margin-bottom:36px}
 .hero-texto{flex:1 1 460px}
 .hero h1{font-weight:800;font-size:clamp(40px,5.8vw,84px);line-height:.98;letter-spacing:-.03em;margin-bottom:28px}
 .hero-texto p{font-size:20px;line-height:1.6;max-width:480px;color:var(--texto)}
-.hero-cena{flex:1 1 420px;max-width:600px;height:440px;border-radius:28px;overflow:hidden}
+.hero-cena{flex:1 1 420px;max-width:620px;height:min(440px,48vh);min-height:300px;border-radius:28px;overflow:hidden}
 .hero-cena svg,.foto svg,.mapa svg{width:100%;height:100%;display:block}
-.reserva{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;background:#fff;border-radius:20px;padding:20px;max-width:880px}
+.reserva{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;background:#fff;border-radius:20px;padding:20px;box-shadow:0 24px 50px -34px rgba(11,37,64,.45)}
 .campo{display:flex;flex-direction:column;gap:6px;flex:1 1 150px}
 .campo label{font-size:14px;font-weight:600}
-.campo input{min-height:48px;border:1px solid #6F8399;border-radius:10px;padding:0 14px;font:16px var(--corpo);background:#fff;color:var(--marinho)}
-.reserva .btn{flex:1 1 160px}
+.campo input,.campo select{width:100%;min-height:48px;border:1px solid #6F8399;border-radius:10px;padding:0 14px;font:16px var(--corpo);background:#fff;color:var(--marinho)}
+.campo-curto{flex:0 1 110px}
+.reserva .btn{flex:1 1 190px}
+.resumo{margin-top:16px;padding:14px 20px;border-radius:14px;background:#fff;font-size:17px;font-weight:600;line-height:1.5}
+.resumo:empty{display:none}
 
 /* Seções */
 .secao{padding-top:88px;padding-bottom:88px}
@@ -71,7 +74,10 @@ p{margin:0}
 .quarto-info{flex:2 1 320px}
 .quarto-info h3{font-weight:700;font-size:30px;margin-bottom:8px}
 .quarto-info p{font-size:17px;line-height:1.6;color:var(--texto);max-width:46ch}
-.preco{flex:1 1 180px;font-size:17px;font-weight:600}
+.preco{flex:1 1 180px;white-space:nowrap;font-size:16px;color:var(--texto)}
+.preco small{display:block;font-size:14px}
+.preco b{font:700 28px/1.1 var(--titulo);color:var(--marinho);letter-spacing:-.01em}
+.nota{margin-top:20px;font-size:15px;color:var(--texto)}
 
 /* Comodidades */
 .comodidades{background:#fff}
@@ -86,8 +92,12 @@ p{margin:0}
 .localizacao-texto{flex:1 1 340px}
 .localizacao h2{font-weight:800;font-size:clamp(36px,5.5vw,72px);line-height:1;letter-spacing:-.03em;margin-bottom:24px}
 .localizacao-texto p{font-size:17px;line-height:1.6;color:var(--texto)}
-.localizacao-texto p:first-of-type{font-size:18px;margin-bottom:8px;max-width:46ch}
-.mapa{flex:1 1 340px;height:300px;border-radius:20px;overflow:hidden}
+.localizacao-texto p:first-of-type{font-size:18px;margin-bottom:24px;max-width:46ch}
+.dados{margin:0;border-top:2px solid var(--marinho);max-width:520px}
+.dados div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #C6D5DE;font-size:17px}
+.dados dt{color:var(--texto)}
+.dados dd{margin:0;font-weight:600;text-align:right}
+.mapa{flex:1 1 340px;height:380px;border-radius:20px;overflow:hidden}
 
 /* Chamada final */
 .cta{background:var(--cobalto);color:#fff}
@@ -115,7 +125,44 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
-/* Template demo labels and interaction feedback */
-.demo-feedback{min-height:1.6rem;margin:.8rem 0 0;color:#0B2540;font-weight:600;line-height:1.5}
-.demo-feedback:empty{display:none}
-@media(max-width:640px){.demo-feedback{font-size:.92rem}}
+/* Aviso das ações simuladas */
+.aviso{position:fixed;z-index:50;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));width:min(420px,100% - 32px);padding:16px 20px;border-radius:16px;background:var(--marinho);color:#fff;line-height:1.5;box-shadow:0 20px 50px -18px rgba(11,37,64,.7);transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:opacity .25s,transform .3s,visibility .25s}
+.aviso.visivel{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* Celular: menu em uma linha, toldo menor e quartos com imagem inteira */
+@media(max-width:760px){
+  .toldo-listras{height:16px;background:repeating-linear-gradient(90deg,var(--cobalto) 0 44px,#fff 44px 88px)}
+  .toldo-barra{height:26px;background-image:radial-gradient(circle at 22px 0,var(--cobalto) 21px,transparent 22px),radial-gradient(circle at 66px 0,#fff 21px,transparent 22px);background-size:88px 26px}
+  .nav{gap:12px 16px;padding-top:10px}
+  .nav .btn{padding:0 18px;font-size:15px}
+  .menu{order:3;flex:1 0 100%;justify-content:space-between;gap:12px;padding:10px 0 0;border-top:1px solid rgba(11,37,64,.14)}
+  .menu a{padding:4px 0}
+  .hero{padding-top:28px;padding-bottom:48px}
+  .hero-topo{gap:28px;margin-bottom:28px}
+  .hero-texto{flex-basis:100%}
+  .hero h1{margin-bottom:16px}
+  .hero-texto p{font-size:18px}
+  .hero-cena{flex-basis:100%;height:240px;min-height:0;border-radius:22px}
+  .reserva{gap:14px;padding:16px}
+  .campo{flex-basis:calc(50% - 7px);min-width:0}
+  .campo input,.campo select{padding:0 10px}
+  .campo-curto{flex:1 1 calc(50% - 7px)}
+  .reserva .btn{flex-basis:100%}
+  .secao{padding-top:60px;padding-bottom:60px}
+  .secao>h2{margin-bottom:28px}
+  .quarto{gap:18px;padding:24px 0}
+  .foto{flex:1 0 100%;height:190px}
+  .quarto-info{flex-basis:100%}
+  .quarto-info h3{font-size:26px}
+  .preco{flex:1 1 0;font-size:15px}
+  .preco b{font-size:24px}
+  .quarto .btn{padding:0 18px;font-size:15px}
+  .comodidades .container{gap:32px;padding-top:60px;padding-bottom:60px}
+  .comodidades h2,.localizacao-texto{flex-basis:100%}
+  .lista-comodidades{gap:24px}
+  .mapa{height:260px;flex-basis:100%}
+  .cta .container{padding-top:56px;padding-bottom:56px}
+  .cta-botoes .btn{width:100%}
+  .cta-botoes{width:100%}
+  .rodape{padding-bottom:96px}
+}

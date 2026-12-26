@@ -1,180 +1,160 @@
-(function(){
-  const header=document.querySelector(".top");
-  const menuButton=header?.querySelector(".menu-toggle");
-  const nav=header?.querySelector(".nav");
-  function closeMenu(){
-    header?.classList.remove("menu-open");
-    menuButton?.setAttribute("aria-expanded","false");
-    menuButton?.setAttribute("aria-label","Abrir menu");
+/* Ponto Brasa — demonstração */
+(function () {
+  "use strict";
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var smooth = function (t) { return t * t * (3 - 2 * t); };
+  var softer = function (t) { return t * t * t * (t * (t * 6 - 15) + 10); };
+
+  /* ---------- menu do celular ---------- */
+  var header = document.querySelector(".top");
+  var menuButton = header.querySelector(".menu-toggle");
+  var nav = header.querySelector(".nav");
+  function setMenu(open) {
+    header.classList.toggle("menu-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
   }
-  if(header&&menuButton&&nav){
-    menuButton.addEventListener("click",()=>{
-      const open=menuButton.getAttribute("aria-expanded")!=="true";
-      header.classList.toggle("menu-open",open);
-      menuButton.setAttribute("aria-expanded",String(open));
-      menuButton.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
-    });
-    nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
-    addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
-    addEventListener("resize",()=>{if(innerWidth>900)closeMenu();},{passive:true});
+  menuButton.addEventListener("click", function () { setMenu(!header.classList.contains("menu-open")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  addEventListener("resize", function () { if (innerWidth > 900) setMenu(false); }, { passive: true });
+
+  /* ---------- hambúrguer que se abre ----------
+     Medidas em unidades do quadro aberto (768 × 1152).
+     cx, cy, s, sy: centro e escala de cada camada com o lanche fechado, alinhados à foto burger-closed.
+     start: momento em que a camada começa a subir. angle: leve inclinação com o lanche aberto. */
+  var CLOSED = {
+    "pao-topo": { cx: 382.8, cy: 394, s: .999, sy: .939, start: 0, angle: -3 },
+    "tomate": { cx: 376.9, cy: 503.8, s: .967, sy: .967, start: .07, angle: 1.5 },
+    "queijo": { cx: 382.8, cy: 578.8, s: 1.03, sy: 1.03, start: .14, angle: -1.5 },
+    "carne": { cx: 379.3, cy: 621.6, s: .998, sy: .948, start: .2, angle: 1.2 },
+    "alface": { cx: 385.2, cy: 689.5, s: .996, sy: .916, start: .26, angle: -1.6 },
+    "pao-base": { cx: 382.8, cy: 775.7, s: 1.023, sy: .972, start: .3, angle: 1 }
+  };
+
+  var hero = document.querySelector(".hero");
+  var pin = hero.querySelector(".wrap");
+  var scene = hero.querySelector(".scene");
+  var burger = hero.querySelector(".burger");
+  var closed = hero.querySelector(".fechado");
+  var copy = hero.querySelector(".hero-copy");
+  var actions = copy.querySelector(".cta");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  var layers = Array.prototype.map.call(hero.querySelectorAll(".camada"), function (el) {
+    var name = el.dataset.camada, style = el.style;
+    var w = +style.getPropertyValue("--w");
+    var h = w * el.getAttribute("height") / el.getAttribute("width");
+    return {
+      el: el, from: CLOSED[name], note: hero.querySelector('[data-nota="' + name + '"]'),
+      cx: +style.getPropertyValue("--x") + w / 2, cy: +style.getPropertyValue("--y") + h / 2
+    };
+  });
+
+  var box = {}, shown = null, frame = 0, last = 0;
+
+  function measure() {
+    var mobile = innerWidth <= 900;
+    var u = burger.clientWidth / 768;
+    var stageH = pin.clientHeight;
+    box = { mobile: mobile, u: u, distance: Math.max(1, hero.offsetHeight - stageH), top: parseFloat(getComputedStyle(pin).top) || 0 };
+    if (mobile) {
+      /* no celular o lanche ocupa o espaço livre acima do texto */
+      var room = Math.max(120, copy.offsetTop - 20);
+      box.scale = Math.min(.8, room / (1160 * u));
+      box.x = 0;
+      box.y = 10 + room / 2 - stageH / 2;
+    } else {
+      /* no computador, o espaço livre à direita do texto, com folga para as legendas */
+      var left = pin.offsetLeft + copy.offsetLeft + copy.offsetWidth + 16;
+      var right = document.documentElement.clientWidth - 24;
+      box.scale = clamp((right - left - 380) / (650 * u), .55, .92);
+      box.x = (left + right) / 2 - (pin.offsetLeft + pin.clientWidth / 2);
+      box.y = 0;
+    }
   }
 
-  const hero=document.querySelector(".hero");
-  const stage=hero?.querySelector(".stage");
-  const scene=hero?.querySelector(".product-scene");
-  const copy=hero?.querySelector(".hero-copy");
-  if(!hero||!stage||!scene)return;
+  function target() {
+    if (reduce.matches) return 1;
+    return clamp((box.top - hero.getBoundingClientRect().top) / box.distance, 0, 1);
+  }
 
-  const clamp=(value,min=0,max=1)=>Math.max(min,Math.min(max,value));
-  const pieces=[
-    {selector:".piece-top",from:.227,to:.125,start:0,angle:-3,driftX:-5},
-    {selector:".piece-tomato",from:.441,to:.309,start:.07,angle:1.5,driftX:6},
-    {selector:".piece-cheese",from:.572,to:.463,start:.14,angle:-1.5,driftX:-4},
-    {selector:".piece-patty",from:.639,to:.599,start:.21,angle:1.5,driftX:4},
-    {selector:".piece-lettuce",from:.72,to:.745,start:.28,angle:-2,driftX:-6},
-    {selector:".piece-bottom",from:.88,to:.908,start:.35,angle:2,driftX:5}
-  ].map(part=>({...part,element:scene.querySelector(part.selector)})).filter(part=>part.element);
-  const cheeseTip=scene.querySelector(".piece-cheese-tip");
-  const notes=[...scene.querySelectorAll(".ingredient-note")];
-  let frame=0;
-  let lastFrameTime=0;
-  const initialHeroRect=hero.getBoundingClientRect();
-  let scrollOrigin=window.scrollY+Math.max(0,initialHeroRect.top);
-  let timelineDistance=Math.max(1,initialHeroRect.top<0?initialHeroRect.bottom-window.innerHeight:hero.offsetHeight-window.innerHeight);
-  let displayedProgress=0;
+  function draw(p) {
+    var opening = clamp((p - .015) / .53, 0, 1);
+    var open = smooth(opening);
+    var move = smooth(clamp((p - .6) / .32, 0, 1));
+    var text = smooth(clamp((p - (box.mobile ? .78 : .77)) / .2, 0, 1));
+    var scale = 1 - (1 - box.scale) * move;
+    var u = box.u;
 
-  function updateScene(timestamp=performance.now()){
-    frame=0;
-    const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const distance=timelineDistance;
-    const targetProgress=clamp((window.scrollY-scrollOrigin)/distance);
-    if(displayedProgress===null) displayedProgress=reduced?1:targetProgress;
-    else if(reduced) displayedProgress=1;
-    else {
-      const delta=lastFrameTime?Math.min(64,Math.max(0,timestamp-lastFrameTime)):16.7;
-      const smoothing=1-Math.exp(-delta/125);
-      displayedProgress+=(targetProgress-displayedProgress)*smoothing;
-    }
-    lastFrameTime=timestamp;
-    const progress=displayedProgress;
-    const opening=clamp((progress-.02)/.58);
-    const openingEase=opening*opening*(3-2*opening);
-    const moving=clamp((progress-.62)/.34);
-    const moveEase=moving*moving*(3-2*moving);
-    const copyProgress=innerWidth<=900?clamp((moving-.6)/.35):clamp((moving-.15)/.65);
-    const copyEase=copyProgress*copyProgress*(3-2*copyProgress);
-    const mobile=innerWidth<=900;
-    const sceneWidth=Math.min(740,innerWidth*(mobile?0.84:0.72));
-    let endScale=0.62;
-    const margin=Math.min(190,Math.max(110,innerWidth*0.12));
-    let targetX=Math.max(0,innerWidth/2-margin-sceneWidth*endScale/2);
-    let targetY=-innerHeight*0.15;
-    if(mobile&&copy){
-      /* No celular o lanche ocupa só o espaço livre acima do texto, sem sobrepor. */
-      const room=Math.max(120,copy.offsetTop-16);
-      const burgerHeight=Math.min(scene.clientHeight,scene.clientWidth*1.5)||1;
-      endScale=Math.min(0.7,room/burgerHeight);
-      targetX=0;
-      targetY=8+room/2-scene.offsetParent.clientHeight/2;
-    }
+    scene.style.transform = "translate3d(" + (box.x * move).toFixed(1) + "px," + (box.y * move).toFixed(1) + "px,0)";
+    burger.style.transform = "scale(" + scale.toFixed(4) + ")";
+    /* a foto fechada cobre as camadas já alinhadas e some sem salto */
+    closed.style.opacity = (1 - clamp((opening - .02) / .13, 0, 1)).toFixed(3);
 
-    scene.style.setProperty("--scene-x",(targetX*moveEase).toFixed(1)+"px");
-    scene.style.setProperty("--scene-y",(targetY*moveEase).toFixed(1)+"px");
-    const sceneScale=1-(1-endScale)*moveEase;
-    scene.style.setProperty("--scene-scale",sceneScale.toFixed(3));
-    scene.style.setProperty("--notes-opacity",openingEase.toFixed(3));
-    scene.style.setProperty("--notes-scale",(1/sceneScale).toFixed(3));
-        scene.style.setProperty("--stage-glow",(0.55+0.2*openingEase).toFixed(3));
-    hero.style.setProperty("--copy-opacity",copyEase.toFixed(3));
-    hero.style.setProperty("--copy-y",((1-copyEase)*22).toFixed(1)+"px");
-    hero.style.setProperty("--hint-opacity",(1-openingEase).toFixed(3));
-
-    const sceneBoxWidth=scene.clientWidth; const sceneBoxHeight=scene.clientHeight; const openHeight=Math.min(sceneBoxHeight,sceneBoxWidth*1.5); const openTop=(sceneBoxHeight-openHeight)/2; const closedHeight=openHeight*0.524; const closedTop=(sceneBoxHeight-closedHeight)/2;
-
-    const imgW=openHeight*(768/1152);
-    scene.style.setProperty("--closed-w",(imgW*1.18).toFixed(1)+"px");
-    scene.style.setProperty("--closed-opacity",(1-clamp((opening-.03)/.07)).toFixed(3));
-    const pieceOpacity=opening>0?clamp(opening/.05):0;
-    notes.forEach((note,index)=>{
-      const part=pieces[index]; if(!part)return;
-      const dy=openTop+openHeight*part.to-sceneBoxHeight/2;
-      const off=imgW*.44*sceneScale+(mobile?8:22);
-      note.style.top=(sceneBoxHeight/2+dy*sceneScale).toFixed(1)+"px";
-      if(index%2===0){note.style.left="auto";note.style.right=(sceneBoxWidth/2+off).toFixed(1)+"px";}
-      else{note.style.right="auto";note.style.left=(sceneBoxWidth/2+off).toFixed(1)+"px";}
-    });
-    const clips=[
-      {top:0,bottom:.253},
-      {top:.253,bottom:.391},
-      {top:.391,bottom:.525},
-      {top:.51,bottom:.673},
-      {top:.673,bottom:.817},
-      {top:.817,bottom:.995}
-    ];
-
-    pieces.forEach((part,index)=>{
-      const clip=clips[index];
-      part.element.style.opacity=pieceOpacity.toFixed(3);
-      const clipTop=openTop+openHeight*clip.top;
-      const clipBottom=sceneBoxHeight-(openTop+openHeight*clip.bottom);
-      part.element.style.clipPath="inset("+clipTop.toFixed(1)+"px 0 "+clipBottom.toFixed(1)+"px 0)";
-      const openCenter=openTop+openHeight*part.to;
-      const closedCenter=closedTop+closedHeight*(part.from+(part.closeShift||0));
-      const closedOffset=closedCenter-openCenter;
-      const local=clamp((opening-part.start)/(1-part.start));
-      const eased=local*local*local*(local*(local*6-15)+10);
-      // Mantém o eixo original da carne ao incluir os pixels do topo no recorte.
-      const clipCenter=part.selector===".piece-patty"?openTop+openHeight*part.to:(clipTop+sceneBoxHeight-clipBottom)/2;
-      part.element.style.setProperty("--piece-origin-y",clipCenter.toFixed(1)+"px");
-      part.element.style.setProperty("--piece-y",(closedOffset*(1-eased)).toFixed(1)+"px");
-      part.element.style.setProperty("--piece-x",(part.driftX*eased).toFixed(1)+"px");
-      part.element.style.setProperty("--piece-rotation",(part.angle*eased).toFixed(2)+"deg");
-      if(index===2&&cheeseTip){
-        const tipTop=openTop+openHeight*clip.bottom;
-        const tipBottom=sceneBoxHeight-(openTop+openHeight*.55);
-        cheeseTip.style.opacity=part.element.style.opacity;
-        cheeseTip.style.clipPath="inset("+tipTop.toFixed(1)+"px 0 "+tipBottom.toFixed(1)+"px 0)";
-        ["--piece-origin-y","--piece-y","--piece-x","--piece-rotation"].forEach(property=>{
-          cheeseTip.style.setProperty(property,part.element.style.getPropertyValue(property));
-        });
+    layers.forEach(function (l, i) {
+      var f = l.from;
+      var t = softer(clamp((opening - f.start) / (1 - f.start), 0, 1));
+      var back = 1 - t;
+      l.el.style.opacity = opening > 0 ? 1 : 0;
+      l.el.style.transform =
+        "translate3d(" + ((f.cx - l.cx) * back * u).toFixed(2) + "px," + ((f.cy - l.cy) * back * u).toFixed(2) + "px,0)" +
+        " rotate(" + (f.angle * t).toFixed(3) + "deg)" +
+        " scale(" + (1 + (f.s - 1) * back).toFixed(4) + "," + (1 + (f.sy - 1) * back).toFixed(4) + ")";
+      if (l.note) {
+        var side = i % 2 ? -1 : 1;   /* pão de cima à esquerda, tomate à direita... */
+        var show = clamp((t - .72) / .28, 0, 1);
+        l.note.style.opacity = show.toFixed(3);
+        l.note.style.transform =
+          "translate3d(" + (side * (326 * u * scale + 10 + 14 * (1 - show))).toFixed(1) + "px," + ((l.cy - 576) * u * scale).toFixed(1) + "px,0)" +
+          " translate(" + (side < 0 ? "-100%" : "0") + ",-50%)";
       }
     });
 
-    if(!reduced&&Math.abs(targetProgress-progress)>.001) frame=requestAnimationFrame(updateScene);
-    if(copy){
-      const hidden=copyProgress<.96;
-      copy.inert=hidden;
-      copy.setAttribute("aria-hidden",String(hidden));
-      copy.style.pointerEvents=hidden?"none":"auto";
+    hero.style.setProperty("--open", open.toFixed(3));
+    hero.style.setProperty("--text", text.toFixed(3));
+    actions.inert = text < .5;
+    copy.style.pointerEvents = text < .5 ? "none" : "auto";
+  }
+
+  function tick(now) {
+    frame = 0;
+    var goal = target();
+    if (shown === null || reduce.matches) shown = goal;
+    else {
+      var dt = Math.min(64, Math.max(1, now - last));
+      shown += (goal - shown) * (1 - Math.exp(-dt / 95));
+      if (Math.abs(goal - shown) < .0006) shown = goal;
     }
-    stage.setAttribute("aria-label",progress<.02?"Hambúrguer fechado. Role para revelar as camadas.":moving<1?"As partes do hambúrguer estão se separando e indo para o canto.":"Hambúrguer aberto no canto da tela.");
+    last = now;
+    draw(shown);
+    if (shown !== goal) frame = requestAnimationFrame(tick);
   }
-
-  function resetTimeline(){
-    const rect=hero.getBoundingClientRect();
-    scrollOrigin=window.scrollY+Math.max(0,rect.top);
-    timelineDistance=Math.max(1,rect.top<0?rect.bottom-window.innerHeight:hero.offsetHeight-window.innerHeight);
-    displayedProgress=0;
-    lastFrameTime=performance.now();
-    updateScene();
+  function request() {
+    if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
   }
-  addEventListener("pageshow",resetTimeline);
+  function refresh() { measure(); request(); }
 
-  function requestUpdate(){
-    if(!frame)frame=requestAnimationFrame(updateScene);
-  }
-  addEventListener("scroll",requestUpdate,{passive:true});
-  addEventListener("resize",resetTimeline,{passive:true});
-  updateScene();
-})();
+  addEventListener("scroll", request, { passive: true });
+  addEventListener("resize", refresh, { passive: true });
+  addEventListener("pageshow", function () { shown = null; refresh(); });
+  reduce.addEventListener("change", refresh);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  measure();
+  tick(performance.now());
 
-// Em uma página de portfólio, os pedidos são apenas demonstrativos.
-document.querySelectorAll('[data-demo-contact]').forEach(function (link) {
-  link.addEventListener('click', function (event) {
-    event.preventDefault();
-    var feedback = document.getElementById('demo-feedback');
-    if (!feedback) return;
-    feedback.textContent = 'Demonstração: este botão representa um pedido pelo WhatsApp. Nenhum pedido foi enviado.';
-    feedback.focus();
+  /* ---------- pedidos simulados ---------- */
+  var feedback = document.getElementById("demo-feedback");
+  var timer = 0;
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest("[data-demo-contact]");
+    if (!link) return;
+    e.preventDefault();
+    var name = link.querySelector("b"), price = link.querySelector("strong");
+    var message = name && price ? "Olá! Quero 1 " + name.textContent + " (" + price.textContent + ")." : "Olá! Quero fazer um pedido.";
+    feedback.innerHTML = "<b>Aqui o WhatsApp abriria com a mensagem:</b><span></span><small>É uma demonstração: nenhum pedido foi enviado.</small>";
+    feedback.querySelector("span").textContent = message;
+    feedback.classList.add("on");
+    clearTimeout(timer);
+    timer = setTimeout(function () { feedback.classList.remove("on"); }, 6000);
   });
-});
+})();
