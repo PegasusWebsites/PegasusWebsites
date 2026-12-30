@@ -1,0 +1,3 @@
+# Site demonstrativo: as páginas saem com "noindex". O rastreio fica liberado para os buscadores lerem essa instrução.
+User-agent: *
+Allow: /

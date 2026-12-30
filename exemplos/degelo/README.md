@@ -24,8 +24,11 @@ Depois acesse `http://localhost:8000`.
 | `assets/css/tokens.css` | Cores, tipografia, espaços e movimento |
 | `assets/css/base.css` | Elementos gerais, botões e acessibilidade |
 | `assets/css/secoes.css` | Cada seção, na ordem da página |
+| `assets/css/movimento.css` | O que só existe por causa das animações |
 | `assets/js/entrada.js` | Decide se a abertura acontece |
+| `assets/js/gotas.js` | Gotas, respingos e os quadros usados por todas as animações |
 | `assets/js/degelo.js` | Abertura, nome que derrete, topo e barra do celular |
+| `assets/js/movimento.js` | Calda entre as seções, títulos, camadas que cedem e entradas |
 | `assets/js/sabores.js` | Troca de sabor e filtro |
 | `assets/js/pedido.js` | Montagem da mensagem |
 | `assets/js/loja.js` | "Aberto agora", no horário de Brasília |
@@ -37,9 +40,13 @@ Depois acesse `http://localhost:8000`.
 
 **Horários:** altere o texto e os atributos `data-abre` e `data-fecha` de cada linha da tabela. O "aberto agora" lê esses valores. O código não prevê fechamento depois da meia-noite.
 
-**Sabores:** cada um é um `<li class="sabor">` em `index.html`, com uma cor em `assets/css/secoes.css` (`[data-sabor="..."]`) e uma opção no formulário de pedido. O texto precisa de contraste mínimo de 4,5 com o fundo.
+**Sabores:** cada um é um `<li class="sabor">` em `index.html`, com uma cor em `assets/css/secoes.css` (`[data-sabor="..."]`) e uma opção no formulário de pedido. O texto precisa de contraste mínimo de 4,5 com o fundo. A cor dos respingos é `--bola`, na mesma linha.
 
 **Cores da marca:** `assets/css/tokens.css`.
+
+**Animações:** cada uma tem um bloco comentado em `assets/js/movimento.js`; apague o bloco para desligá-la. Para desligar tudo de uma vez, tire do `index.html` a linha desse arquivo: a abertura e a troca de sabor continuam.
+
+**Nova imagem para o topo:** as três camadas (`hero-centro`, `hero-lados` e `hero-poca`) têm recortes pretos onde uma cobre a outra. Por isso as bolas se movem sempre juntas; mantenha isso ao mexer no código.
 
 **Nova bola de sorvete:** acrescente o sabor em `docs/render-3d/cena.py` e rode, com Python 3.13:
 
@@ -117,4 +124,4 @@ Para exibir o site dentro de um `iframe` em outro domínio, acrescente esse dom�
 
 ## Privacidade
 
-O site não usa cookies, rastreadores ou serviços externos. Guarda apenas um registro de sessão no navegador, para não repetir a abertura.
+O site não usa cookies, rastreadores ou serviços externos, e não guarda nada no navegador.

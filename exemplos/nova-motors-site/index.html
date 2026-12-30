@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+(function(d){d.classList.add('js');var m=false;try{m=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(!m)d.classList.add('move');if(!m){var v=null;try{v=sessionStorage.getItem('nova-abertura')}catch(e){}var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(v&&!(n&&n.type=='reload')||location.hash)d.classList.add('abrindo','abre-curta');else{d.classList.add('abrindo','abre-longa');if(/^http/.test(location.protocol))[['script','js/carro-3d-malha.js'],['script','js/carro-3d.js'],['image','assets/images/compass/traseira-960.avif']].forEach(function(p){var l=document.createElement('link');l.rel='preload';l.as=p[0];if(p[0]=='image')l.type='image/avif';l.href=p[1];document.head.appendChild(l)})}}})(document.documentElement);
+function semScript(base){var c=document.documentElement.classList;c.add('sem-script','quadros');if(base)c.remove('js');c.remove('abre-curta','abrindo');if(performance.now()>3000)c.remove('abre-longa')}
+</script>
+<title>NOVA Motors: seminovos e usados em Londrina</title>
+<meta name="description" content="Encontre o carro que combina com seu estilo, suas necessidades e seus próximos destinos. Site demonstrativo, com veículos e preços fictícios.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="canonical" href="https://novamotors.example/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="NOVA Motors">
+<meta property="og:title" content="NOVA Motors: seminovos e usados em Londrina">
+<meta property="og:description" content="Encontre o carro que combina com seu estilo, suas necessidades e seus próximos destinos. Site demonstrativo, com veículos e preços fictícios.">
+<meta property="og:url" content="https://novamotors.example/">
+<meta property="og:image" content="https://novamotors.example/assets/images/og/inicio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jeep Compass prata em estúdio escuro, com os faróis acesos">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/compass/frente-640.avif 640w, assets/images/compass/frente-960.avif 960w, assets/images/compass/frente-1440.avif 1440w, assets/images/compass/frente-1920.avif 1920w" imagesizes="(max-width:760px) 120vw, (max-width:1100px) and (orientation:portrait) 109vw, 66vw" fetchpriority="high">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js" defer></script>
+<script src="js/vehicles.js" defer></script>
+<script src="js/geometria.js" defer></script>
+<script src="js/main.js" defer onerror="semScript(1)"></script>
+<script src="js/motion.js" defer onerror="semScript()"></script>
+<script src="js/catalog.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NOVA Motors","description":"Site demonstrativo de uma loja fictícia de carros seminovos e usados.","url":"https://novamotors.example/","inLanguage":"pt-BR"}</script>
+</head>
+<body class="pagina-inicio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="aviso">
+  <p>Site demonstrativo. Loja, veículos, preços e contatos são fictícios.</p>
+  <button type="button" class="aviso__acao" id="rever" hidden>Rever abertura</button>
+</div>
+<header class="topo" id="topo">
+  <a class="marca" href="./" aria-label="NOVA Motors, página inicial"><svg viewBox="0 0 101 20" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true" focusable="false"><clipPath id="corte-0"><path d="M0 0H101V20H0z"/></clipPath><g clip-path="url(#corte-0)"><path class="l" d="M1.7 20V-1.5L19.3 21.5V0" stroke-miterlimit="12"/><rect class="l" x="26.7" y="1.7" width="24.6" height="16.6" rx="8.3"/><path class="l" d="M55.6 -2L68 18.7 80.4 -2" stroke-miterlimit="12"/><g class="l"><path d="M75.4 22L87.8 1.3 100.2 22" stroke-miterlimit="12"/><path class="barra" d="M80 14.6H95.6" stroke-width="1.5"/></g></g></svg><span class="marca__motors" aria-hidden="true">Motors</span></a>
+  <button type="button" class="topo__menu" id="menu" aria-expanded="false" aria-controls="nav"><span id="menu-rotulo">Menu</span></button>
+  <nav class="topo__nav" id="nav" aria-label="Navegação principal">
+    <a href="./" aria-current="page">Início</a>
+    <a href="veiculos/">Veículos</a>
+    <a href="sobre/">Sobre nós</a>
+    <a href="contato/">Contato</a>
+  </nav>
+</header>
+<main id="conteudo" tabindex="-1">
+<!-- Abertura: o Compass desce girando, pousa e a página entra em volta dele. Só acontece quando o script do cabeçalho pede,
+     e a página se libera sozinha mesmo se algo falhar. A capa esconde o resto; o cenário é o próprio palco do hero. -->
+<div class="abertura" id="abertura">
+  <div class="abertura__fundo" aria-hidden="true"></div>
+  <button type="button" class="abertura__pular elo" id="pular-abertura">Pular abertura</button>
+</div>
+
+<section class="hero" id="inicio" aria-labelledby="t-hero" style="--h:679;--linha:425.7;--fundo:637">
+  <h1 class="hero__titulo titulo" id="t-hero">
+    <span class="linha"><span>Seu próximo </span></span>
+    <span class="linha"><span>capítulo </span></span>
+    <span class="linha"><span>começa aqui.</span></span>
+  </h1>
+  <div class="hero__carro"><div class="palco palco--avanca" data-palco="compass/frente" data-gesto="farois" style="--h:679;--linha:425.7;--chao:564.5;--sentido:-1;--curso:3%;--dy:1.33%;--giro:31.2deg"><span class="palco__chao" aria-hidden="true"></span><span class="palco__linha" aria-hidden="true"></span><div class="palco__avanco"><div class="palco__corpo"><div class="palco__susp"><div class="palco__materia"><picture><source type="image/avif" srcset="assets/images/compass/frente-640.avif 640w, assets/images/compass/frente-960.avif 960w, assets/images/compass/frente-1440.avif 1440w, assets/images/compass/frente-1920.avif 1920w" sizes="(max-width:760px) 120vw, (max-width:1100px) and (orientation:portrait) 109vw, 66vw"><source type="image/webp" srcset="assets/images/compass/frente-640.webp 640w, assets/images/compass/frente-960.webp 960w, assets/images/compass/frente-1440.webp 1440w, assets/images/compass/frente-1920.webp 1920w" sizes="(max-width:760px) 120vw, (max-width:1100px) and (orientation:portrait) 109vw, 66vw"><img class="palco__foto" src="assets/images/compass/frente-960.webp" width="1200" height="679" alt="Jeep Compass prata em estúdio escuro, visto de frente em três quartos" data-nome="Jeep Compass" decoding="async" fetchpriority="high"></picture></div></div></div></div></div></div>
+  <div class="hero__apoio">
+    <p>Encontre o veículo que combina com seu estilo, suas necessidades e seus próximos destinos.</p>
+    <div class="acoes">
+      <a class="botao" href="veiculos/">Explorar veículos</a>
+      <a class="elo" href="contato/">Falar com um consultor</a>
+    </div>
+  </div>
+  <p class="hero__legenda"><a href="veiculos/jeep-compass-limited-2022/">Jeep Compass Limited 2022</a><span>R$ 139.900, preço demonstrativo</span></p>
+</section>
+
+<section class="escuro destaques" id="destaques" aria-labelledby="t-destaques">
+  <h2 class="titulo titulo--p" id="t-destaques">Veículos em destaque</h2>
+  <article class="destaque destaque--dir" style="--h:547;--linha:410.8;--fundo:508">
+    <div class="destaque__carro"><div class="palco palco--avanca" data-palco="civic/frente" data-gesto="chegada" style="--h:547;--linha:410.8;--chao:452.9;--sentido:-1;--curso:3%;--dy:1.24%;--giro:29.8deg"><span class="palco__chao" aria-hidden="true"></span><span class="palco__linha" aria-hidden="true"></span><div class="palco__avanco"><div class="palco__corpo"><div class="palco__susp"><div class="palco__materia"><picture><source type="image/avif" srcset="assets/images/civic/frente-640.avif 640w, assets/images/civic/frente-960.avif 960w, assets/images/civic/frente-1440.avif 1440w, assets/images/civic/frente-1920.avif 1920w" sizes="(max-width:760px) 130vw, 66vw"><source type="image/webp" srcset="assets/images/civic/frente-640.webp 640w, assets/images/civic/frente-960.webp 960w, assets/images/civic/frente-1440.webp 1440w, assets/images/civic/frente-1920.webp 1920w" sizes="(max-width:760px) 130vw, 66vw"><img class="palco__foto" src="assets/images/civic/frente-960.webp" width="1200" height="547" alt="Honda Civic Touring prata em estúdio escuro, visto de frente em três quartos" data-nome="Honda Civic" decoding="async" loading="lazy"></picture></div></div></div></div></div></div>
+    <h3 class="destaque__nome"><span class="marca-carro">Honda</span> <span class="destaque__modelo titulo" data-letras>Civic</span> <span class="destaque__versao">Touring</span></h3>
+    <div class="destaque__dados">
+      <p class="texto">2022, com 38.000 km. Motor 1.5 Turbo, câmbio CVT, gasolina.</p>
+      <p class="preco">R$ 139.900 <small>preço demonstrativo</small></p>
+      <a class="elo" href="veiculos/honda-civic-touring-2022/">Conhecer o Civic</a>
+    </div>
+  </article>
+  <article class="destaque destaque--esq" style="--h:486;--linha:347.9;--fundo:447">
+    <div class="destaque__carro"><div class="palco palco--avanca" data-palco="onix/lateral" data-gesto="arrancada" style="--h:486;--linha:347.9;--chao:383.1;--sentido:1;--curso:3%;--dy:0.26%;--giro:33.0deg"><span class="palco__chao" aria-hidden="true"></span><span class="palco__linha" aria-hidden="true"></span><div class="palco__avanco"><div class="palco__corpo"><div class="palco__susp"><div class="palco__materia"><picture><source type="image/avif" srcset="assets/images/onix/lateral-640.avif 640w, assets/images/onix/lateral-960.avif 960w, assets/images/onix/lateral-1440.avif 1440w, assets/images/onix/lateral-1920.avif 1920w" sizes="(max-width:760px) 125vw, 58vw"><source type="image/webp" srcset="assets/images/onix/lateral-640.webp 640w, assets/images/onix/lateral-960.webp 960w, assets/images/onix/lateral-1440.webp 1440w, assets/images/onix/lateral-1920.webp 1920w" sizes="(max-width:760px) 125vw, 58vw"><img class="palco__foto" src="assets/images/onix/lateral-960.webp" width="1200" height="486" alt="Chevrolet Onix Premier branco em estúdio escuro, visto de lado" data-nome="Chevrolet Onix" decoding="async" loading="lazy"></picture></div></div></div></div></div></div>
+    <h3 class="destaque__nome"><span class="marca-carro">Chevrolet</span> <span class="destaque__modelo titulo" data-letras>Onix</span> <span class="destaque__versao">Premier</span></h3>
+    <div class="destaque__dados">
+      <p class="texto">2023, com 25.000 km. Motor 1.0 Turbo, câmbio automático, flex.</p>
+      <p class="preco">R$ 94.900 <small>preço demonstrativo</small></p>
+      <a class="elo" href="veiculos/chevrolet-onix-premier-2023/">Conhecer o Onix</a>
+    </div>
+  </article>
+  <article class="destaque destaque--atras" style="--h:690;--linha:451.7;--fundo:650">
+    <div class="destaque__carro"><div class="palco palco--avanca" data-palco="golf/frente" data-gesto="assinatura" style="--h:690;--linha:451.7;--chao:575.7;--sentido:-1;--curso:2.4%;--dy:1.58%;--giro:29.9deg"><span class="palco__chao" aria-hidden="true"></span><span class="palco__linha" aria-hidden="true"></span><div class="palco__avanco"><div class="palco__corpo"><div class="palco__susp"><div class="palco__materia"><picture><source type="image/avif" srcset="assets/images/golf/frente-640.avif 640w, assets/images/golf/frente-960.avif 960w, assets/images/golf/frente-1440.avif 1440w, assets/images/golf/frente-1920.avif 1920w" sizes="(max-width:760px) 122vw, 62vw"><source type="image/webp" srcset="assets/images/golf/frente-640.webp 640w, assets/images/golf/frente-960.webp 960w, assets/images/golf/frente-1440.webp 1440w, assets/images/golf/frente-1920.webp 1920w" sizes="(max-width:760px) 122vw, 62vw"><img class="palco__foto" src="assets/images/golf/frente-960.webp" width="1200" height="690" alt="Volkswagen Golf Highline prata em estúdio escuro, visto de frente em três quartos" data-nome="Volkswagen Golf" decoding="async" loading="lazy"></picture></div></div></div></div></div></div>
+    <h3 class="destaque__nome"><span class="marca-carro">Volkswagen</span> <span class="destaque__modelo titulo" data-letras>Golf</span> <span class="destaque__versao">Highline</span></h3>
+    <div class="destaque__dados">
+      <p class="texto">2019, com 52.000 km. Motor 1.4 TSI, câmbio automático, flex.</p>
+      <p class="preco">R$ 109.900 <small>preço demonstrativo</small></p>
+      <a class="elo" href="veiculos/volkswagen-golf-highline-2019/">Conhecer o Golf</a>
+    </div>
+  </article>
+  <p class="destaques__fim"><a class="elo" href="veiculos/">Ver todos os veículos</a></p>
+</section>
+
+<section class="claro busca" id="busca" aria-labelledby="t-busca">
+  <div class="busca__topo">
+    <h2 class="titulo titulo--p" id="t-busca">Encontre seu próximo carro</h2>
+    <p class="texto">Complete a frase trocando os trechos sublinhados. A lista muda na hora.</p>
+  </div>
+  <form class="frase" id="frase" aria-label="Filtro de veículos em frase" data-frase>
+    <span>Procuro</span>
+    <select name="tipo" aria-label="Tipo de veículo"><option value="">um carro</option></select>
+    <select name="marca" aria-label="Marca"><option value="">de qualquer marca</option></select><span class="cola">,</span>
+    <select name="modelo" aria-label="Modelo"><option value="">em qualquer modelo</option></select><span class="cola">,</span>
+    <select name="ano" aria-label="Ano"><option value="">de qualquer ano</option></select><span class="cola">,</span>
+    <select name="preco" aria-label="Faixa de preço"><option value="">sem limite de preço</option></select>
+    <span>e</span>
+    <select name="cambio" aria-label="Transmissão"><option value="">com qualquer câmbio</option></select><span class="cola">.</span>
+  </form>
+  <div class="busca__estado">
+    <p id="contagem" role="status"></p>
+    <a class="elo" id="levar" href="veiculos/">Ver no catálogo</a>
+    <button type="button" class="elo" id="limpar" hidden>Limpar busca</button>
+  </div>
+  <ul class="lista" id="lista">
+    <li data-id="civic"><a href="veiculos/honda-civic-touring-2022/"><span class="lista__nome">Honda Civic <span>Touring</span></span><span class="lista__dado">2022</span><span class="lista__dado">38.000 km</span><span class="lista__dado">CVT</span><span class="lista__dado">R$ 139.900</span></a></li>
+    <li data-id="corolla"><a href="veiculos/toyota-corolla-xei-2021/"><span class="lista__nome">Toyota Corolla <span>XEi</span></span><span class="lista__dado">2021</span><span class="lista__dado">45.000 km</span><span class="lista__dado">CVT</span><span class="lista__dado">R$ 119.900</span></a></li>
+    <li data-id="golf"><a href="veiculos/volkswagen-golf-highline-2019/"><span class="lista__nome">Volkswagen Golf <span>Highline</span></span><span class="lista__dado">2019</span><span class="lista__dado">52.000 km</span><span class="lista__dado">Automático</span><span class="lista__dado">R$ 109.900</span></a></li>
+    <li data-id="onix"><a href="veiculos/chevrolet-onix-premier-2023/"><span class="lista__nome">Chevrolet Onix <span>Premier</span></span><span class="lista__dado">2023</span><span class="lista__dado">25.000 km</span><span class="lista__dado">Automático</span><span class="lista__dado">R$ 94.900</span></a></li>
+    <li data-id="compass"><a href="veiculos/jeep-compass-limited-2022/"><span class="lista__nome">Jeep Compass <span>Limited</span></span><span class="lista__dado">2022</span><span class="lista__dado">41.000 km</span><span class="lista__dado">Automático</span><span class="lista__dado">R$ 139.900</span></a></li>
+    <li data-id="hb20"><a href="veiculos/hyundai-hb20-platinum-2023/"><span class="lista__nome">Hyundai HB20 <span>Platinum</span></span><span class="lista__dado">2023</span><span class="lista__dado">19.000 km</span><span class="lista__dado">Automático</span><span class="lista__dado">R$ 89.900</span></a></li>
+  </ul>
+  <p class="nota">Estoque e preços demonstrativos.</p>
+</section>
+
+<section class="escuro motivos" id="motivos" aria-labelledby="t-motivos">
+  <div class="motivos__foto" aria-hidden="true">
+    <div class="motivos__quadro" data-luz-rolagem><picture><source type="image/avif" srcset="assets/images/civic/farol-640.avif 640w, assets/images/civic/farol-960.avif 960w, assets/images/civic/farol-1600.avif 1600w" sizes="(max-width:760px) 100vw, 46vw"><source type="image/webp" srcset="assets/images/civic/farol-640.webp 640w, assets/images/civic/farol-960.webp 960w, assets/images/civic/farol-1600.webp 1600w" sizes="(max-width:760px) 100vw, 46vw"><img src="assets/images/civic/farol-960.jpg" width="1200" height="675" alt="" data-nome="Honda Civic" decoding="async" loading="lazy"></picture><span class="motivos__luz"></span></div>
+  </div>
+  <div class="motivos__texto">
+    <h2 class="titulo titulo--p" id="t-motivos">Por que escolher a NOVA?</h2>
+    <div class="motivo"><h3 class="titulo titulo--m">Atendimento personalizado</h3><p class="texto">Você conta o que procura e conversa com uma pessoa sobre as opções que fazem sentido para o seu dia a dia.</p></div>
+    <div class="motivo"><h3 class="titulo titulo--m">Variedade de veículos</h3><p class="texto">Hatch, sedã e SUV de marcas diferentes, lado a lado, para comparar com calma.</p></div>
+    <div class="motivo"><h3 class="titulo titulo--m">Facilidade na negociação</h3><p class="texto">O preço está na página de cada carro. As condições se acertam em uma conversa direta.</p></div>
+  </div>
+</section>
+
+<section class="virada" id="virada" aria-labelledby="t-virada">
+  <div class="virada__escuro" id="virada-escuro">
+    <h2 class="titulo titulo--gg" id="t-virada">Está na hora de mudar de direção.</h2>
+  </div>
+  <svg class="virada__linha" id="virada-linha" aria-hidden="true" focusable="false"><path/><circle class="virada__halo" r="26"/><circle class="virada__ponto" r="5"/></svg>
+  <div class="virada__claro">
+    <p class="texto">Descubra as possibilidades e encontre seu próximo veículo.</p>
+    <a class="botao" href="veiculos/">Explorar estoque</a>
+  </div>
+</section>
+</main>
+<footer class="rodape" id="rodape">
+  <a class="rodape__marca" href="./" aria-label="NOVA Motors, página inicial" data-letreiro><svg class="letreiro" viewBox="0 0 101 20" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true" focusable="false"><clipPath id="corte-1"><path d="M0 0H101V20H0z"/></clipPath><g clip-path="url(#corte-1)"><path class="l" d="M1.7 20V-1.5L19.3 21.5V0" stroke-miterlimit="12"/><rect class="l" x="26.7" y="1.7" width="24.6" height="16.6" rx="8.3"/><path class="l" d="M55.6 -2L68 18.7 80.4 -2" stroke-miterlimit="12"/><g class="l"><path d="M75.4 22L87.8 1.3 100.2 22" stroke-miterlimit="12"/><path class="barra" d="M80 14.6H95.6" stroke-width="1.5"/></g></g></svg></a>
+  <div class="rodape__grade">
+    <nav class="rodape__bloco" aria-label="Rodapé">
+      <h2 class="rodape__titulo">Navegação</h2>
+      <ul>
+        <li><a href="./">Início</a></li>
+        <li><a href="veiculos/">Veículos</a></li>
+        <li><a href="sobre/">Sobre nós</a></li>
+        <li><a href="contato/">Contato</a></li>
+        <li><a href="creditos/">Créditos das fotos</a></li>
+      </ul>
+    </nav>
+    <div class="rodape__bloco">
+      <h2 class="rodape__titulo">Contato demonstrativo</h2>
+      <ul>
+        <li>(43) 0000-0000 <small>número fictício</small></li>
+        <li>contato@<wbr>novamotors.example <small>endereço fictício</small></li>
+        <li data-whatsapp data-classe="elo-texto">WhatsApp: configuração pendente</li>
+      </ul>
+    </div>
+    <div class="rodape__bloco">
+      <h2 class="rodape__titulo">Localização demonstrativa</h2>
+      <p>Av. Demonstrativa, 1000<br>Londrina, PR <small>endereço fictício</small></p>
+    </div>
+    <div class="rodape__bloco">
+      <h2 class="rodape__titulo">Redes sociais</h2>
+      <ul>
+        <li><a href="#demonstracao">Instagram fictício</a></li>
+        <li><a href="#demonstracao">Facebook fictício</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape__base">
+    <p id="demonstracao" tabindex="-1"><strong>Ambiente demonstrativo.</strong> A NOVA Motors não existe. Loja, estoque, preços, contatos e redes sociais foram inventados para este projeto, e nada aqui vale como oferta. As marcas e os modelos citados pertencem aos seus fabricantes, sem vínculo com este site.</p>
+    <p>© 2026 NOVA Motors, marca fictícia. Todos os direitos reservados.</p>
+  </div>
+</footer>
+<script src="../../js/demo-badge.js" data-wait=".abrindo"></script>
+</body>
+</html>

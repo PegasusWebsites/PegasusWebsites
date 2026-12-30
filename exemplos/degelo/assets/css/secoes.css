@@ -51,8 +51,8 @@
 .cena { position: relative; pointer-events: none; }
 .cena img { width: 100%; max-width: none; }
 .cena picture:not(:first-child) img { position: absolute; inset: 0; }
-.cena .cena__centro { transform-origin: 50% 86%; }
-.cena .cena__poca { transform-origin: 50% 75%; }
+.cena .cena__centro, .cena .cena__lados { transform-origin: 50% 86%; }
+.cena .cena__poca { transform-origin: 50% 58%; }
 .hero__texto { position: relative; display: grid; gap: var(--e-2); max-width: 26rem; }
 .hero__texto h1 { font-size: clamp(2rem, 9.4cqw, 2.75rem); }
 .hero__texto .acoes { margin-top: var(--e-1); }
@@ -79,14 +79,15 @@
 
 /* Sabores ---------------------------------------------------------------- */
 .sabores, .sabor { transition: color var(--rapido) 0.22s; }
-[data-sabor="jabuticaba"] { --fundo: #edbfcb; --tinta: var(--casca); }
-[data-sabor="cupuacu"] { --fundo: #7a4a2e; --tinta: var(--leite); }
-[data-sabor="maracuja"] { --fundo: #cdb8dc; --tinta: var(--casca); }
-[data-sabor="goiaba"] { --fundo: #f0a596; --tinta: var(--casca); }
-[data-sabor="pistache"] { --fundo: #a9bc74; --tinta: var(--casca); }
-[data-sabor="coco"] { --fundo: #93543a; --tinta: var(--leite); }
-[data-sabor="doce"] { --fundo: #f0d3a6; --tinta: var(--casca); }
-[data-sabor="chocolate"] { --fundo: #d79a7e; --tinta: var(--casca); }
+/* --bola é a cor dos respingos de cada sabor */
+[data-sabor="jabuticaba"] { --fundo: #edbfcb; --tinta: var(--casca); --bola: #7d2f52; }
+[data-sabor="cupuacu"] { --fundo: #7a4a2e; --tinta: var(--leite); --bola: #e4d9b8; }
+[data-sabor="maracuja"] { --fundo: #cdb8dc; --tinta: var(--casca); --bola: #d99a22; }
+[data-sabor="goiaba"] { --fundo: #f0a596; --tinta: var(--casca); --bola: #c8483f; }
+[data-sabor="pistache"] { --fundo: #a9bc74; --tinta: var(--casca); --bola: #7f8a45; }
+[data-sabor="coco"] { --fundo: #93543a; --tinta: var(--leite); --bola: #efe8d8; }
+[data-sabor="doce"] { --fundo: #f0d3a6; --tinta: var(--casca); --bola: #b9783a; }
+[data-sabor="chocolate"] { --fundo: #d79a7e; --tinta: var(--casca); --bola: #4a3226; }
 
 .sabores { position: relative; overflow: clip; }
 .sabores__quadro { position: relative; }
@@ -207,6 +208,19 @@
 .horarios td { text-align: right; font-variant-numeric: tabular-nums; }
 .horarios tr:last-child > * { border-bottom: var(--traco); }
 .horarios [aria-current] > * { font-weight: 700; color: var(--polpa); }
+/* Uma gota marca o dia de hoje, na margem */
+.horarios [aria-current] th { position: relative; }
+.horarios [aria-current] th::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: calc(50% - 0.3rem);
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 0 50% 50%;
+  background: currentColor;
+  transform: rotate(45deg);
+}
 
 @media (min-width: 900px) {
   .visite { grid-template-columns: 5fr 6fr; column-gap: 8vw; }

@@ -145,9 +145,8 @@ p{text-wrap:pretty}
 .picker button[aria-pressed=true]::before{transform:scaleX(1)}
 .showcase.playing .picker button[aria-pressed=true]::before{animation:fill var(--dur,4.8s) linear both}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-/* os sete botões cabem em uma linha; em notebooks estreitos, dividem-se em 4 e 3 */
-@media(min-width:641px){.picker{gap:5px}.picker button{padding:7px 10px;font-size:.76rem}}
-@media(min-width:1021px) and (max-width:1180px){.picker{max-width:380px;margin-inline:auto}}
+/* os oito botões se dividem em duas linhas de quatro; no celular, ficam em uma linha que rola */
+@media(min-width:641px){.picker{max-width:520px;margin-inline:auto}}
 .show-caption{margin-top:12px;text-align:center;font-size:.8rem;color:var(--muted)}
 .show-caption a{color:var(--blue-2);font-weight:600;white-space:nowrap}
 
@@ -256,11 +255,14 @@ p{text-wrap:pretty}
 .project.wide .project-info{justify-content:center;padding:44px}
 .project.wide h3{font-size:2.6rem}
 .project.wide .open-link{margin-top:6px}
+/* o último cartão largo é espelhado: texto à esquerda, telas à direita */
+@media(min-width:1021px){.project.wide.flip{grid-template-columns:1fr 1.55fr}.project.wide.flip .stage{order:1}}
 .project.custom{grid-column:1/-1;align-items:center;text-align:center;padding:clamp(48px,7vw,90px) 24px;background:radial-gradient(80% 130% at 15% 0%,rgba(10,132,255,.3),transparent 60%),radial-gradient(70% 120% at 90% 100%,rgba(125,107,255,.32),transparent 60%),var(--card)}
 .project.custom h3{font-size:clamp(1.9rem,4vw,3rem)}
 .project.custom p{max-width:34rem;margin-top:14px;color:var(--muted)}
 .project.custom .btn{margin-top:28px}
 .note{margin-top:24px;text-align:center;font-size:.82rem;color:var(--muted)}
+.note a{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- antes e depois ---------- */
 .compare{max-width:1060px;margin:auto}

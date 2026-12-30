@@ -18,6 +18,39 @@
     janela.querySelector('#rotulo-mensagem').textContent = 'Sua mensagem';
   }
 
+  /* As bolas escolhidas caem sobre a mensagem; as desmarcadas derretem */
+  var D = window.DEGELO;
+  var bolas = document.createElement('div');
+  bolas.className = 'pedido__bolas';
+  bolas.setAttribute('aria-hidden', 'true');
+  mensagem.before(bolas);
+
+  function mostraBolas(escolhidos) {
+    var nomes = escolhidos.map(function (s) { return s.value; });
+    var calma = D.calmo.matches;
+    Array.prototype.forEach.call(bolas.children, function (b) {
+      if (nomes.indexOf(b.dataset.nome) >= 0 || b.dataset.saindo) return;
+      if (calma) { b.remove(); return; }
+      b.dataset.saindo = '1';
+      b.querySelector('img').animate(D.derrete, { duration: 300, fill: 'forwards' }).onfinish = function () { b.remove(); };
+    });
+    nomes.forEach(function (nome, i) {
+      if (Array.prototype.some.call(bolas.children, function (b) { return b.dataset.nome === nome && !b.dataset.saindo; })) return;
+      var elo = document.querySelector('[data-pedir-sabor="' + nome + '"]');
+      if (!elo) return;
+      var b = elo.closest('.sabor').querySelector('picture').cloneNode(true);
+      b.dataset.nome = nome;
+      b.querySelectorAll('[sizes]').forEach(function (e) { e.sizes = '96px'; });
+      var img = b.querySelector('img');
+      img.className = '';
+      img.alt = '';
+      img.loading = 'eager';
+      img.removeAttribute('style');
+      bolas.appendChild(b);
+      if (!calma) img.animate(D.queda('150%'), { duration: 720, delay: (janela.open ? 0 : 480) + i * 110, fill: 'backwards' });
+    });
+  }
+
   function lista(nomes) {
     return nomes.length < 2 ? nomes.join('') : nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1];
   }
@@ -32,6 +65,7 @@
     // Com um sabor só, clicar em outro troca; com mais, os demais travam no limite
     sabores.forEach(function (s) { s.disabled = max > 1 && !s.checked && escolhidos.length >= max; });
     contagem.textContent = '(' + escolhidos.length + ' de ' + max + ')';
+    mostraBolas(escolhidos);
 
     var nomes = escolhidos.map(function (s) { return s.value.toLowerCase(); });
     var artigo = formato.value === 'Casquinha' ? 'uma casquinha' : 'um ' + formato.value.toLowerCase();

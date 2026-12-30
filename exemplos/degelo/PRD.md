@@ -24,7 +24,7 @@ A segunda leitura não interrompe a primeira: há um aviso discreto de demonstra
 - Tom: seco, bem-humorado e apetitoso. Frases curtas, sem diminutivos nem exclamações em série.
 - Personalidade: adulta, brasileira, sensorial.
 
-**O elemento memorável:** o nome da marca derrete enquanto a pessoa navega. No topo, "Degelo" está inteiro; ao rolar a página, as letras perdem matéria; no rodapé, sobra quase nada, com a frase "O seu já derreteu." e o botão "Servir outro", que volta ao topo e recompõe o nome. Todo o resto da página fica quieto para esse gesto aparecer.
+**O elemento memorável:** o nome da marca derrete enquanto a pessoa navega. No topo, "Degelo" está inteiro; ao rolar a página, as letras perdem matéria; no rodapé, sobra quase nada, com a frase "O seu já derreteu." e o botão "Servir outro", que volta ao topo e recompõe o nome. Desde a versão 1.3, o resto da página acompanha o mesmo gesto: tudo escorre, pinga, amassa ou se recompõe, e nada se mexe por outro motivo.
 
 ## 3. O que é fictício
 
@@ -104,26 +104,40 @@ Cantos retos por padrão; curvas só onde algo derrete. Sem cards, sem gradiente
 
 ## 7. Movimento
 
-**Abertura, 1,4 s:**
+**Abertura, 1,55 s:**
 
 | Tempo | Acontece |
 |---|---|
-| 0 a 0,4 s | Fundo pistache; a bola cai e assenta com leve amortecimento |
-| 0,4 a 0,9 s | A base cede e a poça se espalha |
-| 0,7 a 1,2 s | O nome surge do estado derretido até ficar inteiro |
-| 1,1 a 1,4 s | A cena já é o Hero; entram texto e botões |
+| 0 a 0,4 s | Fundo pistache; a bola do meio cai |
+| 0,4 a 1 s | No toque, ela amassa e respinga, e as outras duas saltam de trás dela |
+| 0,6 a 1,4 s | A poça se espalha por baixo das três |
+| 0,6 a 1,5 s | O nome endurece letra por letra, do derretido ao inteiro |
+| 0,7 a 1,55 s | A cena já é o Hero; entram título, texto, botões e aviso, um depois do outro |
 
-As etapas se sobrepõem porque sete passos separados ficariam apressados nesse tempo. A abertura roda uma vez por sessão, é pulada com clique, tecla ou rolagem, e o conteúdo já está carregado por baixo.
+As etapas se sobrepõem para caber nesse tempo. A abertura roda ao abrir e ao recarregar a página, mas não ao voltar pelo histórico nem ao chegar direto numa seção. É pulada com clique, tecla ou rolagem, e o conteúdo já está carregado por baixo.
 
 **Durante a página:**
 
-- Nome derretendo conforme a rolagem.
-- Troca de sabor com máscara orgânica, como uma colherada.
-- Resposta curta ao toque em botões e links.
+| Onde | O que acontece |
+|---|---|
+| Entre as seções | A cor da seção de cima escorre sobre a de baixo conforme a rolagem, e o pingo mais comprido solta uma gota |
+| Nome | Derrete com a rolagem e pinga nas bolas e no título; a letra sob o ponteiro, ou tocada, derrete e se recompõe |
+| Bolas do Hero | Cedem com a rolagem, inclinam-se para o ponteiro como gelatina e respingam ao toque |
+| Títulos | Servidos palavra por palavra: caem, amassam e assentam |
+| Sabores | A calda desce, a bola antiga derrete até virar poça e a nova se refaz dessa poça; a lista endurece nome a nome |
+| Como servir | A linha é traçada e cada peça pousa nela; com o mouse, a peça dá um salto |
+| O minuto do degelo | A foto se aproxima e desliza dentro da moldura |
+| Visite | Uma gota percorre a tabela e para no dia de hoje |
+| Dúvidas | A resposta abre devagar e a gota do ícone cai |
+| Final | O monte se espalha até virar poça |
+| Pedido | O painel desliza; as bolas escolhidas caem sobre a mensagem e derretem quando são tiradas |
+| Botões | A calda desce e cobre |
 
-**Movimento reduzido:** sem abertura, nome estático e trocas instantâneas.
+Depois de cinco segundos parada, a página não se mexe sozinha: só responde à rolagem, ao ponteiro e ao toque.
 
-O derretimento das letras redesenha texto, ao contrário de `transform` e `opacity`. Por isso será limitado ao nome, pausado fora da tela e medido em celular simulado. Se pesar, viram quadros em SVG.
+**Movimento reduzido:** sem abertura, sem calda nem gotas, nome estático e trocas instantâneas. Sem JavaScript, a página também aparece inteira.
+
+O derretimento das letras redesenha texto, ao contrário de `transform` e `opacity`. Por isso as letras mudam em degraus inteiros, iguais para todas, e o navegador reaproveita cada forma. Medido em celular simulado, com processador quatro vezes mais lento, a rolagem se mantém em 60 quadros por segundo.
 
 ## 8. Tecnologia
 
@@ -162,7 +176,7 @@ O conteúdo fica no HTML e funciona sem JavaScript.
 | JavaScript | até 30 KB comprimido |
 | Acessibilidade | WCAG 2.2 AA como objetivo; teclado completo; zoom de 200% |
 | Larguras testadas | 360, 390, 768, 1024, 1440 e 1920 px |
-| Privacidade | Sem cookies, rastreadores ou coleta de dados; só o registro de sessão da abertura |
+| Privacidade | Sem cookies, rastreadores ou coleta de dados; nada é guardado no navegador |
 
 A nota de SEO do Lighthouse cai com `noindex`; isso é esperado.
 
@@ -200,6 +214,8 @@ Nenhuma impede o início:
 | Troca de sabor "com máscara orgânica, como uma colherada" | Uma calda com pingos desce e troca a cor | Mais ligada ao conceito de degelo e mais leve |
 | Formatos na ordem copo, casquinha, pote | Copo, pote, casquinha | A casquinha, mais alta, ocupa o espaço ao lado do título |
 | Aviso de demonstração no topo | Aviso dentro do Hero, no pedido e no rodapé | Uma faixa no topo disputava com o nome |
+| Só o nome se mexe; o resto da página fica quieto | Todas as seções têm movimento (versão 1.3) | Pedido da Pegasus em 29/12/2026: havia poucas animações |
+| Abertura de 1,4 s, uma vez por sessão | 1,55 s, sempre que a página é aberta ou recarregada | Mais etapas, e quem recarrega espera ver a abertura de novo |
 
 ## 15. Aprovação
 

@@ -1,7 +1,8 @@
 # Templates demonstrativos
 
-A pasta contém sete exemplos autônomos:
+A pasta contém oito exemplos autônomos:
 
+- nova-motors-site/index.html — demonstração de concessionária, com catálogo e uma página para cada veículo; o formulário não envia nada.
 - hotel/index.html — demonstração de hotel e simulação local de consulta de datas.
 - mercado/index.html — demonstração de mercado e encartes ilustrativos.
 - ponto-brasa/index.html — demonstração interativa de hamburgueria; os pedidos são simulados.
@@ -10,4 +11,4 @@ A pasta contém sete exemplos autônomos:
 - autoescola/index.html — demonstração de autoescola; o formulário só monta a mensagem.
 - degelo/index.html — demonstração de sorveteria com pedido montado na tela.
 
-Os nomes, preços, condições e textos operacionais são fictícios. Os botões de contato são simulações locais e não enviam informações. Revise os dados e configure os canais do cliente antes de usar qualquer template em um site real.
+Os nomes, preços, condições e textos operacionais são fictícios. Os botões de contato são simulações locais e não enviam informações. O popup de demonstração, igual em todos, vem de `js/demo-badge.js`: nele, "Quero um site assim" abre o WhatsApp da Pegasus. Revise os dados e configure os canais do cliente antes de usar qualquer template em um site real.

@@ -1,0 +1,144 @@
+/* Degelo: tudo o que só existe por causa do movimento.
+   Os scripts ligam .mexe no <html>. Sem ela (sem JavaScript ou com movimento reduzido),
+   nenhuma regra daqui esconde ou desloca nada. */
+
+/* Esperando a vez de entrar */
+.mexe .espera { opacity: 0; }
+.palavra { display: inline-block; transform-origin: 50% 90%; }
+
+/* Gotas e respingos */
+.gotas { position: absolute; z-index: 5; inset: 0; contain: layout size style; pointer-events: none; }
+.gota, .pingo {
+  position: absolute;
+  width: var(--t);
+  height: var(--t);
+  margin-left: calc(var(--t) / -2);
+}
+.gota { transform-origin: 50% 0; }
+.gota::before { content: ""; position: absolute; inset: 14.6%; border-radius: 0 50% 50%; background: currentColor; rotate: 45deg; }
+.pingo { margin-top: calc(var(--t) / -2); border-radius: 50%; background: currentColor; }
+/* Os de sorvete têm brilho e sombra, como as bolas em 3D */
+.pingo--bola { background: radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.75) 0 11%, transparent 26%), radial-gradient(circle at 40% 35%, transparent 45%, rgb(43 15 34 / 0.32)), currentColor; }
+
+/* Calda: a cor da seção de cima escorre sobre a de baixo */
+.recebe { position: relative; isolation: isolate; }
+.escorre {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--fundo);
+  transition: fill 0.3s 0.34s;
+}
+.sabores .escorre { z-index: auto; }
+.escorre--hero, .escorre--final { --fundo: var(--pistache); }
+.escorre--historia { --fundo: var(--casca); }
+.escorre--duvidas { --fundo: var(--leite); }
+.escorre--foto { fill: #722c4b; }
+
+/* Camadas que cedem: o ponto de apoio fica no pé de cada uma */
+.mexe .cena img { will-change: transform; }
+.mexe .sabor__bola { transform-origin: 44% 82%; }
+.mexe .sabor--ativo .sabor__bola { will-change: transform; }
+.mexe .formato__img { transform-origin: 50% 93%; }
+.mexe .final__poca { transform-origin: 50% 88%; }
+
+/* O sabor que o filtro tirou da lista ainda derrete antes de sumir */
+.sabor--saindo[hidden] { display: block; }
+.sabor--saindo[hidden] .sabor__nome { display: none; }
+
+/* Botões: a calda desce e cobre */
+.mexe .botao { position: relative; overflow: clip; isolation: isolate; }
+.mexe .botao::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2px -2px -1rem;
+  background: var(--polpa);
+  translate: 0 -104%;
+  transition: translate 0.55s var(--assenta);
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 0.95rem) no-repeat,
+    radial-gradient(50% 100% at 50% 0, #000 97%, transparent) 0.4rem 100% / 1.9rem 1rem repeat-x,
+    radial-gradient(50% 60% at 50% 0, #000 97%, transparent) 1.5rem 100% / 3.1rem 1rem repeat-x;
+}
+
+@media (hover: hover) {
+  .mexe .botao { transition: border-color var(--rapido) 0.1s, color var(--rapido) 0.08s, transform var(--rapido); }
+  .mexe .botao:hover { background: var(--casca); }
+  .mexe .botao--linha:hover { background: transparent; }
+  .mexe .botao--claro:hover { background: var(--pistache); }
+  .mexe .botao:hover::before { translate: 0 0; }
+}
+
+/* Dúvidas: a resposta abre devagar e a gota cai */
+@supports (interpolate-size: allow-keywords) {
+  .mexe .duvidas details { interpolate-size: allow-keywords; }
+  .mexe .duvidas details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.5s var(--assenta), content-visibility 0.5s allow-discrete;
+  }
+  .mexe .duvidas details[open]::details-content { height: auto; }
+}
+.mexe .duvidas details[open] > p { animation: sobe 0.5s 0.08s var(--assenta) backwards; }
+.mexe .duvidas details[open] summary::after { animation: gota-cai 0.6s; }
+
+/* Pedido: o painel desliza e os campos chegam em sequência */
+.mexe .pedido { translate: 0 100%; transition: translate 0.55s var(--assenta); }
+.mexe .pedido::backdrop { opacity: 0; transition: opacity 0.4s; }
+/* Para sair deslizando, o painel precisa continuar por cima da página; onde não dá, fecha na hora */
+@supports (overlay: auto) {
+  .mexe .pedido { transition: translate 0.55s var(--assenta), display 0.55s allow-discrete, overlay 0.55s allow-discrete; }
+  .mexe .pedido::backdrop { transition: opacity 0.4s, display 0.55s allow-discrete, overlay 0.55s allow-discrete; }
+}
+.mexe .pedido[open] { translate: 0 0; }
+.mexe .pedido[open]::backdrop { opacity: 1; }
+@starting-style {
+  .mexe .pedido[open] { translate: 0 100%; }
+  .mexe .pedido[open]::backdrop { opacity: 0; }
+}
+.mexe .pedido[open] form > * { animation: sobe 0.55s var(--assenta) backwards; }
+.mexe .pedido[open] form > :nth-child(1) { animation-delay: 0.12s; }
+.mexe .pedido[open] form > :nth-child(2) { animation-delay: 0.19s; }
+.mexe .pedido[open] form > :nth-child(3) { animation-delay: 0.26s; }
+.mexe .pedido[open] form > :nth-child(4) { animation-delay: 0.33s; }
+.mexe .pedido__sabores label:has(:checked)::before { animation: escolhe 0.4s; }
+
+@media (min-width: 700px) {
+  .mexe .pedido { translate: 100% 0; }
+  .mexe .pedido[open] { translate: 0 0; }
+  @starting-style {
+    .mexe .pedido[open] { translate: 100% 0; }
+  }
+}
+
+/* As bolas escolhidas caem sobre a mensagem */
+.pedido__bolas { grid-row: 1; grid-column: 1; justify-self: end; align-self: end; display: flex; align-items: flex-end; height: 0; margin: 0 0.5rem -0.95rem 0; pointer-events: none; }
+.pedido__rotulo { grid-row: 1; grid-column: 1; }
+.pedido__bolas img { width: 4.6rem; max-width: none; margin-left: -1.7rem; transform-origin: 44% 82%; }
+
+@media (min-width: 700px) {
+  .pedido__bolas img { width: 5.6rem; margin-left: -2rem; }
+}
+
+@keyframes sobe {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes escolhe {
+  40% { transform: translateY(-50%) scale(1.45, 0.8); }
+  70% { transform: translateY(-50%) scale(0.92, 1.1); }
+}
+@keyframes gota-cai {
+  0% { transform: translateY(-0.5rem) rotate(45deg) scale(0.6); }
+  45% { transform: translateY(0.55rem) rotate(45deg) scale(1.15); }
+  60% { transform: translateY(0.5rem) scale(1.3, 0.75) rotate(45deg) scale(1.35); }
+}
+
+@media print {
+  .mexe .espera { opacity: 1; }
+  .escorre, .gotas { display: none; }
+}
