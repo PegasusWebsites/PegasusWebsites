@@ -1,7 +1,4 @@
 # Pegasus Websites
-
-Site estático em HTML, CSS e JavaScript. Abra `index.html` para visualizar. Para publicar, use uma hospedagem estática e veja a seção "Antes de publicar".
-
 ## Estrutura
 
 - `css/style.css`: todo o visual do site (temas claro e escuro, animações, celular e computador).
